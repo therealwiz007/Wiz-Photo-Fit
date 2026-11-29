@@ -10,3 +10,5 @@ dist/
 # Signing keys - never commit
 *.jks
 *.keystore
+
+.kotlin/
