@@ -1,0 +1,1 @@
+Wiz Photo Fit is now in Production. Resize exam photo and signature to the exact KB and pixels, check pass/fail before you save, make passport size photos with a 4x6 / A4 print sheet, and compress photos in batch. Light and dark themes, plus Snip, a friendly helper.
