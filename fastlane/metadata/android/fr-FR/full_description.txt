@@ -1,0 +1,38 @@
+Faites une photo d'identité, passeport ou visa sur votre téléphone, réduisez la taille de la photo au Ko exact et imprimez une planche 4x6 ou A4. Ajuste aussi photos et signatures pour les formulaires en ligne.
+
+Wiz Photo Fit réunit trois outils dans une seule appli : photo d'identité avec planche d'impression, réduire la taille d'une photo en Ko (par lot), et photo et signature à la taille exacte en pixels et en Ko pour les formulaires en ligne.
+
+★ COMMENT ÇA MARCHE
+1. Choisissez le type de photo ou la taille demandée par le formulaire.
+2. Sélectionnez une photo de la galerie ou prenez-la avec l'appareil photo.
+3. Recadrez avec les repères. L'appli trouve la qualité qui tient dans la limite de Ko.
+4. Vérifiez le résultat, comparez avant et après, puis enregistrez ou partagez en JPG, PNG ou PDF.
+
+★ PHOTO D'IDENTITÉ ET PASSEPORT
+• Tailles passeport et visa : Inde, États-Unis (2x2 pouces), Royaume-Uni, Schengen, Canada, Australie, Émirats, Chine et taille timbre
+• Repère du visage, cadrage automatique du visage et fond blanc ou bleu clair (les outils visage et fond sont téléchargés une fois via Google Play services)
+• Planche d'impression : plusieurs photos sur papier 4x6 pouces ou A4 avec traits de coupe, en JPG ou PDF grandeur nature
+• Besoin d'un autre format, comme 3x4 cm ? Créez-le avec le créateur de tailles
+
+★ RÉDUIRE LA TAILLE D'UNE PHOTO EN KO
+• Compressez plusieurs photos à la fois à 20 Ko, 50 Ko, 100 Ko, 200 Ko ou 500 Ko
+• Réduisez le plus grand côté, convertissez en JPG, WEBP ou PNG, enregistrez tout ou partagez tout
+• Contrôle réussi ou à corriger : dimensions, Ko, format et fond, avec curseur avant et après
+
+★ PHOTO ET SIGNATURE POUR FORMULAIRES
+• 35 tailles d'examens et de documents indiens, photo et signature en pixels et Ko exacts
+• Nettoyeur de signature : papier plus blanc, encre plus foncée
+• Taille personnalisée en px, cm, mm ou pouces, avec DPI et plage de Ko, partageable par code
+
+★ PRIVÉ ET LÉGER
+• Sans compte. Vos photos sont traitées sur votre téléphone et l'appli ne les envoie pas
+• Utilise le sélecteur de photos et l'appareil photo d'Android, sans autorisation de stockage ni de caméra
+• Petit téléchargement. Les textes de l'appli sont en anglais
+
+★ QUESTIONS
+Comment faire une photo d'identité avec son téléphone ? Ouvrez ID / Passport, ajustez le visage, choisissez le fond et imprimez la planche.
+Comment réduire une photo à 100 Ko ? Utilisez Compress, choisissez 100 Ko et enregistrez.
+
+Les règles de photo changent : vérifiez toujours les règles officielles. Wiz Photo Fit est un outil indépendant de Wiz Labs, sans lien avec un organisme officiel.
+
+Plus de Wiz Labs : Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz DNS Changer, Wiz Mock GPS. Développeur : Wiz Labs.
