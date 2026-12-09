@@ -63,3 +63,16 @@ Date: 2026-11-28. Release built from `main` (tip 99f8b06, merge 34345fb includes
 4. Snip emotion recording is a screencap sequence, not a screenrecord (from Sonnet's STATUS.md); no store impact.
 5. Face auto-fit and background swap not tested on a device with Play-services ML modules (STATUS.md).
 6. Local release key is the common Wiz key. 1.0.0 used the older "photo fit" key; Play accepted the 1.3.0 AAB under the common key.
+
+## 2026-12-09 Production release (Haiku, Photo Fit 4 (1.3.0))
+- Listing: branch aso/photofit-production-1.3.0 merged into main (c9d299e). Release-note fix: "now in Production" sentence removed from all 18 changelogs/4.txt (59f359c; Arabic re-fixed in bdeb9c5 after a double strip). Pushed to main.
+- Default store listing (en-US): title unchanged (30), short 76, full 3802 (matches LISTING_COUNTS). Saved as draft.
+- Translations: hi-IN short 80 / full 3754 saved. 16 new locales added via Manage languages and filled with title/short/full: en-AU, en-CA, en-GB, en-IN (en-US text), es-419, es-ES, es-US, pt-BR, pt-PT, id, ar, ru-RU, tr-TR, vi, fr-FR, fr-CA. Lengths checked in the editor before each save. "Draft saved" toast seen for en-US, hi-IN, en-AU, ar; other saves confirmed by click only.
+- Staging: default listing Next > Review (AI declaration "Don't label assets", pre-selected) > Save > "Changes ready to send for review".
+- Production countries/regions: all rows selected, saved (was 0 targeted). Publishing overview shows "Add 177 countries / regions" and "Add rest of world".
+- Production release 4 (1.3.0), name "4 (1.3.0)". Release notes: tagged <xx>...</xx> blocks on three lines each, 18 locales (en-US, hi-IN and 16 others). None rejected; validator reported "18 of 2 languages" with no errors.
+- Rollout: no staged-rollout control appeared; Publishing overview item reads "Start full rollout" (100%).
+- Review step: 0 errors, 1 warning: no debug symbols uploaded for native code (not blocking).
+- Submission: first sent 3 changes (release + 2 country items), then listing changes (20) were added. The console asked to restart the in-progress review; accepted. Single review now holds 23 items: release, countries, 20 store-listing items.
+- Status seen on screen: "Changes in review", quick checks running (up to 14 min). Not approved, not live. "Last published on November 28, 2026" unchanged at last look.
+- Not done / open: Production not live until Play review completes; not verified after review. Alpha track untouched. Debug symbols warning not fixed. Each translation's saved state was not re-read after reload.
