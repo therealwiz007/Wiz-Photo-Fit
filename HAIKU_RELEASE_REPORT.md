@@ -1,3 +1,32 @@
+# Wiz Photo Fit 1.4.0 (5) - Play resubmission (2026-12-11)
+
+## Result
+- Sent to Google Play review once, 2026-12-11, via Publishing overview "Send 23 changes for review" (dialog count 23 confirmed).
+- Right after sending, Publishing overview showed "Changes in review" with "Running quick checks for commonly found issues" (up to 14 minutes remaining). No review verdict yet.
+- No resolve/appeal box was offered; the prepared sentence was not used.
+
+## What was sent
+- Production: 5 (1.4.0), versionCode 5, CI AAB from merge b314f4e, signer CN=Wiz Labs. "Start full rollout" (decision recorded by Opus; basis: WIZAPPS_PUBLISHED.md commit cf215f1).
+- 4 (1.3.0) rejected release discarded before this submission.
+- Countries/regions: 177 countries plus rest of world.
+- Store listings: 16 languages added (en-AU, en-CA, en-GB, en-IN, es-419, es-ES, es-US, pt-BR, pt-PT, id, ar, ru-RU, tr-TR, vi, fr-CA, fr-FR); en-US and hi-IN short and full descriptions changed.
+- en-US phone screenshots replaced (store-assets/screenshots/1..8.png). hi-IN uses the inherited en-US set (no own set yet).
+- Government apps declaration: "No" (already saved).
+
+## Policy issue answered
+- Rejection of 4 (1.3.0), 2026-12-11: "Misleading Claims: Missing Source Link for Government Information".
+- Fix: official source links in the store listing (OFFICIAL WEBSITES block) and in-app; "Not affiliated with any government..." disclaimer in every listing.
+
+## Open items
+- Check review result about 2026-12-18.
+- After approval: hi-IN screenshots, title experiment, India custom listing, promo card, spec refresh with official sources.
+- PRE_PUBLISH_CHECK items still open: premium bar 8/10, idle CPU, Play steps 12 not run.
+- Debug-symbols warning ignored (non-blocking).
+
+---
+
+# Earlier report (2026-12-11, before resubmission)
+
 # Haiku release report: Wiz Photo Fit 1.4.0 (5). Merged and CI-built; NOT sent to Play (policy rejection)
 
 Date: 2026-12-11. Branch `feat/photo-fit-1.4.0` @ 29e7fe6, merged `--no-ff` into `main` as `4c336ee`. Signing fix on `main` as `cbcd4dd` (CI green on this SHA).
