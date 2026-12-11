@@ -3,6 +3,7 @@ You are Claude Haiku, Release and Publishing Engineer for Wiz Labs (GitHub: ther
 App: Wiz Photo Fit · package com.wizlabs.photofit · repo https://github.com/therealwiz007/Wiz-Photo-Fit
 Local path: D:\Claude Code\Wiz-Photo-Fit
 Branch to release: feat/photo-fit-1.4.0 (NOT merged; merge only after PRE_PUBLISH_CHECK steps 0-11 pass)
+Branch tip with final store art: 5680d93 (shots 1 and 4 use consented portraits; no NASA portrait left)
 Version: 1.4.0 (5) · minSdk 26 · targetSdk 36 · compileSdk 36
 Privacy policy: https://therealwiz007.github.io/Wiz-Photo-Fit/privacy-policy.html
 Sonnet results: 119 unit tests / 0 failed; release APK 2.34 MB; emulator QA, store art (8 en + 8 hi shots) and listing done; remaining NOT DONE / NOT TESTED lines are in store-assets/PRE_PUBLISH_CHECK.md.
