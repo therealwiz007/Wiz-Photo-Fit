@@ -24,5 +24,5 @@ Headline max 32 chars, subline max 60. Rule: every screen is an unedited adb cap
 | 7 | हिंदी में भी। | 10 भाषाएँ, वही आसान स्क्रीन |
 | 8 | लाइट और डार्क। | आपके फ़ोन की थीम के हिसाब से |
 
-Hindi captions are hand-written, not machine-translated; they need native review. Mascot Snip appears only inside the real app UI, in shots 1, 7 and 8 (rule is max 2 per set: FLAGGED, 3 shots; the frame adds none).
+Hindi captions are hand-written, not machine-translated; they need native review. Mascot Snip appears only inside the real app UI, in shots 1 and 7 (shots 1 and 7 only; shot 8 shows Home with Show mascot OFF; the frame adds none).
 No caption claims a 2026 refresh.

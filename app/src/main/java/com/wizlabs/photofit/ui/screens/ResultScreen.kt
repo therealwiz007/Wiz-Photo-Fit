@@ -139,7 +139,7 @@ fun ResultScreen(onNextPart: (() -> Unit)?, onPrint: (() -> Unit)? = null, onFix
             WizCard(Modifier.fillMaxWidth().enterRise(1)) {
                 Column(Modifier.padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     KbGauge(o.bytes.size, part.kbMin, part.kbMax, o.ok)
-                    Text("${TargetEncoder.kb(o.bytes.size)} KB", color = if (o.ok) Wiz.Text else Wiz.Bad, style = MaterialTheme.typography.displayLarge)
+                    Text("\u2066${TargetEncoder.kb(o.bytes.size)} KB\u2069", color = if (o.ok) Wiz.Text else Wiz.Bad, style = MaterialTheme.typography.displayLarge)
                     Text(stringResource(R.string.needed, SpecText.kb(part)), color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(10.dp))
                     Text("${o.widthPx} × ${o.heightPx} px  ·  ${Units.fmt(Units.pxToCm(o.widthPx, o.dpi))} × ${Units.fmt(Units.pxToCm(o.heightPx, o.dpi))} cm @ ${o.dpi} dpi  ·  ${o.format.ext.uppercase()}",

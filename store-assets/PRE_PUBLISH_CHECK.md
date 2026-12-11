@@ -43,7 +43,7 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - **S3 Colour** (§5.3a, §9): primary fits the job (reason logged), accent only for the main action, semantic colours apart, tinted neutrals, 70/20/10.
   -> PASS: no token changed since 1.3.0 (Theme.kt diff empty); new screens use existing tokens only; contrast table in STATUS.md
 - **S4 Design** (§5): steps 4–6 pass.
-  -> PASS with findings: contrast 22/22 pairs AA (STATUS.md); 48 dp audit 0 targets under 48 dp on Home, Settings, size-fix sheet, Compress, Exam list, ResultPair; font 2.0 / ar RTL / en-XA shots in qa/. Fixed in this release: android:supportsRtl was missing (ar rendered LTR). Open: RTL big value reads "KB 24" (bidi, cosmetic)
+  -> PASS with findings: contrast 22/22 pairs AA (STATUS.md); 48 dp audit 0 targets under 48 dp on Home, Settings, size-fix sheet, Compress, Exam list, ResultPair; font 2.0 / ar RTL / en-XA shots in qa/. Fixed in this release: android:supportsRtl was missing (ar rendered LTR). RTL big values now read "24 KB" (qa/ar-resultpair.png); other mixed lines still unisolated (1.5.0)
 - **S5 Motion + edge-to-edge** (§6): specs + forbidden list; `enableEdgeToEdge()` everywhere; deprecated-flag grep = 0; insets; QA shots API 35/36, both navs, keyboard open.
   -> PASS: enableEdgeToEdge present, deprecated-flag grep = 0; QA shots (API 35 AVD, gesture nav, dark) for Home, ResultPair, size-fix sheet, Settings in qa/ (font2-, ar-, enxa-). API 36, 3-button nav, keyboard-open shots NOT TESTED
 - **S6a Update popup wiring** (§10): synced from the `wiz-update` master (no hand edits); INTERNET + ACCESS_NETWORK_STATE; `WizUpdate(activity, host, BuildConfig.DEBUG)` after `setContent`, lifecycle forwarded; host gives `UpdatePalette` from app tokens, `mayPromptNow()`, `appName()`, `barBottomOffsetPx()`.
@@ -63,13 +63,13 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 4. Gates + premium bar (§5.1, §5.2)
 - Core result ≤3 taps / ≤10 s (recording); cold start <1 s (median of 3); idle CPU ≤1 % (≤3 % mascot); no memory growth 10 min; jank <5 %.
-  -> PARTIAL: release cold start (am start -W, debug-signed copy of release on AVD wiz35, median of 3): as installed 664/614/527 -> 614 ms; after compile speed-profile 680/554/539 -> 554 ms (PASS <1 s). FAIL (emulator): idle CPU on Home 7.2 % of one core with mascot on (73/74/72 ticks in 10 s, /proc/pid/stat), 0 ticks with mascot off; budget is <=3 % with mascot; software-GL emulator, 1.3.0 reported 2.7 % by dumpsys cpuinfo (different method), so a phone check is needed. NOT TESTED: 10-min memory growth (RSS 133 MB, PSS 29 MB at idle), jank, core result <=3 taps recording
+  -> PARTIAL: release cold start (am start -W, debug-signed copy of release on AVD wiz35, median of 3): as installed 664/614/527 -> 614 ms; after compile speed-profile 680/554/539 -> 554 ms (PASS <1 s). NOT MET on emulator: idle CPU on Home ~6.5-7.2 % of one core with mascot on, 0 with mascot off; same-method back-to-back 1.3.0 mean 63.8 vs 1.4.0 ~66 ticks/10 s (equal within noise), so it is the software-GL emulator; check on a phone (fix plan in STATUS.md). NOT TESTED: 10-min memory growth (RSS 133 MB, PSS 29 MB at idle), jank, core result <=3 taps recording
 - Contrast via `_build/check-contrast.py` for every token pair, light + dark (text ≥4.5:1, large/icons/edges ≥3:1), in `STATUS.md`.
   -> PASS: check-contrast.py run per pair, light + dark, 22 pairs, all >= AA (table in STATUS.md)
 - Targets ≥48 dp, ≥8 dp apart; font 1.3 usable, 2.0 no clipped primary text.
   -> PASS: 48 dp (dump of clickable bounds at 420 dpi) 0 under 48 dp on 6 screens; font 2.0 Home/size-fix/ResultPair shots: no clipped primary text (title truncates with ellipsis). Font 1.3 NOT TESTED. 8 dp spacing NOT TESTED
 - **Premium bar:** `store-assets/qa/premium-bar.png` (shot 1 + home, light/dark, vs top 3 rivals), score ≥9/10 in `STATUS.md`.
-  -> PARTIAL: qa/premium-bar.png made from own screens (shot 1, home light/dark, size-fix); rival side-by-side NOT DONE (needs downloading rival screenshots). Score 8/10 in STATUS.md (below the 9 bar)
+  -> PARTIAL: qa/premium-bar.png made from own screens (shot 1, home light/dark, size-fix); rival side-by-side NOT DONE (needs downloading rival screenshots). Score 8/10 in STATUS.md with the 2 biggest gaps and 1.5.0 fixes (below the 9 bar)
 - 6-group audit clean.
   -> NOT DONE: the written 6-group audit was not run; only the gates above (contrast, 48 dp, font 2.0, RTL, pseudo-locale) were
 
@@ -105,7 +105,7 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - 512 icon = new launcher art; old launcher/splash/logo copies replaced; old art deleted from the repo.
   -> N/A: unchanged
 - 8 real emulator captures (raws kept; clock 10:00, full battery, no notifications) in the §9 layout: 2-line headline ≤32 with a keyword + subline ≤60, device ≥60 %, shot 1 = core result, mascot ≤2 shots, `CAPTIONS.md`.
-  -> PASS: 8 en shots in store-assets/screenshots/ and 8 hi in screenshots-hi-IN/, real adb captures (raws in store-assets/raw/, clock 10:00), 2-line headlines <=32 + sublines <=60, CAPTIONS.md. FLAG: mascot visible in 3 shots (1, 7, 8) via the app UI, rule says <=2; shot shows "(mine)" preset copy because the emulator has no background model
+  -> PASS: 8 en shots in store-assets/screenshots/ and 8 hi in screenshots-hi-IN/, real adb captures (raws in store-assets/raw/, clock 10:00), 2-line headlines <=32 + sublines <=60, CAPTIONS.md. mascot visible in 2 shots (1, 7) in both sets, shot 8 retaken with Show mascot OFF; shot 1 shows the "(mine)" preset copy (every stock preset has a background rule and the emulator has no background model)
 - **Landmarks:** every photo/pin/place is a famous landmark, a different one per shot, locale-matched; `PHOTO_CREDITS.md`; no faces, logos, private homes.
   -> PARTIAL: PHOTO_CREDITS.md; compress shot = 3 landmarks, print shot = India Gate, no private faces. Shots 1 and 4 show the NASA public-domain portrait (a real face) because a portrait is the product input: FLAG for Opus
 - Localised sets ar, hi, ru, id; complex scripts rendered right; tablet shots if the large-screen layout exists.

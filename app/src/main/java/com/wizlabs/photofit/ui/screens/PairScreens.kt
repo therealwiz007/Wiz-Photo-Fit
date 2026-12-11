@@ -110,7 +110,7 @@ fun PairNextScreen(presetId: String, onPicked: (Int) -> Unit, onSkip: () -> Unit
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.part_done, partLabel(done.part)), color = Wiz.Good, style = MaterialTheme.typography.titleMedium)
-                            Text(stringResource(R.string.kb_value, TargetEncoder.kb(done.output.bytes.size)), color = Wiz.Muted, style = com.wizlabs.photofit.ui.components.MonoStyle)
+                            Text("\u2066" + stringResource(R.string.kb_value, TargetEncoder.kb(done.output.bytes.size)) + "\u2069", color = Wiz.Muted, style = com.wizlabs.photofit.ui.components.MonoStyle)
                         }
                     }
                 }
@@ -257,7 +257,7 @@ private fun PartCard(item: Work.PairItem, checks: List<com.wizlabs.photofit.engi
                         Text(partLabel(item.part), color = Wiz.Text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         Badge(stringResource(if (ok) R.string.badge_fits else R.string.badge_check), if (ok) Wiz.Good else Wiz.Bad)
                     }
-                    Text(stringResource(R.string.kb_value, TargetEncoder.kb(o.bytes.size)), color = if (ok) Wiz.Text else Wiz.Bad, style = MaterialTheme.typography.displayLarge.copy(fontSize = 26.sp, lineHeight = 30.sp))
+                    Text("\u2066" + stringResource(R.string.kb_value, TargetEncoder.kb(o.bytes.size)) + "\u2069", color = if (ok) Wiz.Text else Wiz.Bad, style = MaterialTheme.typography.displayLarge.copy(fontSize = 26.sp, lineHeight = 30.sp))
                     Text(stringResource(R.string.needed, SpecText.kb(item.part)), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
                     Text("${o.widthPx} × ${o.heightPx} px · ${o.format.ext.uppercase()}", color = Wiz.Muted, style = com.wizlabs.photofit.ui.components.MonoStyle.copy(fontSize = 12.sp, lineHeight = 16.sp))
                 }

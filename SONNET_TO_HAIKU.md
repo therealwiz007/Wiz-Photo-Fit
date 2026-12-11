@@ -3,10 +3,11 @@
 Branch feat/photo-fit-1.4.0 (from main 22ba021). Not merged. Package com.wizlabs.photofit, versionCode 5 / 1.4.0, minSdk 26, target 36.
 
 ## Results
-- Unit tests 119 / 0 failures. Release APK 2,342,906 B (built unsigned locally; CI signs the AAB).
+- Unit tests 119 / 0 failures (not re-run after round 2: only bidi isolate characters in 2 screens changed; the build is green). Release APK 2,342,906 B (built unsigned locally; CI signs the AAB).
 - Emulator QA done on AVD wiz35 (see STATUS.md "Gates" and store-assets/qa/): font 2.0, ar RTL, en-XA, update card, FakeReviewManager, release cold start 614 ms (median of 3), 48 dp audit, contrast 22/22 AA.
 - Re-marked store-assets/PRE_PUBLISH_CHECK.md line by line. Remaining NOT DONE / NOT TESTED lines have reasons there.
-- Known open items: idle CPU on Home 7.2 % on the emulator (budget 3 % with mascot; check on a phone), RTL value reads "KB 24", mascot visible in 3 of 8 shots (rule: 2), NASA PD portrait (a real face) in shots 1 and 4, no rival side-by-side for the premium bar (score 8/10).
+- Round 2: mascot in 2 of 8 shots; big RTL values read "24 KB"; idle CPU 1.3.0 vs 1.4.0 measured the same way = equal (emulator limit, phone check needed); premium-bar gaps + 1.5.0 fixes in STATUS.md.
+- Known open items: NASA PD portrait (a real face) in shots 1 and 4, "(mine)" in shot 1 (no stock pair can pass without the background model), no rival side-by-side (score 8/10).
 
 ## Store assets (done)
 - 8 en shots store-assets/screenshots/1..8.png and 8 hi shots store-assets/screenshots-hi-IN/1..8.png (real adb captures in store-assets/raw/, framed by tools/store-art/make_shots.py). Order = CAPTIONS.md. Screenshot 3 is "36 exams. / Ready to go." (no 2026 claim).
