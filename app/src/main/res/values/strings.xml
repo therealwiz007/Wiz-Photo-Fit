@@ -239,7 +239,7 @@
     <string name="pinch_drag">Pinch to zoom · drag to move</string>
     <string name="portal_size_name">Portal size %1$s</string>
     <string name="preview">Preview</string>
-    <string name="print_note">Print at 100 % / \"actual size\" (no fit to page) so each photo is exactly %1$s × %2$s mm.</string>
+    <string name="print_note">Print at 100 %% / \"actual size\" (no fit to page) so each photo is exactly %1$s × %2$s mm.</string>
     <string name="print_sheet">Print sheet</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="privacy_sub">What stays on your phone</string>

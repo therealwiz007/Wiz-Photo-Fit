@@ -242,7 +242,7 @@ EN = {
     'pinch_drag': 'Pinch to zoom · drag to move',
     'portal_size_name': 'Portal size %1$s',
     'preview': 'Preview',
-    'print_note': 'Print at 100 % / "actual size" (no fit to page) so each photo is exactly %1$s × %2$s mm.',
+    'print_note': 'Print at 100 %% / "actual size" (no fit to page) so each photo is exactly %1$s × %2$s mm.',
     'print_sheet': 'Print sheet',
     'privacy_policy': 'Privacy policy',
     'privacy_sub': 'What stays on your phone',

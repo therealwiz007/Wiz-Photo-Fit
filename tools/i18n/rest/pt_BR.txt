@@ -1,0 +1,256 @@
+Adicionar outro item
+Adicionar aos Meus
+Quase pronto
+Fundo
+Conferir
+Serve
+Antes e depois
+Melhor qualidade
+Não foi possível trocar o fundo desta foto.
+Manter
+Azul claro
+Fundo não alterado: %1$s
+Branco
+As duas servem
+= %1$d × %2$d px  ·  %3$s
+  ·  a %1$d dpi
+Não encontrou?
+Não encontrou? Crie um tamanho próprio: digite largura, altura e KB do seu formulário.
+Foto + assinatura de %1$s prontas
+Um cartão pequeno com o Snip e o link do Play. Suas fotos nunca aparecem nele.
+Feito com o Wiz Photo Fit
+Use a ferramenta de fundo.
+precisa de cor clara
+precisa de branco
+%1$d × %2$d px (precisa de %3$d × %4$d)
+Recorte de novo no tamanho exato.
+%1$d dpi (precisa de %2$d)
+Salve de novo para redefinir os dpi.
+%1$d %% da altura (meta %2$d %%)
+Use o ajuste automático do rosto.
+%1$s (precisa de %2$s)
+Exporte como %1$s.
+%1$s KB (precisa de %2$s)
+Toque em Maior.
+Toque em Menor.
+Papel limpo
+Fundo branco, tinta nítida
+Limpar
+Comparação antes e depois. Use os botões Original e Final abaixo.
+Comprimindo %1$d de %2$d
+Conferido em várias fontes
+As fontes divergem: confira de novo
+Quase confirmado
+Seu próprio tamanho
+Continuar %1$s · %2$s
+Cópias (máx. %1$d)
+Copiar e editar
+Copie os números do seu formulário
+Não foi possível abrir esta foto. Tente outra.
+Tamanho próprio
+Linhas de corte
+Tamanho em pixels / cm
+Descartar
+Descartar este tamanho?
+DPI
+Cada foto abaixo de
+Editar tamanho
+DPI deve estar entre 50 e 1200.
+DPI deve estar entre 50 e 1200
+Digite largura e altura
+O KB mínimo é maior que o máximo
+O KB mínimo é maior que o máximo.
+KB deve ser um número inteiro de até 20000.
+KB deve ser um número inteiro
+Digite largura e altura. Só KB? Use Comprimir.
+Esse tamanho é grande demais (máx. 10000 px por lado).
+Grande demais: %1$d × %2$d px (máx. 6000)
+Foto de prova
+Documento extra
+Rosto encontrado e centralizado
+Mova o rosto para dentro do oval
+Contas, recibos e garantias em um só lugar
+Tabelas de nível para tanques de combustível, offline
+Densidade do combustível a 15 °C, na hora
+Fotos com local e hora
+Testes de GPS privados para desenvolvedores
+Escaneie, una e reduza PDFs
+Nenhum app de e-mail encontrado. Endereço copiado: %1$s
+Tamanho do arquivo (KB)
+Tamanho do arquivo abaixo de
+Corrigir erro de tamanho
+Formato
+%1$d formulários · escolha o seu
+Dê um nome
+Agricultura
+Bancos
+Defesa
+Documentos oficiais
+Depois do 12.º ano: engenharia e outros
+Nível de graduação
+RG / Passaporte
+Medicina e enfermagem
+Meus
+NTA (JEE / CUET)
+Ferrovias
+Escola (antes do 12.º ano)
+SSC
+PSC estadual e polícia
+UPSC
+Altura (%1$s)
+qualquer fundo
+fundo azul claro
+fundo branco
+%1$s a %2$d dpi · %3$s
+Escolha um tamanho e imprima várias fotos em uma folha
+RG / Passaporte
+Código (começa com WPF1.)
+Cole o código enviado por um amigo ou lan house
+Adicionar um tamanho compartilhado
+Tinta preta
+Tinta azul
+Manter a cor
+Uma imagem com a foto em cima e a assinatura embaixo
+Juntar foto + assinatura
+Foto + assinatura juntas
+Juntando foto + assinatura…
+qualquer KB
+pelo menos %1$d KB
+%1$d KB
+%1$d–%2$d KB
+até %1$d KB
+%1$s KB
+Manter
+Continuar editando
+Extra
+Assinatura do responsável
+Foto de cartão-postal
+Rótulo
+Organizando %1$d fotos…
+Este formulário agora tira sua foto ao vivo com a câmera. Talvez você só precise da assinatura.
+Maior lado
+Crie seu próprio tamanho
+Fazer %1$s
+Fazendo…
+Fazendo sua %1$s
+Muitas fotos para um tamanho-alvo
+KB máx.
+KB máx. (vazio = sem limite)
+%1$d MB
+KB mín.
+KB mín. (opcional)
+Fotos de %1$s × %2$s mm
+Verificando as ferramentas de rosto e fundo…
+Google Play Services · %1$d.%2$d de %3$d MB · só uma vez
+O Google Play Services está baixando · só uma vez
+Obtendo as ferramentas de rosto e fundo
+Ferramentas de rosto e fundo não estão prontas
+Ferramentas de rosto e fundo prontas
+Prontas para usar no seu celular
+Outras ferramentas gratuitas da Wiz Labs
+ (meu)
+%1$d fotos
+Este formulário pede isso
+Alguns formulários pedem isso
+Nome + data na foto
+Nome (ex.: Meu formulário da faculdade)
+Necessário: %1$s
+Próxima: %1$s
+Nenhuma prova encontrada
+Não encontrado
+Não é uma ferramenta oficial. Embaixadas e órgãos de passaporte mudam as regras: confira antes de imprimir.
+Código inválido
+Observação (opcional)
+Observações
+Nada aqui ainda.
+Nada para editar.
+Nada para imprimir
+Um instante
+1. Foto
+Só KB? Use Comprimir
+Abrir
+Abrindo sua foto…
+Ou só uma parte
+ou
+Outro tamanho (mm)
+Preenchido para atingir o tamanho mínimo (imagem inalterada).
+Foto + assinatura
+Papel
+%1$s está pronta
+Colar
+PDF (imprime no tamanho exato)
+Data (DD/MM/AAAA)
+Foto %1$d
+Foto + assinatura
+Escolha até 100 fotos. Tudo fica no seu celular.
+Pince para ampliar · arraste para mover
+Tamanho do portal %1$s
+Pré-visualização
+Imprima a 100 %% / "tamanho real" (sem ajustar à página) para cada foto ficar com exatamente %1$s × %2$s mm.
+Folha de impressão
+O que fica no seu celular
+%1$d px
+Pronto!
+Remover
+Redefinir
+Girar
+Salvar como modelo
+Salvar tamanho
+  ·  %1$d salvas
+Salvo em %1$s
+Comprimir para KB
+Foto de prova
+Foto e assinatura de prova
+Corrigir erro de tamanho
+Busque uma prova, ex.: SSC, NEET, PAN
+Abre seu app de e-mail
+Compartilhar fotos
+Compartilhar / imprimir
+Compartilhar tamanho
+Compartilhar %1$s
+Ver a introdução de novo
+Snip, o ajudante
+Assinatura (tamanho comum)
+Tinta preta em papel branco. Edite o tamanho se seu formulário for diferente.
+qualquer tamanho
+Os tamanhos mudam todo ano. Veja seu edital mais recente e edite o tamanho se for diferente.
+Quase. Um toque resolve.
+Oi, eu sou o Snip. Eu faço fotos caberem.
+Encontrei %1$d resultados.
+Encontrei.
+Tarde da noite? Sem pressa.
+Obtendo a ferramenta de fundo… %1$d%%
+A ferramenta de fundo precisa do Google Play Services.
+Tente um tamanho próprio.
+Serve para %1$s. Pronto para enviar.
+Continuar de onde parou?
+As fotos salvas aparecem aqui.
+Diga o que o portal pediu.
+Som e toque
+Sons suaves para resultados e toques
+Fontes (editais públicos)
+%1$d × %2$d px
+Reduzindo…
+Trocando o fundo
+Fundo mantido como está
+Ferramenta ainda não está pronta
+Localizando você e suavizando a borda do cabelo
+Limpando o papel
+Recortando para %1$d × %2$d px
+Pronto
+Ajustando para %1$s
+Testando a melhor qualidade que cabe
+Etapa %1$d de %2$d
+Adicionando nome e data
+Intensidade
+Toque para escolher
+Toque no que você precisa
+Tente um tamanho próprio.
+2. Assinatura
+Unidade
+Versão %1$s · Wiz Labs
+Aguardando
+Largura (%1$s)
+Trabalhando… (toque para parar)
+Seu nome
+Seu próprio tamanho
