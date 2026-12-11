@@ -137,7 +137,7 @@
     <string name="ink_black">Siyah mürekkep</string>
     <string name="ink_blue">Mavi mürekkep</string>
     <string name="ink_keep">Rengi koru</string>
-    <string name="intro_1_b">SSC, NEET, UPSC, banka formları, pasaport ve daha fazlasını ara. Boyutlar resmi duyurulardan gelir.</string>
+    <string name="intro_1_b">SSC, NEET, UPSC, banka formları, pasaport ve daha fazlasını ara. Her sınav resmî web sitesine bağlanır.</string>
     <string name="intro_1_t">Sınavını seç</string>
     <string name="intro_2_b">Yüzünü veya imzanı çerçevelemek için kılavuzları sürükle. Photo Fit her kuralı denetler.</string>
     <string name="intro_2_t">Kırp ve kontrol et</string>
@@ -302,7 +302,7 @@
     <string name="sound_touch">Ses ve dokunuş</string>
     <string name="sounds">Sesler</string>
     <string name="sounds_sub">Sonuçlar ve dokunuşlar için yumuşak sesler</string>
-    <string name="sources">Kaynaklar (resmî duyurular)</string>
+    <string name="sources">Daha fazla kaynak</string>
     <string name="spec_px">%1$d × %2$d px</string>
     <string name="squeezing">Küçültülüyor…</string>
     <string name="start">Başla</string>
@@ -346,4 +346,8 @@
         <item quantity="one">%d kontrolün düzeltilmesi gerek. Kolay.</item>
         <item quantity="other">%d kontrolün düzeltilmesi gerek. Kolay.</item>
     </plurals>
+    <string name="disclaimer_full">Wiz Photo Fit; hiçbir devlet kurumu, pasaport dairesi, büyükelçilik veya sınav kuruluşuyla bağlantılı değildir. Yüklemeden önce mutlaka resmî duyuruyu kontrol edin; her boyut resmî web sitesine bağlanır.</string>
+    <string name="disclaimer_short">Devlet uygulaması değildir. Kaynaklar her sınavda.</string>
+    <string name="official_source">Resmî web sitesi: %1$s</string>
+    <string name="check_official">Resmî duyuruyu kontrol edin</string>
 </resources>

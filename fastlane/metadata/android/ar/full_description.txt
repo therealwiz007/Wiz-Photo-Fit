@@ -1,5 +1,7 @@
 اصنع صورة جواز السفر والهوية والتأشيرة من هاتفك، وصغّر حجم الصورة إلى KB محدد، واطبع ورقة 4x6 أو A4. كما يضبط الصور والتواقيع للنماذج الإلكترونية.
 
+غير تابع لأي جهة حكومية أو مكتب جوازات أو سفارة أو هيئة امتحانات. تحقّق دائمًا من أحدث إعلان رسمي قبل الرفع: الموقع الرسمي لكل امتحان ومكتب جوازات وسفارة مرتبط في التطبيق وأدناه.
+
 يجمع Wiz Photo Fit ثلاث أدوات في تطبيق واحد: صورة جواز السفر والهوية مع ورقة طباعة، وتصغير حجم الصور إلى KB (دفعة واحدة)، وصور وتواقيع بمقاس بكسل وKB دقيق للنماذج الإلكترونية.
 
 ★ طريقة العمل
@@ -9,7 +11,7 @@
 4. راجع النتيجة، وقارن قبل وبعد، ثم احفظ أو شارك بصيغة JPG أو PNG أو PDF.
 
 ★ صورة جواز السفر والهوية
-• مقاسات جواز السفر والتأشيرة: الهند وأمريكا (2x2 بوصة) وبريطانيا وشنغن وكندا وأستراليا والإمارات والصين ومقاس الطابع
+• مقاسات جواز السفر والتأشيرة: الهند وأمريكا (2x2 بوصة) وبريطانيا وشنغن وكندا والإمارات والصين ومقاس الطابع
 • دليل الوجه وضبط الوجه تلقائيا وخلفية بيضاء أو زرقاء فاتحة (أدوات الوجه والخلفية تُنزَّل مرة واحدة عبر Google Play services)
 • ورقة طباعة: عدة صور على ورق 4x6 بوصة أو A4 مع خطوط القص، بصيغة JPG أو PDF بالحجم الحقيقي
 • تحتاج مقاسا آخر مثل 3x4 سم؟ أنشئه بأداة المقاسات
@@ -20,7 +22,7 @@
 • فحص نجاح أو فشل للأبعاد وKB والصيغة والخلفية، مع شريط مقارنة قبل وبعد
 
 ★ صور وتواقيع للنماذج
-• 35 مقاسا لامتحانات ومعاملات الهند، بالبكسل وKB الدقيقين
+• 36 مقاسا لامتحانات ومعاملات الهند، بالبكسل وKB الدقيقين
 • منظّف التوقيع: ورق أكثر بياضا وحبر أغمق
 • مقاس خاص بوحدة px أو cm أو mm أو بوصة مع DPI ونطاق KB، ويمكن مشاركته برمز
 
@@ -31,13 +33,30 @@
 
 ★ خاص وخفيف
 • بدون حساب. تُعالَج صورك على هاتفك ولا يرفعها التطبيق
-• يستخدم منتقي الصور والكاميرا في Android دون إذن تخزين أو كاميرا
-• حجم تنزيل صغير. نصوص التطبيق بالإنجليزية
+
+★ المواقع الرسمية
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN https://www.incometax.gov.in
+India passport https://www.passportindia.gov.in
+OCI https://ociservices.gov.in
+USA passport https://www.usa.gov/passport
+UK passport https://www.gov.uk/photos-for-passports
+Canada passport https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+Schengen visa https://home-affairs.ec.europa.eu/policies/schengen_en
+UAE visa https://icp.gov.ae
+China visa https://cs.mfa.gov.cn
 
 ★ أسئلة
 كيف أصنع صورة جواز السفر بالهاتف؟ افتح ID / Passport، اضبط وجهك، اختر الخلفية، ثم اطبع الورقة.
-كيف أصغّر الصورة إلى 100 KB؟ استخدم Compress، اختر 100 KB، ثم احفظ.
 
 تتغير شروط الصور: راجع دائما القواعد الرسمية للجهة المعنية. Wiz Photo Fit أداة مستقلة من Wiz Labs وغير تابعة لأي جهة رسمية.
 
-المزيد من Wiz Labs: Wiz PDF Master وWiz GPS Camera وWiz Bill Box وWiz DNS Changer وWiz Mock GPS. المطوّر: Wiz Labs.
+المزيد من Wiz Labs: Wiz PDF Master وWiz GPS Camera وWiz Bill Box وWiz Mock GPS. المطوّر: Wiz Labs.

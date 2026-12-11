@@ -36,6 +36,7 @@ object PresetJson {
             id = o.getString("id"), group = o.optString("group", "mine"), name = o.getString("name"), parts = parts,
             confidence = conf, remarks = o.optString("remarks").ifEmpty { null },
             sources = o.optJSONArray("sources")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
+            officialUrl = o.optString("officialUrl").takeIf { it.startsWith("https://") },
             mine = mine || o.optBoolean("mine"), copiedFrom = o.optString("copiedFrom").ifEmpty { null },
         )
     }

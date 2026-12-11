@@ -1,5 +1,7 @@
 Telefonunda vesikalık, pasaport ve vize fotoğrafı yap, fotoğraf boyutunu tam KB değerine küçült ve 4x6 veya A4 baskı sayfası hazırla. Online formlar için fotoğraf ve imzayı da ayarlar.
 
+Hiçbir devlet kurumu, pasaport dairesi, büyükelçilik veya sınav kuruluşuyla bağlantılı değildir. Yüklemeden önce her zaman en güncel resmî duyuruyu kontrol edin: her sınavın, pasaport dairesinin ve büyükelçiliğin resmî web sitesi uygulamada ve aşağıda bağlantılıdır.
+
 Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğraf, fotoğraf boyutu küçültme KB (toplu sıkıştırıcı) ve online formlar için piksel ve KB olarak tam ölçülü fotoğraf ile imza.
 
 ★ NASIL ÇALIŞIR
@@ -9,7 +11,7 @@ Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğ
 4. Sonucu kontrol et, önce ve sonrayı karşılaştır, JPG, PNG veya PDF olarak kaydet ya da paylaş.
 
 ★ VESİKALIK VE PASAPORT FOTOĞRAFI
-• Pasaport ve vize ölçüleri: Hindistan, ABD (2x2 inç), Birleşik Krallık, Schengen, Kanada, Avustralya, BAE, Çin ve pul boyutu
+• Pasaport ve vize ölçüleri: Hindistan, ABD (2x2 inç), Birleşik Krallık, Schengen, Kanada, BAE, Çin ve pul boyutu
 • Yüz kılavuzu, otomatik yüz uyumu ve beyaz veya açık mavi arka plan (yüz ve arka plan araçları bir kez Google Play services üzerinden indirilir)
 • Baskı sayfası: 4x6 inç veya A4 kağıda kesme çizgili birçok fotoğraf, JPG veya gerçek boyutlu PDF olarak
 • Başka bir ölçü mü lazım, örneğin 3x4 cm? Ölçü oluşturucuyla kendin yap
@@ -20,7 +22,7 @@ Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğ
 • Geçti veya kaldı kontrolü: boyutlar, KB, biçim ve arka plan; önce ve sonra kaydırıcısı
 
 ★ FORMLAR İÇİN FOTOĞRAF VE İMZA
-• Hindistan sınavları ve belgeleri için 35 ölçü, tam piksel ve KB ile fotoğraf ve imza
+• Hindistan sınavları ve belgeleri için 36 ölçü, tam piksel ve KB ile fotoğraf ve imza
 • İmza temizleyici: kağıt daha beyaz, mürekkep daha koyu
 • px, cm, mm veya inç cinsinden kendi ölçün, DPI ve KB aralığıyla; kodla paylaşılabilir
 
@@ -31,13 +33,30 @@ Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğ
 
 ★ ÖZEL VE HAFİF
 • Hesap yok. Fotoğrafların telefonunda işlenir, uygulama bunları yüklemez
-• Android'in fotoğraf seçicisini ve kamerasını kullanır, depolama veya kamera izni gerekmez
-• Küçük indirme. Uygulama metinleri İngilizcedir
+
+★ RESMÎ WEB SİTELERİ
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN https://www.incometax.gov.in
+India passport https://www.passportindia.gov.in
+OCI https://ociservices.gov.in
+USA passport https://www.usa.gov/passport
+UK passport https://www.gov.uk/photos-for-passports
+Canada passport https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+Schengen visa https://home-affairs.ec.europa.eu/policies/schengen_en
+UAE visa https://icp.gov.ae
+China visa https://cs.mfa.gov.cn
 
 ★ SORULAR
 Telefonla vesikalık fotoğraf nasıl yapılır? ID / Passport'u aç, yüzünü hizala, arka planı seç ve sayfayı yazdır.
-Fotoğraf 100 KB'ye nasıl küçültülür? Compress aracını aç, 100 KB'yi seç ve kaydet.
 
 Fotoğraf kuralları değişebilir: her zaman resmî kuralları kontrol et. Wiz Photo Fit, Wiz Labs'in bağımsız bir aracıdır ve hiçbir resmî kurumla bağlantılı değildir.
 
-Wiz Labs'ten daha fazlası: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz DNS Changer, Wiz Mock GPS. Geliştirici: Wiz Labs.
+Wiz Labs'ten daha fazlası: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS. Geliştirici: Wiz Labs.

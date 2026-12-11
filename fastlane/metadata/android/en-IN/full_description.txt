@@ -1,55 +1,73 @@
 Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
 
+Not affiliated with any government, passport office, embassy or exam body. Always check the latest official notice before you upload: the official website of each exam, passport office and embassy is linked in the app and below.
+
 Wiz Photo Fit is a photo resizer and signature resizer for online forms. Pick your exam, pick a photo, crop with guides, and get a file that fits the limit, like a 20-50 KB photo and a 10-20 KB signature. A pass/fail check tells you if size, KB and format are right before you save. Snip, a small helper, reacts as you search and check.
 
 ★ PHOTO + SIGNATURE TOGETHER
 • Make the photo and the signature for an exam in one go, then see both checked before you save
 • Add a name and date strip on the photo for forms that ask for it
-• Home screen shortcuts for exams, Compress and Fix a size error
 
 ★ FIX A SIZE ERROR
 • The portal said "photo must be 20-50 KB, 200 x 230 px"? Type those numbers and tap Make it fit
-• Works for a photo or a signature, in px, cm or mm, as JPG or PNG
-• Save the numbers as your own preset
 
-★ EXAM PHOTO & SIGNATURE RESIZER (35 EXAM SIZES)
-• Ready sizes for government jobs, bank exams, entrance tests and school forms
+★ EXAM PHOTO & SIGNATURE RESIZER (36 EXAM SIZES)
 • Photo resize in KB: the file lands inside the limit (20 KB, 50 KB, 100 KB, 200 KB ...)
-• Signature resize: 10 KB to 20 KB, 140 x 60 px, with a cleaner that turns the paper white and the ink darker
-• Thumb impression, handwritten declaration and parent signature sizes where the exam asks for them
-• Exact pixels, cm and DPI. Join photo and signature into one image
 
 ★ PASS/FAIL CHECK AND COMPARE
 • Every result is checked for dimensions, KB range, format, DPI, background colour and, for ID photos, face size
-• Before and after slider to compare the original with the final file
-• Light and dark themes
 
 ★ MAKE YOUR OWN SIZE
 • Enter width and height in px, cm, mm or inch, the DPI and the min / max KB from any notification
-• Copy and edit any exam size, save it, and share it with friends or a cyber cafe as a code
 
 ★ PASSPORT SIZE PHOTO & ID PHOTO
-• Passport size photo for India passport, visa and OCI, plus USA 2x2 inch, UK, Schengen, Canada, Australia, UAE, China and stamp size
+• Passport size photo for India passport, visa and OCI, plus USA 2x2 inch, UK, Schengen, Canada, UAE, China and stamp size
 • Face guide, automatic face fit and white or light-blue background (the one-time face and background tools come from Google Play services)
 • Print sheet: many passport photos on 4x6 inch or A4 paper with cut lines, as JPG or true-size PDF
 
 ★ COMPRESS PHOTO TO KB (REDUCE PHOTO SIZE)
 • Compress many photos at once to 20 KB, 50 KB, 100 KB, 200 KB or 500 KB
-• Reduce the longest side, convert to JPG, WEBP or PNG, save all or share all
-
-★ EXAMS SUPPORTED
-SSC CGL / CHSL / MTS / Steno, SSC GD, UPSC CSE / NDA / CDS / CAPF, RRB NTPC / Group D / ALP / JE, IBPS PO / Clerk / SO / RRB, SBI PO / Clerk, RBI Grade B / Assistant, JEE Main, JEE Advanced, BITSAT, MHT CET, WBJEE, COMEDK UGET, NEET UG, NEET PG / MDS, CUET UG / PG, GATE, CAT, XAT, CLAT, NIFT, NATA, ICAR AIEEA PG / JRF, UGC NET / CSIR NET, CTET / TET, BPSC, MPSC, UP Police, Agniveer, Navodaya JNVST, Sainik School AISSEE, NMMS / NTSE / Olympiad, PAN card (NSDL and UTIITSL).
 
 ★ PRIVATE AND LIGHT
 • No login. Your photos are processed on your phone and are not uploaded by the app
-• Uses Android's own photo picker and camera, so the app needs no storage or camera permission
-• Small download
 
-★ QUESTIONS
-How do I resize a photo to 50 KB? Choose your exam or the Compress tool, pick the photo and set the KB limit.
-How do I resize a signature to 20 KB? Open your exam, choose Signature, crop, and save. The cleaner makes the ink darker.
-Can I make a passport size photo? Yes. Choose ID / Passport, fit your face, pick a background and print on a 4x6 or A4 sheet.
+★ OFFICIAL WEBSITES (EXAMS SUPPORTED)
+UPSC CSE / NDA / CDS / CAPF: https://upsc.gov.in
+SSC CGL / CHSL / MTS / GD: https://ssc.gov.in
+NTA: NEET UG, JEE Main, CUET UG / PG, UGC NET, CSIR NET, ICAR AIEEA PG, AISSEE: https://nta.ac.in
+NEET PG / MDS: https://nbe.edu.in
+RRB NTPC / Group D / ALP / JE: https://indianrailways.gov.in
+IBPS PO / Clerk / SO / RRB: https://ibps.in
+SBI PO / Clerk: https://sbi.co.in
+RBI Grade B / Assistant: https://opportunities.rbi.org.in
+JEE Advanced: https://jeeadv.ac.in
+BITSAT: https://www.bitsadmission.com
+MHT CET: https://cetcell.mahacet.org
+WBJEE: https://wbjeeb.nic.in
+COMEDK UGET: https://www.comedk.org
+GATE: https://gate2026.iitg.ac.in
+CAT: https://iimcat.ac.in
+XAT: https://xatonline.in
+CLAT: https://consortiumofnlus.ac.in
+NIFT: https://www.nift.ac.in
+NATA: https://www.nata.in
+CTET: https://ctet.nic.in
+BPSC: https://bpsc.bihar.gov.in
+MPSC: https://mpsc.gov.in
+UP Police: https://uppbpb.gov.in
+Agniveer: https://joinindianarmy.nic.in
+Navodaya JNVST: https://navodaya.gov.in
+PAN card (NSDL): https://www.incometax.gov.in
+PAN card (UTIITSL): https://www.pan.utiitsl.com
+India passport: https://www.passportindia.gov.in
+OCI: https://ociservices.gov.in
+USA passport: https://www.usa.gov/passport
+UK passport: https://www.gov.uk/photos-for-passports
+Canada passport: https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+Schengen visa: https://home-affairs.ec.europa.eu/policies/schengen_en
+UAE visa: https://icp.gov.ae
+China visa: https://cs.mfa.gov.cn
 
 Exam photo sizes change every year, so always check your latest official notification. Every size can be edited. Wiz Photo Fit is an independent tool by Wiz Labs and is not affiliated with any government body or exam authority.
 
-More from Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz DNS Changer, Wiz Mock GPS. Developer: Wiz Labs.
+More from Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS. Developer: Wiz Labs.

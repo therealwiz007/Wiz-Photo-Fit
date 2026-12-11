@@ -61,6 +61,7 @@ fun IntroGuide(onDone: () -> Unit) {
         Spacer(Modifier.height(10.dp))
         Text(stringResource(c.body), color = Wiz.Muted, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.weight(1f))
+        com.wizlabs.photofit.ui.components.Disclaimer(center = true, modifier = Modifier.padding(bottom = 14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             repeat(cards.size) { n -> Box(Modifier.size(8.dp).clip(CircleShape).background(if (n == i) Wiz.AccentInk else Wiz.Line)) }
         }

@@ -1,5 +1,7 @@
 Làm ảnh thẻ, ảnh hộ chiếu và visa ngay trên điện thoại, giảm dung lượng ảnh về đúng KB và in tờ 4x6 hoặc A4. Cũng chỉnh ảnh và chữ ký cho biểu mẫu trực tuyến.
 
+Không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Luôn kiểm tra thông báo chính thức mới nhất trước khi tải lên: trang web chính thức của từng kỳ thi, cơ quan hộ chiếu và đại sứ quán có liên kết trong ứng dụng và bên dưới.
+
 Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ in, giảm dung lượng ảnh theo KB (hàng loạt), và ảnh cùng chữ ký đúng kích thước pixel và KB cho biểu mẫu trực tuyến.
 
 ★ CÁCH DÙNG
@@ -9,7 +11,7 @@ Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ
 4. Kiểm tra kết quả, so sánh trước và sau, rồi lưu hoặc chia sẻ dạng JPG, PNG hoặc PDF.
 
 ★ ẢNH THẺ VÀ HỘ CHIẾU
-• Kích thước hộ chiếu và visa: Ấn Độ, Mỹ (2x2 inch), Anh, Schengen, Canada, Úc, UAE, Trung Quốc và cỡ tem
+• Kích thước hộ chiếu và visa: Ấn Độ, Mỹ (2x2 inch), Anh, Schengen, Canada, UAE, Trung Quốc và cỡ tem
 • Khung hướng dẫn khuôn mặt, tự căn mặt và nền trắng hoặc xanh nhạt (công cụ mặt và nền tải một lần qua Google Play services)
 • Tờ in: nhiều ảnh trên giấy 4x6 inch hoặc A4 có đường cắt, dạng JPG hoặc PDF đúng kích thước thật
 • Cần cỡ khác như 3x4 cm? Tự tạo bằng công cụ tạo kích thước
@@ -20,7 +22,7 @@ Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ
 • Kiểm tra đạt hoặc chưa đạt: kích thước, KB, định dạng và nền, kèm thanh trượt trước và sau
 
 ★ ẢNH VÀ CHỮ KÝ CHO BIỂU MẪU
-• 35 kích thước kỳ thi và giấy tờ của Ấn Độ, ảnh và chữ ký đúng pixel và KB
+• 36 kích thước kỳ thi và giấy tờ của Ấn Độ, ảnh và chữ ký đúng pixel và KB
 • Làm sạch chữ ký: giấy trắng hơn, mực đậm hơn
 • Kích thước riêng theo px, cm, mm hoặc inch, kèm DPI và khoảng KB, chia sẻ bằng mã
 
@@ -31,13 +33,30 @@ Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ
 
 ★ RIÊNG TƯ VÀ NHẸ
 • Không cần tài khoản. Ảnh được xử lý trên điện thoại, ứng dụng không tải ảnh lên
-• Dùng trình chọn ảnh và camera của Android, không cần quyền bộ nhớ hay camera
-• Dung lượng tải nhỏ. Văn bản trong ứng dụng bằng tiếng Anh
+
+★ TRANG WEB CHÍNH THỨC
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN https://www.incometax.gov.in
+India passport https://www.passportindia.gov.in
+OCI https://ociservices.gov.in
+USA passport https://www.usa.gov/passport
+UK passport https://www.gov.uk/photos-for-passports
+Canada passport https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+Schengen visa https://home-affairs.ec.europa.eu/policies/schengen_en
+UAE visa https://icp.gov.ae
+China visa https://cs.mfa.gov.cn
 
 ★ CÂU HỎI
 Làm ảnh thẻ bằng điện thoại thế nào? Mở ID / Passport, căn khuôn mặt, chọn nền rồi in tờ ảnh.
-Giảm ảnh xuống 100 KB thế nào? Dùng Compress, chọn 100 KB rồi lưu.
 
 Quy định ảnh có thể thay đổi: luôn kiểm tra quy định chính thức. Wiz Photo Fit là công cụ độc lập của Wiz Labs và không liên kết với cơ quan nhà nước nào.
 
-Thêm từ Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz DNS Changer, Wiz Mock GPS. Nhà phát triển: Wiz Labs.
+Thêm từ Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS. Nhà phát triển: Wiz Labs.

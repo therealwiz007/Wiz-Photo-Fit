@@ -137,7 +137,7 @@
     <string name="ink_black">حبر أسود</string>
     <string name="ink_blue">حبر أزرق</string>
     <string name="ink_keep">إبقاء اللون</string>
-    <string name="intro_1_b">ابحث عن SSC وNEET وUPSC ونماذج البنوك وجواز السفر وغيرها. الأحجام من إعلانات رسمية.</string>
+    <string name="intro_1_b">ابحث عن SSC وNEET وUPSC ونماذج البنوك وجواز السفر وغيرها. لكل امتحان رابط لموقعه الرسمي.</string>
     <string name="intro_1_t">اختر امتحانك</string>
     <string name="intro_2_b">اسحب الأدلة لتأطير وجهك أو توقيعك. يفحص Photo Fit كل قاعدة.</string>
     <string name="intro_2_t">اقتصّ وتحقق</string>
@@ -302,7 +302,7 @@
     <string name="sound_touch">الصوت واللمس</string>
     <string name="sounds">الأصوات</string>
     <string name="sounds_sub">أصوات هادئة للنتائج واللمس</string>
-    <string name="sources">المصادر (إعلانات رسمية)</string>
+    <string name="sources">مراجع إضافية</string>
     <string name="spec_px">%1$d × %2$d بكسل</string>
     <string name="squeezing">جارٍ التصغير…</string>
     <string name="start">ابدأ</string>
@@ -350,4 +350,8 @@
         <item quantity="many">%d فحصاً يحتاج إصلاحاً. الأمر سهل.</item>
         <item quantity="other">%d فحص يحتاج إصلاحاً. الأمر سهل.</item>
     </plurals>
+    <string name="disclaimer_full">Wiz Photo Fit غير تابع لأي جهة حكومية أو مكتب جوازات أو سفارة أو هيئة امتحانات. تحقّق دائمًا من الإعلان الرسمي قبل الرفع؛ كل مقاس مرتبط بالموقع الرسمي.</string>
+    <string name="disclaimer_short">ليس تطبيقًا حكوميًا. المصادر في كل امتحان.</string>
+    <string name="official_source">الموقع الرسمي: %1$s</string>
+    <string name="check_official">راجع الإعلان الرسمي</string>
 </resources>

@@ -137,7 +137,7 @@
     <string name="ink_black">Encre noire</string>
     <string name="ink_blue">Encre bleue</string>
     <string name="ink_keep">Garder la couleur</string>
-    <string name="intro_1_b">Cherchez SSC, NEET, UPSC, formulaires bancaires, passeport et plus. Les tailles viennent d\'avis publics.</string>
+    <string name="intro_1_b">Cherchez SSC, NEET, UPSC, formulaires bancaires, passeport et plus. Chaque examen renvoie vers son site officiel.</string>
     <string name="intro_1_t">Choisissez votre examen</string>
     <string name="intro_2_b">Faites glisser les repères pour cadrer votre visage ou signature. Photo Fit vérifie chaque règle.</string>
     <string name="intro_2_t">Recadrez et vérifiez</string>
@@ -302,7 +302,7 @@
     <string name="sound_touch">Son et toucher</string>
     <string name="sounds">Sons</string>
     <string name="sounds_sub">Sons doux pour les résultats et les touches</string>
-    <string name="sources">Sources (avis publics)</string>
+    <string name="sources">Plus de références</string>
     <string name="spec_px">%1$d × %2$d px</string>
     <string name="squeezing">Réduction…</string>
     <string name="start">Commencer</string>
@@ -347,4 +347,8 @@
         <item quantity="many">%d contrôles à corriger. Facile.</item>
         <item quantity="other">%d contrôles à corriger. Facile.</item>
     </plurals>
+    <string name="disclaimer_full">Wiz Photo Fit n\'est affiliée à aucun organisme gouvernemental, bureau des passeports, ambassade ou organisme d\'examen. Vérifiez toujours l\'avis officiel avant de téléverser ; chaque taille renvoie vers le site officiel.</string>
+    <string name="disclaimer_short">Pas une appli gouvernementale. Sources dans chaque examen.</string>
+    <string name="official_source">Site officiel : %1$s</string>
+    <string name="check_official">Consulter l\'avis officiel</string>
 </resources>

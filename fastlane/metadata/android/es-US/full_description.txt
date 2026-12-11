@@ -1,5 +1,7 @@
 Haz foto pasaporte, carnet y visa en tu móvil, reduce el tamaño de una foto a los KB exactos y imprime una hoja 4x6 o A4. También redimensiona fotos y firmas para formularios.
 
+No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Revisa siempre el último aviso oficial antes de subir tus archivos: el sitio web oficial de cada examen, oficina de pasaportes y embajada está enlazado en la app y abajo.
+
 Wiz Photo Fit tiene tres herramientas en una app: foto pasaporte e ID con hoja de impresión, reducir tamaño de foto en KB (compresor por lotes) y fotos y firmas con tamaño exacto en píxeles y KB para trámites en línea.
 
 ★ CÓMO FUNCIONA
@@ -9,7 +11,7 @@ Wiz Photo Fit tiene tres herramientas en una app: foto pasaporte e ID con hoja d
 4. Revisa el resultado, compara antes y después y guarda o comparte en JPG, PNG o PDF.
 
 ★ FOTO PASAPORTE Y FOTO CARNET
-• Tamaños para pasaporte y visa de India, EE. UU. (2x2 pulgadas), Reino Unido, Schengen, Canadá, Australia, EAU, China y tamaño sello
+• Tamaños para pasaporte y visa de India, EE. UU. (2x2 pulgadas), Reino Unido, Schengen, Canadá, EAU, China y tamaño sello
 • Guía de rostro, ajuste automático del rostro y fondo blanco o azul claro (las herramientas de rostro y fondo se descargan una vez desde Google Play services)
 • Hoja de impresión: varias fotos en papel 4x6 pulgadas o A4 con líneas de corte, en JPG o PDF a tamaño real
 • ¿Necesitas otra medida, como 3x4 cm? Créala con el constructor de tamaños
@@ -20,7 +22,7 @@ Wiz Photo Fit tiene tres herramientas en una app: foto pasaporte e ID con hoja d
 • Control de aprobado o error: medidas, KB, formato y fondo, con deslizador de antes y después
 
 ★ FOTO Y FIRMA PARA FORMULARIOS
-• 35 tamaños de exámenes y trámites de India, con foto y firma en píxeles y KB exactos
+• 36 tamaños de exámenes y trámites de India, con foto y firma en píxeles y KB exactos
 • Limpiador de firma: papel más blanco y tinta más oscura
 • Tamaño propio en px, cm, mm o pulgadas, con DPI y rango de KB, que puedes compartir con un código
 
@@ -31,13 +33,30 @@ Wiz Photo Fit tiene tres herramientas en una app: foto pasaporte e ID con hoja d
 
 ★ PRIVADA Y LIGERA
 • Sin cuenta. Tus fotos se procesan en tu móvil y la app no las sube
-• Usa el selector de fotos y la cámara de Android, sin permiso de almacenamiento ni cámara
-• Descarga pequeña. Los textos de la app están en inglés
+
+★ SITIOS WEB OFICIALES
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN https://www.incometax.gov.in
+India passport https://www.passportindia.gov.in
+OCI https://ociservices.gov.in
+USA passport https://www.usa.gov/passport
+UK passport https://www.gov.uk/photos-for-passports
+Canada passport https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+Schengen visa https://home-affairs.ec.europa.eu/policies/schengen_en
+UAE visa https://icp.gov.ae
+China visa https://cs.mfa.gov.cn
 
 ★ PREGUNTAS
 ¿Cómo hago una foto pasaporte con el móvil? Abre ID / Pasaporte, ajusta tu rostro, elige el fondo e imprime la hoja.
-¿Cómo reduzco una foto a 100 KB? Usa Comprimir, elige 100 KB y guarda.
 
 Los requisitos de fotos cambian: revisa siempre las reglas oficiales de tu embajada u oficina. Wiz Photo Fit es una herramienta independiente de Wiz Labs y no está afiliada a ningún organismo.
 
-Más de Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz DNS Changer, Wiz Mock GPS. Desarrollador: Wiz Labs.
+Más de Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS. Desarrollador: Wiz Labs.
