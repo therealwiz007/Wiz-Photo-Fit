@@ -346,7 +346,7 @@
         <item quantity="one">%d kontrolün düzeltilmesi gerek. Kolay.</item>
         <item quantity="other">%d kontrolün düzeltilmesi gerek. Kolay.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit, hiçbir devlet kurumu veya sınav kuruluşuyla bağlantılı değildir. Boyutlar resmî duyurulardan alınmıştır; yüklemeden önce mutlaka resmî duyuruyu kontrol edin.</string>
+    <string name="disclaimer_full">Wiz Photo Fit; hiçbir devlet kurumu, pasaport dairesi, büyükelçilik veya sınav kuruluşuyla bağlantılı değildir. Boyutlar resmî duyurulardan alınmıştır; yüklemeden önce mutlaka resmî duyuruyu kontrol edin.</string>
     <string name="disclaimer_short">Devlet uygulaması değildir. Kaynaklar her sınavda.</string>
     <string name="official_source">Resmî kaynak: %1$s</string>
     <string name="check_official">Resmî duyuruyu kontrol edin</string>

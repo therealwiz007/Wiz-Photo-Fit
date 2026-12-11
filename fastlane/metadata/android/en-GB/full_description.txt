@@ -1,6 +1,6 @@
 Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
 
-Not affiliated with any government or exam body. Photo and signature sizes come from each exam's official notice (links in the app and below).
+Not affiliated with any government, passport office, embassy or exam body. Photo and signature sizes come from each exam's or passport office's official notice (links in the app and below).
 
 Wiz Photo Fit is a photo resizer and signature resizer for online forms. Pick your exam, pick a photo, crop with guides, and get a file that fits the limit, like a 20-50 KB photo and a 10-20 KB signature. A pass/fail check tells you if size, KB and format are right before you save. Snip, a small helper, reacts as you search and check.
 
@@ -10,23 +10,18 @@ Wiz Photo Fit is a photo resizer and signature resizer for online forms. Pick yo
 
 ★ FIX A SIZE ERROR
 • The portal said "photo must be 20-50 KB, 200 x 230 px"? Type those numbers and tap Make it fit
-• Works for a photo or a signature, in px, cm or mm, as JPG or PNG
 
-★ EXAM PHOTO & SIGNATURE RESIZER (35 EXAM SIZES)
-• Ready sizes for job, bank exams, entrance tests and school forms
+★ EXAM PHOTO & SIGNATURE RESIZER (36 EXAM SIZES)
 • Photo resize in KB: the file lands inside the limit (20 KB, 50 KB, 100 KB, 200 KB ...)
-• Thumb impression, handwritten declaration and parent signature sizes where the exam asks for them
-• Exact pixels, cm and DPI. Join photo and signature into one image
 
 ★ PASS/FAIL CHECK AND COMPARE
 • Every result is checked for dimensions, KB range, format, DPI, background colour and, for ID photos, face size
 
 ★ MAKE YOUR OWN SIZE
 • Enter width and height in px, cm, mm or inch, the DPI and the min / max KB from any notification
-• Copy and edit any exam size, save it, and share it with friends or a cyber cafe as a code
 
 ★ PASSPORT SIZE PHOTO & ID PHOTO
-• Passport size photo for India passport, visa and OCI, plus USA 2x2 inch, UK, Schengen, Canada, Australia, UAE, China and stamp size
+• Passport size photo for India passport, visa and OCI, plus USA 2x2 inch, UK, Schengen, Canada, UAE, China and stamp size
 • Face guide, automatic face fit and white or light-blue background (the one-time face and background tools come from Google Play services)
 • Print sheet: many passport photos on 4x6 inch or A4 paper with cut lines, as JPG or true-size PDF
 
@@ -62,9 +57,17 @@ MPSC: https://mpsc.gov.in
 UP Police: https://uppbpb.gov.in
 Agniveer: https://joinindianarmy.nic.in
 Navodaya JNVST: https://navodaya.gov.in
-PAN card (NSDL / Protean): https://tinpan.proteantech.in
+PAN card (NSDL): https://www.incometax.gov.in
 PAN card (UTIITSL): https://www.pan.utiitsl.com
+India passport: https://www.passportindia.gov.in
+OCI: https://ociservices.gov.in
+USA passport: https://www.usa.gov/passport
+UK passport: https://www.gov.uk/photos-for-passports
+Canada passport: https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+Schengen visa: https://home-affairs.ec.europa.eu/policies/schengen_en
+UAE visa: https://icp.gov.ae
+China visa: https://cs.mfa.gov.cn
 
 Exam photo sizes change every year, so always check your latest official notification. Every size can be edited. Wiz Photo Fit is an independent tool by Wiz Labs and is not affiliated with any government body or exam authority.
 
-More from Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz DNS Changer, Wiz Mock GPS. Developer: Wiz Labs.
+More from Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS. Developer: Wiz Labs.

@@ -346,7 +346,7 @@
         <item quantity="one">%d जाँच ठीक करनी है। आसान है।</item>
         <item quantity="other">%d जाँचें ठीक करनी हैं। आसान है।</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit किसी सरकारी संस्था या परीक्षा बोर्ड से जुड़ा नहीं है। साइज़ आधिकारिक नोटिस से लिए गए हैं; अपलोड करने से पहले हमेशा आधिकारिक नोटिस ज़रूर देखें।</string>
+    <string name="disclaimer_full">Wiz Photo Fit किसी सरकारी संस्था, पासपोर्ट कार्यालय, दूतावास या परीक्षा बोर्ड से जुड़ा नहीं है। साइज़ आधिकारिक नोटिस से लिए गए हैं; अपलोड करने से पहले हमेशा आधिकारिक नोटिस ज़रूर देखें।</string>
     <string name="disclaimer_short">सरकारी ऐप नहीं है। हर परीक्षा में स्रोत दिए हैं।</string>
     <string name="official_source">आधिकारिक स्रोत: %1$s</string>
     <string name="check_official">आधिकारिक नोटिस देखें</string>

@@ -347,7 +347,7 @@
         <item quantity="many">%d contrôles à corriger. Facile.</item>
         <item quantity="other">%d contrôles à corriger. Facile.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit n\'est affiliée à aucun organisme gouvernemental ou d\'examen. Les tailles proviennent d\'avis officiels ; vérifiez toujours l\'avis officiel avant de téléverser.</string>
+    <string name="disclaimer_full">Wiz Photo Fit n\'est affiliée à aucun organisme gouvernemental, bureau des passeports, ambassade ou organisme d\'examen. Les tailles proviennent d\'avis officiels ; vérifiez toujours l\'avis officiel avant de téléverser.</string>
     <string name="disclaimer_short">Pas une appli gouvernementale. Sources dans chaque examen.</string>
     <string name="official_source">Source officielle : %1$s</string>
     <string name="check_official">Consulter l\'avis officiel</string>

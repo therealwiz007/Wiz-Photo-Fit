@@ -346,7 +346,7 @@
         <item quantity="one">%d check needs a fix. Easy to sort.</item>
         <item quantity="other">%d checks need a fix. Easy to sort.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit is not affiliated with any government or exam body. Sizes are taken from official notices; always check the official notice before you upload.</string>
+    <string name="disclaimer_full">Wiz Photo Fit is not affiliated with any government, passport office, embassy or exam body. Sizes are taken from official notices; always check the official notice before you upload.</string>
     <string name="disclaimer_short">Not a government app. Sources in each exam.</string>
     <string name="official_source">Official source: %1$s</string>
     <string name="check_official">Check the official notice</string>

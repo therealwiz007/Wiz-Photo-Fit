@@ -1,6 +1,6 @@
 Faça foto para documentos, passaporte e visto no celular, reduza o tamanho da foto para os KB exatos e imprima uma folha 4x6 ou A4. Também ajusta fotos e assinaturas para formulários.
 
-Não é afiliado a nenhum órgão do governo ou de exames. Os tamanhos de foto e assinatura vêm do edital oficial de cada exame (links no app e abaixo).
+Não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Os tamanhos de foto e assinatura vêm do aviso oficial de cada exame ou serviço de passaportes (links no app e abaixo).
 
 O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folha de impressão, reduzir foto em KB (compressor em lote) e foto e assinatura com tamanho exato em pixels e KB para formulários online.
 
@@ -11,7 +11,7 @@ O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folh
 4. Veja o resultado, compare antes e depois e salve ou compartilhe em JPG, PNG ou PDF.
 
 ★ FOTO PARA DOCUMENTOS E PASSAPORTE
-• Tamanhos para passaporte e visto: Índia, EUA (2x2 polegadas), Reino Unido, Schengen, Canadá, Austrália, Emirados, China e tamanho selo
+• Tamanhos para passaporte e visto: Índia, EUA (2x2 polegadas), Reino Unido, Schengen, Canadá, Emirados, China e tamanho selo
 • Guia de rosto, ajuste automático do rosto e fundo branco ou azul claro (as ferramentas de rosto e fundo são baixadas uma vez pelo Google Play services)
 • Folha de impressão: várias fotos em papel 4x6 polegadas ou A4 com linhas de corte, em JPG ou PDF em tamanho real
 • Precisa de outra medida, como 3x4 cm? Crie no construtor de tamanhos
@@ -22,7 +22,7 @@ O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folh
 • Verificação de aprovado ou falha: medidas, KB, formato e fundo, com controle deslizante de antes e depois
 
 ★ FOTO E ASSINATURA PARA FORMULÁRIOS
-• 35 tamanhos de provas e documentos da Índia, com foto e assinatura em pixels e KB exatos
+• 36 tamanhos de provas e documentos da Índia, com foto e assinatura em pixels e KB exatos
 • Limpador de assinatura: papel mais branco e tinta mais escura
 • Tamanho próprio em px, cm, mm ou polegadas, com DPI e faixa de KB, que você pode compartilhar por código
 
@@ -44,11 +44,19 @@ RBI https://opportunities.rbi.org.in
 RRB / Railways https://indianrailways.gov.in
 CTET https://ctet.nic.in
 Navodaya https://navodaya.gov.in
-PAN (Protean) https://tinpan.proteantech.in
+PAN https://www.incometax.gov.in
+India passport https://www.passportindia.gov.in
+OCI https://ociservices.gov.in
+USA passport https://www.usa.gov/passport
+UK passport https://www.gov.uk/photos-for-passports
+Canada passport https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+Schengen visa https://home-affairs.ec.europa.eu/policies/schengen_en
+UAE visa https://icp.gov.ae
+China visa https://cs.mfa.gov.cn
 
 ★ PERGUNTAS
 Como fazer foto para documento no celular? Abra ID / Passaporte, ajuste o rosto, escolha o fundo e imprima a folha.
 
 As regras de foto mudam: confira sempre as regras oficiais do órgão que pede o documento. O Wiz Photo Fit é uma ferramenta independente da Wiz Labs e não é afiliado a nenhum órgão.
 
-Mais da Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz DNS Changer, Wiz Mock GPS. Desenvolvedor: Wiz Labs.
+Mais da Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS. Desenvolvedor: Wiz Labs.

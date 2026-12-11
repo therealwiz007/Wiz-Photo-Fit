@@ -28,4 +28,11 @@ class OfficialUrlTest {
         assertEquals("upsc.gov.in", officialHost("https://upsc.gov.in/"))
         assertEquals("pan.utiitsl.com", officialHost("https://www.pan.utiitsl.com/x?y=1"))
     }
+
+    @Test fun idPresetsHaveOfficialUrlExceptStampAndAustralia() {
+        for (p in com.wizlabs.photofit.data.IdPresets.all) {
+            if (p.id == "id-stamp" || p.id == "id-australia") assertNull(p.id, p.officialUrl)
+            else assertTrue("${p.id} needs an https official url", p.officialUrl?.let { it.startsWith("https://") } == true)
+        }
+    }
 }

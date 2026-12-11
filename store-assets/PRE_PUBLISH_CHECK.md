@@ -130,6 +130,8 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
   -> PASS (IntroGuide, ExamList, ExamDetail seen; About NOT TESTED visually)
 - Listing: disclaimer = paragraph 2 in all 18 folders; "Official sources" has a URL for every exam/body named; no "official/government/sarkari/govt" in title/short; `grep -ri "official size|govt approved|sarkari" fastlane app/src/main/res` = 0.
   -> PASS (store-assets/POLICY_GOV_CHECK.md, LISTING_COUNTS.md all within 4000; hi-IN hand-written, others machine-translated: flagged)
+- ID/passport presets: officialUrl on 8 of 10 (Australia, stamp = null), listing "Official sources" names a URL for every country it mentions; Australia removed from listing text; disclaimer covers passport offices + embassies; PAN -> incometax.gov.in; DNS Changer removed from footers; listing says 36 sizes.
+  -> PASS (123 tests, store-assets/POLICY_GOV_CHECK.md has an ID/passport block per locale); USA/Canada/Australia pages could not be curl-verified, see STATUS.md
 - Haiku must merge this branch into `main` BEFORE the CI AAB (the old main has the unfixed code).
   -> OPEN (Haiku)
 

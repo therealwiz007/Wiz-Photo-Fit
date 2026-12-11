@@ -345,7 +345,7 @@
     <plurals name="snip_checks_fail">
         <item quantity="other">%d mục kiểm tra cần sửa. Dễ thôi.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit không liên kết với bất kỳ cơ quan chính phủ hay đơn vị tổ chức kỳ thi nào. Kích thước lấy từ thông báo chính thức; luôn kiểm tra thông báo chính thức trước khi tải lên.</string>
+    <string name="disclaimer_full">Wiz Photo Fit không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Kích thước lấy từ thông báo chính thức; luôn kiểm tra thông báo chính thức trước khi tải lên.</string>
     <string name="disclaimer_short">Không phải ứng dụng của chính phủ. Nguồn có trong từng kỳ thi.</string>
     <string name="official_source">Nguồn chính thức: %1$s</string>
     <string name="check_official">Xem thông báo chính thức</string>

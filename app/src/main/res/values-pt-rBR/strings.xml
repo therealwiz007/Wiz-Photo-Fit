@@ -347,7 +347,7 @@
         <item quantity="many">%d verificações precisam de ajuste. É fácil.</item>
         <item quantity="other">%d verificações precisam de ajuste. É fácil.</item>
     </plurals>
-    <string name="disclaimer_full">O Wiz Photo Fit não é afiliado a nenhum órgão do governo ou de exames. Os tamanhos vêm de editais oficiais; confira sempre o edital oficial antes de enviar.</string>
+    <string name="disclaimer_full">O Wiz Photo Fit não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Os tamanhos vêm de avisos oficiais; confira sempre o aviso oficial antes de enviar.</string>
     <string name="disclaimer_short">Não é um app do governo. Fontes em cada exame.</string>
     <string name="official_source">Fonte oficial: %1$s</string>
     <string name="check_official">Confira o edital oficial</string>

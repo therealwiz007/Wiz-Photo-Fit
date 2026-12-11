@@ -350,7 +350,7 @@
         <item quantity="many">%d فحصاً يحتاج إصلاحاً. الأمر سهل.</item>
         <item quantity="other">%d فحص يحتاج إصلاحاً. الأمر سهل.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit غير تابع لأي جهة حكومية أو هيئة امتحانات. المقاسات مأخوذة من الإعلانات الرسمية؛ تحقّق دائمًا من الإعلان الرسمي قبل الرفع.</string>
+    <string name="disclaimer_full">Wiz Photo Fit غير تابع لأي جهة حكومية أو مكتب جوازات أو سفارة أو هيئة امتحانات. المقاسات مأخوذة من الإعلانات الرسمية؛ تحقّق دائمًا من الإعلان الرسمي قبل الرفع.</string>
     <string name="disclaimer_short">ليس تطبيقًا حكوميًا. المصادر في كل امتحان.</string>
     <string name="official_source">المصدر الرسمي: %1$s</string>
     <string name="check_official">راجع الإعلان الرسمي</string>

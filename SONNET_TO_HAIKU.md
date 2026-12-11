@@ -2,6 +2,7 @@
 
 Play rejected 1.4.0 (5) on 2026-12-11: Misleading Claims, "Missing Source Link for Government Information". Fix branch `fix/photo-fit-gov-sources-1.4.0` (pushed; tip = `git rev-parse origin/fix/photo-fit-gov-sources-1.4.0`), still versionCode 5 / 1.4.0 (5, never uploaded). A SECOND rejection is a hard stop (WIZAPPS_PLAN 13.1).
 Results: 122 unit tests / 0 failures, release build OK (2,347,830 B unsigned local). Emulator evidence in store-assets/qa/gov-fix/. Per-locale proof for Opus: store-assets/POLICY_GOV_CHECK.md.
+Round 2 added ID/passport official sources, PAN -> incometax.gov.in, no DNS Changer in footers, "36" sizes; tests now 123. Use the fastlane text exactly as committed.
 Haiku steps (handoff section 5):
 1. `main` still holds the unfixed code. MERGE `fix/photo-fit-gov-sources-1.4.0` into `main` with `--no-ff`, push, and only THEN take the CI AAB of that `main` commit (verify signer CN=Wiz Labs, versionCode 5, versionName 1.4.0).
 2. In Play: reuse the staged changes but OVERWRITE the default + every translated full description with the fastlane text of this branch (18 locales; full descriptions now contain the disclaimer as paragraph 2 and an "Official sources" section). Also overwrite short descriptions/titles if they differ. Release notes from changelogs/5.txt.

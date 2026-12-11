@@ -345,7 +345,7 @@
     <plurals name="snip_checks_fail">
         <item quantity="other">%d pemeriksaan perlu diperbaiki. Mudah kok.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit tidak berafiliasi dengan lembaga pemerintah atau badan ujian mana pun. Ukuran diambil dari pengumuman resmi; selalu periksa pengumuman resmi sebelum mengunggah.</string>
+    <string name="disclaimer_full">Wiz Photo Fit tidak berafiliasi dengan lembaga pemerintah, kantor paspor, kedutaan, atau badan ujian mana pun. Ukuran diambil dari pengumuman resmi; selalu periksa pengumuman resmi sebelum mengunggah.</string>
     <string name="disclaimer_short">Bukan aplikasi pemerintah. Sumber ada di setiap ujian.</string>
     <string name="official_source">Sumber resmi: %1$s</string>
     <string name="check_official">Periksa pengumuman resmi</string>
