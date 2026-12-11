@@ -80,3 +80,7 @@ Gaps:
 5. Feature graphic shows only the exam pitch; passport/print sheet and compress are not mentioned. Mascot-count per shot (max 2) not verified.
 6. No promo video (15-30 s) and no tablet screenshots.
 7. In-app strings are not localised (see flags).
+
+
+## 1.4.0 localisation (machine translation, flagged)
+Locales hi, es, pt-BR, id, ar, ru, tr, vi, fr: ~85 core UI keys translated by machine (tools/i18n/tr_*.py); other keys fall back to English. Hindi needs native review before promoting hi-IN. Dynamic Play-services model messages, preset remarks/hints and share-code text stay English.

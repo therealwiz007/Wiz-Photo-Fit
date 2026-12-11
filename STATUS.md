@@ -1,3 +1,19 @@
+# Wiz Photo Fit - STATUS (branch feat/photo-fit-1.4.0, 1.4.0 (5))
+
+## 1.4.0 (5) summary (Sonnet, 2026-12-11)
+Built: Make both (pair flow, ResultPair, share/save both), Fix a size error sheet, Resume last job, Share card, More Wiz apps, Settings (Sounds / Vibration / Show mascot, Rate, Send feedback, Privacy), WizFeel sound pack (17 files, 90.5 KB), Wiz Update + review kit (30-day gap, no ask cap), shortcuts (3 static + last exam), name/date strip memory, all UI strings in strings.xml + 10 locales.
+Results: 107 unit tests / 0 failures; release APK 2,261,430 B (unsigned locally, limit 3.5 MB); emulator (AVD wiz35) smoke: Home, intro, size-fix sheet via shortcut route, no crash. AVD killed.
+NOT DONE: item 6 spec refresh (official notices not reachable; secondary sites conflict, so no preset changed, `compiled` unchanged); name/date flags (no official source found, none set); item 5 flagged presets; baseline-prof additions; 8 new store shots + hi set, listing text, ASO_NOTES/LISTING_COUNTS; contrast/48 dp/font 2.0/RTL gates; premium-bar; fake update card + FakeReviewManager runs; release cold start/CPU; pseudo-locale tests. Translations cover ~85 core keys per locale, the rest fall back to English (machine translation, Hindi needs native review).
+
+## Decisions taken (1.4.0)
+- Size-fix sheet has NO Snip (PLAN section 7: never on input forms; overrides handoff 6b).
+- ResultPair gets a zero-height ad slot; size-fix sheet, pair step, share card and More apps are no-ad screens (AdsSetupTest updated, noAd count 11 -> 15).
+- Name/date strip date format dd/MM/yyyy.
+- Offline Gradle failed on uncached ML Kit artifacts: one online warm-up build was run; later builds are offline.
+- Local release signing: Common key props hold another machine's storeFile path, so build.gradle.kts now leaves release unsigned locally when that file does not exist (CI signs).
+- Sounds: audition not possible (no listening); seed photofit-1.4.0 kept.
+- Shared kit edits: ReviewPolicy 30-day gap / no cap; sound-kit recipes + photofit preset (uncommitted in wiz-labs-handoff); PLAN rows committed 4599112.
+
 # Wiz Photo Fit - STATUS (branch feat/photo-fit-ad-slots-1.3.0, 1.3.0 (4))
 
 Earlier releases: 1.0.0 (1) live; 1.1.0 (2) redesign; 1.2.0 (3) INTERNET for Play in-app updates (published on Closed testing - Alpha per user, 2026-11-28).

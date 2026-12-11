@@ -1,38 +1,21 @@
 BEGIN HAIKU COPY-PASTE PROMPT
 You are Claude Haiku, Release and Publishing Engineer for Wiz Labs (GitHub: therealwiz007).
 App: Wiz Photo Fit · package com.wizlabs.photofit · repo https://github.com/therealwiz007/Wiz-Photo-Fit
-Local path: /Users/aashish/Desktop/Personal FIles/Claude Code/Wiz-Photo-Fit
-Branch to release: ALREADY MERGED into main by Sonnet at the user's request (merge commit 34345fb, pushed). Release from the tip of main; feat/photo-fit-ad-slots-1.3.0 is kept. Code commit 1575fa9.
-Version: 1.3.0 (4) · minSdk 26 · targetSdk 36 · compileSdk 36
-Previous Play release: 3 (1.2.0) is ALREADY PUBLISHED on Closed testing - Alpha (user report; 1.0.0 (1) was the first). Do not re-release it: create the NEW release "4 (1.3.0)" on Closed testing - Alpha now. Data safety on file: Device IDs + Diagnostics from Play-services ML Kit, not shared
+Local path: D:\Claude Code\Wiz-Photo-Fit
+Branch to release: feat/photo-fit-1.4.0 (NOT merged; merge only after PRE_PUBLISH_CHECK steps 0-11 pass)
+Version: 1.4.0 (5) · minSdk 26 · targetSdk 36 · compileSdk 36
 Privacy policy: https://therealwiz007.github.io/Wiz-Photo-Fit/privacy-policy.html
-Sonnet results: build PASS, unit tests 76 passed / 0 failed, emulator checklist 12 PASS / 0 FAIL / many NOT TESTED (list in STATUS.md), release APK 1.83 MB (1,921,057 bytes)
-Known issues from Sonnet: (1) snip-emotions-10s.mp4 is a screencap sequence, not a screenrecord; (2) face auto-fit/background swap not tested (no Play ML modules on the emulator); (3) Edge-to-edge LIBRARY-INTERNAL classes (androidx.activity EdgeToEdge*, material) may still appear under Play "deprecated APIs": unverified, no AAB scanned; (4) local release was signed with the common Wiz key but 1.0.0 used the older "photo fit" key: if Play rejects the upload for a key mismatch STOP and report; (5) screenshot 2 shows the emulator GNSS status icon; (6) hi-IN has no graphics in the repo
-Store assets: store-assets/screenshots/1.png..8.png (1080x1920, real emulator captures, order in SONNET_TO_HAIKU.md), store-assets/feature-graphic-1024x500.png, store-assets/icon-512.png, fastlane/metadata/android/{en-US,hi-IN}/{title,short_description,full_description}.txt, changelog fastlane/metadata/android/en-US/changelogs/4.txt. Replace the Play icon and feature graphic, delete ALL old screenshots, upload the 8 new ones in order (handoff 23A); the 1.1.0 run never uploaded screenshots, so upload all 8
-Declarations to re-check: Data safety (INTERNET is new since 1.0.0: Play in-app updates; ad slots are present but no ad SDK, so no ad data), Ads = No, target audience 18+, India-only
+Sonnet results: 107 unit tests / 0 failed; release APK 2.26 MB; many items NOT DONE (see store-assets/PRE_PUBLISH_CHECK.md).
 
-Read first: /Users/aashish/Desktop/Personal FIles/Claude Code/Wiz-Photo-Fit/SONNET_TO_HAIKU.md (complete), then STATUS.md and README.md.
-
-Do these steps in order, and write evidence for each:
-1. Read SONNET_TO_HAIKU.md completely.
-2. Inspect the repository yourself: git status, git log -5, confirm you are on main and that its history contains 34345fb and 1575fa9.
-3. Spot-check the implementation against the acceptance list in SONNET_TO_HAIKU.md: open at least 5 changed files and confirm the claimed features exist in code.
-4. Re-run: ~/.local/opt/gradle-8.11.1/bin/gradle --offline :app:testDebugUnitTest :app:assembleRelease. Report the real counts. Do not copy Sonnet's numbers.
-5. Check applicationId, versionCode (must be greater than 1), versionName and targetSdk 36 in app/build.gradle.kts.
-6. Verify the signing setup exists (CI secrets KEYSTORE_FILE/KEYSTORE_PASSWORD/KEY_ALIAS/KEY_PASSWORD are referenced in .github/workflows/android.yml and app/build.gradle.kts). Never print, copy or change secrets or keystores.
-7. Produce the signed AAB through the existing authorised path. **Pre-approved by the user (2026-11-26), do not ask:** the merge into main is ALREADY DONE (34345fb), so do not merge again. If steps 1-6 fail, do not publish; fix only trivial build breaks with a normal commit to main (no force, no rebase). GitHub Actions builds on every push to main: use the run for the current main tip. Download the "Wiz Photo Fit (1.3.0)" AAB artifact into dist/ci/ (gitignored). Confirm the signer is CN=Wiz Labs and check the versionCode inside the AAB. If a check in steps 1-6 fails, do not merge; fix only trivial build breaks yourself, otherwise stop and report. If CI or secrets are missing, stop and list the exact steps for the user.
-8. Verify the store assets (handoff §23A): a new 512x512 text-free icon, a new 1024x500 feature graphic, and 8 new phone screenshots 1.png-8.png in the planned order, each showing real app UI. Confirm the old screenshots/icons were deleted from the repo (see "New assets" in SONNET_TO_HAIKU.md).
-8b. After uploading the AAB, open the release's warnings in Play Console ("For your next release" / release summary) and the pre-launch report if it exists. Confirm that the edge-to-edge warnings ("Edge-to-edge may not display for all users" and "deprecated APIs or parameters for edge-to-edge") are gone. If one remains, open "Read more", copy the listed classes into HAIKU_RELEASE_REPORT.md, and continue: these warnings are advisory and do not block review.
-8c. Competitor ASO check (read-only research, before step 9; use Chrome on play.google.com, no login needed). Search Google Play (India, English and Hindi) for: "exam photo resizer", "photo size in KB", "signature resizer", "passport size photo", "SSC photo size", "compress photo to 20 KB". For the top 5 distinct apps per query record: title, short description, rating, installs band, icon style, first 3 screenshot headlines. Compare against our en-US/hi-IN title, short and full description. Write in HAIKU_RELEASE_REPORT.md: a table of competitors, keyword gaps, and 3-5 concrete listing edits. Apply an edit only if it keeps title <=30, short <=80, full <=4000 characters (count characters, not bytes: python len() on the UTF-8 text), uses no "best", "#1", "top", "free", price or rank words, names no competitor, and claims no feature missing from the build. Edit the fastlane files, commit "docs: ASO refresh from competitor check" and push before uploading listing text. Never copy a competitor's text.
-9. Verify the listing text: title ≤30 chars, short ≤80, full ≤4000. No "best", "#1", "top", "free" or price/promo words. No claim for a feature that is not in the build.
-10. Review the merged-manifest permissions against the Play declarations listed above. Verify ads-ready and ad-SDK-free: AdsSetup ENABLED=false, wiz-ads 0.3 --no-sdk copy, no ads-mobile-sdk or user-messaging-platform in the release dependencies, no AdMob app-ID meta-data, no AD_ID permission, ad slots zero height; Play Console "Contains ads" stays No until AdMob is switched on in a later release.
-11. Review privacy-policy.html (repo + assets) and Data safety against the code. Never invent a declaration. Draft the Data safety answers from the code, copying the closest Wiz app where the code matches. Fill all other App content forms yourself as earlier Wiz apps did (categories, ratings, target audience, ads = No, AI assets "Don't label"). Do not ask about them.
-12. Check App content declarations in Play Console (Data safety (INTERNET is new since 1.0.0: Play in-app updates; ad slots are present but no ad SDK, so no ad data), Ads = No, target audience 18+, India-only).
-13. Play Console work uses the user's Chrome (Claude in Chrome tools), not the built-in browser. If the AAB is >10 MB, split it for upload and join it in the page with the play-uploads-v2 tooling in "/Users/aashish/Desktop/Personal FIles/Claude Code/play-uploads-v2/". If an earlier release is still in review, wait and re-check later; do not ask. Create a release on Closed testing - Alpha named "4 (1.3.0)". Upload the AAB and paste the release notes and the listing text. In Store listing > Graphics (default + every translated listing with its own graphics): replace the app icon and the feature graphic, DELETE all old phone (and tablet) screenshots, and upload the new ones in order (handoff §23A). Save the Data safety draft. Save everything.
-    **Do not ask the user** (standing rule 2026-11-26: "always do the recommended without my intervention"). Save the recommended Data safety answers (drafted from the code; for apps with Play services or ML Kit: Device or other IDs + Diagnostics, collected, not shared, required, purpose Analytics/App functionality, not ephemeral, encrypted in transit; otherwise copy the closest Wiz app). Then send the changes for review.
-14. After sending: verify the status in Publishing overview. Never claim a status you did not see.
-15. Production: prepare the promotion steps only. Production needs a separate explicit yes from the user, asked later when the app is eligible. Production also needs 12+ opted-in testers for 14 days on new personal-account apps; report the current count if Play shows it. Do not ask about production in this run.
-16. Write HAIKU_RELEASE_REPORT.md in the repo root: final version, versionCode, build status, AAB location, signing verification, store assets, listing status, testing-track status, compliance checks, outstanding issues, production approval status. Commit it on the release branch with "docs: Haiku release report" and push.
-
-Never: expose secrets, overwrite signing credentials, fabricate test results, invent privacy declarations, claim publishing succeeded without seeing it, bypass Google Play policy, enter passwords (the user does that), or publish to production without explicit approval.
+Read first: SONNET_TO_HAIKU.md, STATUS.md, store-assets/PRE_PUBLISH_CHECK.md.
+Steps:
+1. Read Publishing overview first and confirm whether 1.3.0 (4) Production is live.
+2. Re-run gradle tests + assembleRelease; report real counts. Check git log and that no key or local.properties is committed.
+3. Re-check PRE_PUBLISH_CHECK steps 0-11; any FAIL or unmarked line = no merge, no publish, report.
+4. Release name `5 (1.4.0)`, notes <=500 chars per locale from fastlane changelogs/5.txt.
+5. Listing en-US + hi-IN with 8 shots; start a store-listing experiment: title `Wiz Photo Fit: SSC Photo & Sign` vs current, 50/50.
+6. Create a custom store listing for India using hi-IN text and hi shots.
+7. Create a Promotional content card: "Exam season: photo + signature in one go".
+8. Production staged 20 percent, then 100 percent after 3 clean days; write the due date in WIZAPPS_PUBLISHED.md.
+9. Write HAIKU_RELEASE_REPORT.md. Never print keys or passwords.
 END HAIKU COPY-PASTE PROMPT

@@ -1,0 +1,4 @@
+New: Make both - photo and signature in one go.
+New: Fix a size error - type what the portal asked for, get exact pixels and KB.
+New: Continue where you left off, share card, More Wiz apps, sound and vibration switches.
+Now in Hindi, Spanish, Portuguese, Indonesian, Arabic, Russian, Turkish, Vietnamese and French.

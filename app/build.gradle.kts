@@ -38,7 +38,8 @@ android {
                 }
             } else if (common.exists()) {
                 val props = Properties().apply { common.inputStream().use { load(it) } }
-                signingConfig = signingConfigs.create("release") {
+                // The shared file may hold a path from another machine; then the local release stays unsigned (CI signs).
+                if (file(props.getProperty("storeFile")).exists()) signingConfig = signingConfigs.create("release") {
                     storeFile = file(props.getProperty("storeFile"))
                     storePassword = props.getProperty("storePassword")
                     keyAlias = props.getProperty("keyAlias")
