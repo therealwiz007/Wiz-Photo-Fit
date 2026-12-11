@@ -28,7 +28,6 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // House rule: local release builds use the common Wiz key (read by absolute path, never copied or printed);
             // CI uses the KEYSTORE_* GitHub secrets.
-            val common = file("D:/Claude Code/Key/keystore.properties")
             val ks = System.getenv("KEYSTORE_FILE")
             if (!ks.isNullOrBlank()) {
                 signingConfig = signingConfigs.create("release") {
@@ -37,14 +36,18 @@ android {
                     keyAlias = System.getenv("KEY_ALIAS")
                     keyPassword = System.getenv("KEY_PASSWORD")
                 }
-            } else if (common.exists()) {
-                val props = Properties().apply { common.inputStream().use { load(it) } }
-                // The shared file may hold a path from another machine; then the local release stays unsigned (CI signs).
-                if (file(props.getProperty("storeFile")).exists()) signingConfig = signingConfigs.create("release") {
-                    storeFile = file(props.getProperty("storeFile"))
-                    storePassword = props.getProperty("storePassword")
-                    keyAlias = props.getProperty("keyAlias")
-                    keyPassword = props.getProperty("keyPassword")
+            } else {
+                // Evaluated only locally: a Windows path in file() breaks the Linux CI runner.
+                val common = file("D:/Claude Code/Key/keystore.properties")
+                if (common.exists()) {
+                    val props = Properties().apply { common.inputStream().use { load(it) } }
+                    // The shared file may hold a path from another machine; then the local release stays unsigned (CI signs).
+                    if (file(props.getProperty("storeFile")).exists()) signingConfig = signingConfigs.create("release") {
+                        storeFile = file(props.getProperty("storeFile"))
+                        storePassword = props.getProperty("storePassword")
+                        keyAlias = props.getProperty("keyAlias")
+                        keyPassword = props.getProperty("keyPassword")
+                    }
                 }
             }
         }
