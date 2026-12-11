@@ -24,6 +24,11 @@ Wiz Photo Fit adalah tiga alat dalam satu aplikasi: pas foto dengan lembar cetak
 • Pembersih tanda tangan: kertas lebih putih dan tinta lebih gelap
 • Ukuran sendiri dalam px, cm, mm atau inci, dengan DPI dan rentang KB, bisa dibagikan lewat kode
 
+★ FOTO DAN TANDA TANGAN SEKALIGUS
+• Buat foto dan tanda tangan ujian dalam satu langkah, lalu periksa keduanya sebelum menyimpan
+• Perbaiki error ukuran: ketik KB dan piksel yang diminta portal
+• Strip nama dan tanggal di foto untuk formulir yang memintanya
+
 ★ PRIVAT DAN RINGAN
 • Tanpa akun. Foto Anda diproses di ponsel dan tidak diunggah oleh aplikasi
 • Memakai pemilih foto dan kamera bawaan Android, tanpa izin penyimpanan atau kamera

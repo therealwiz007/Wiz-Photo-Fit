@@ -1,5 +1,7 @@
 package com.wizlabs.photofit.ui.screens
 
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -65,6 +67,7 @@ import com.wizlabs.photofit.ui.motion.pressScale
 
 @Composable
 fun ExamListScreen(repo: PresetRepo, open: (Screen) -> Unit, onBack: () -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
     var group by rememberSaveable { mutableStateOf("all") }
     val list = remember(query, group, repo.mine) {
@@ -72,10 +75,10 @@ fun ExamListScreen(repo: PresetRepo, open: (Screen) -> Unit, onBack: () -> Unit)
     }
     Box(Modifier.fillMaxSize().background(Wiz.Bg)) {
         Column(Modifier.fillMaxSize()) {
-            TopBar("Exam Photo", "${repo.all().size} forms · pick yours", onBack = onBack)
+            TopBar(stringResource(R.string.exam_photo_title), stringResource(R.string.forms_pick, repo.all().size), onBack = onBack)
             SearchBox(query, { query = it }, Modifier.padding(horizontal = 16.dp))
             Spacer(Modifier.height(10.dp))
-            val chips = buildList { add("all" to "All"); if (repo.mine.isNotEmpty()) add("mine" to "Mine"); repo.groups.forEach { add(it.id to it.label) } }
+            val chips = buildList { add("all" to ctx.getString(R.string.chip_all)); if (repo.mine.isNotEmpty()) add("mine" to ctx.getString(R.string.chip_mine)); repo.groups.forEach { add(it.id to com.wizlabs.photofit.ui.components.groupLabel(it)) } }
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(chips, key = { it.first }) { (id, label) -> Chip(label, id == group) { group = id } }
             }
@@ -89,33 +92,33 @@ fun ExamListScreen(repo: PresetRepo, open: (Screen) -> Unit, onBack: () -> Unit)
                     Column(Modifier.fillMaxWidth().padding(top = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         com.wizlabs.photofit.ui.mascot.Snip(com.wizlabs.photofit.engine.SnipExpression.THINKING, com.wizlabs.photofit.engine.SnipAction.LOOK_SIDE, 96.dp)
                         Spacer(Modifier.height(8.dp))
-                        Text("No exam found", color = Wiz.Text, style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.no_exam), color = Wiz.Text, style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.height(6.dp))
-                        Text("Can't find it? Make a custom size: enter the width, height and KB from your form.", color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.cant_find_long), color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
                         Spacer(Modifier.height(16.dp))
-                        GhostButton("Make your own size", { open(Screen.Builder()) }, icon = Icons.Default.Add)
+                        GhostButton(stringResource(R.string.make_own_size), { open(Screen.Builder()) }, icon = Icons.Default.Add)
                     }
                 }
                 val adAfter = if (com.wizlabs.photofit.AdsSetup.ENABLED && query.isBlank() && list.size > 8) 8 else 0   // after row 8, never while searching
                 items(if (adAfter > 0) list.take(adAfter) else list, key = { it.id }, contentType = { "preset" }) { p ->
                     Box(Modifier.animateItem(fadeInSpec = tween(180), placementSpec = spring(1f, 400f, IntOffset.VisibilityThreshold), fadeOutSpec = tween(120))) {
-                        PresetRow(p, repo.groups.firstOrNull { it.id == p.group }?.label ?: if (p.mine) "Mine" else "") { open(Screen.ExamDetail(p.id)) }
+                        PresetRow(p, repo.groups.firstOrNull { it.id == p.group }?.let { com.wizlabs.photofit.ui.components.groupLabel(it) } ?: if (p.mine) stringResource(R.string.chip_mine) else "") { open(Screen.ExamDetail(p.id)) }
                     }
                 }
                 if (adAfter > 0) {
                     item(key = "ad_exam_list", contentType = "ad") { com.wizlabs.photofit.AdsSetup.NativeSlot(com.wizlabs.photofit.AdsSetup.EXAM_LIST) }
                     items(list.drop(adAfter), key = { it.id }, contentType = { "preset" }) { p ->
-                        PresetRow(p, repo.groups.firstOrNull { it.id == p.group }?.label ?: if (p.mine) "Mine" else "") { open(Screen.ExamDetail(p.id)) }
+                        PresetRow(p, repo.groups.firstOrNull { it.id == p.group }?.let { com.wizlabs.photofit.ui.components.groupLabel(it) } ?: if (p.mine) stringResource(R.string.chip_mine) else "") { open(Screen.ExamDetail(p.id)) }
                     }
                 }
             }
         }
-        PrimaryButton("Custom size", { open(Screen.Builder()) }, Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(18.dp), icon = Icons.Default.Add)
+        PrimaryButton(stringResource(R.string.custom_size), { open(Screen.Builder()) }, Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(18.dp), icon = Icons.Default.Add)
     }
 }
 
 @Composable
-fun SearchBox(value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, hint: String = "Search exam, e.g. SSC, NEET, PAN") {
+fun SearchBox(value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, hint: String = stringResource(R.string.search_exam_hint)) {
     Row(
         modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(Wiz.Panel)
             .border(1.dp, Wiz.Line, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp),
@@ -128,7 +131,7 @@ fun SearchBox(value: String, onChange: (String) -> Unit, modifier: Modifier = Mo
             BasicTextField(value, onChange, singleLine = true, textStyle = TextStyle(color = Wiz.Text, fontSize = 16.sp),
                 cursorBrush = SolidColor(Wiz.Text), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), modifier = Modifier.fillMaxWidth())
         }
-        if (value.isNotEmpty()) Icon(Icons.Default.Close, "Clear", tint = Wiz.Muted, modifier = Modifier.size(22.dp).clickable { onChange("") })
+        if (value.isNotEmpty()) Icon(Icons.Default.Close, stringResource(R.string.clear), tint = Wiz.Muted, modifier = Modifier.size(22.dp).clickable { onChange("") })
     }
 }
 
@@ -161,7 +164,7 @@ private fun PresetRow(p: Preset, groupLabel: String, onClick: () -> Unit) {
             Spacer(Modifier.height(2.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ConfidenceDot(p.confidence); Spacer(Modifier.width(6.dp))
-                Text("$groupLabel · ${p.parts.joinToString(", ") { it.label.substringBefore(' ') }}", color = Wiz.Muted,
+                Text("$groupLabel · ${p.parts.joinToString(", ") { com.wizlabs.photofit.ui.components.partLabel(it).substringBefore(' ') }}", color = Wiz.Muted,
                     style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }

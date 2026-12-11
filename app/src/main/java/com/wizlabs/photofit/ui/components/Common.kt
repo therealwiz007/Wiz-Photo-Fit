@@ -1,5 +1,7 @@
 package com.wizlabs.photofit.ui.components
 
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,7 +47,7 @@ fun TopBar(title: String, subtitle: String? = null, onBack: (() -> Unit)? = null
         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 6.dp).heightIn(min = 56.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (onBack != null) RoundIconButton(Icons.AutoMirrored.Filled.ArrowBack, "Back", onBack) else Spacer(Modifier.width(8.dp))
+        if (onBack != null) RoundIconButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), onBack) else Spacer(Modifier.width(8.dp))
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleLarge, color = Wiz.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -156,8 +158,8 @@ fun Pill(text: String, color: Color = Wiz.AccentInk, modifier: Modifier = Modifi
 @Composable
 fun TrustStrip(modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-        Pill("On-device", Wiz.Good, icon = { GlyphShield(Wiz.Good) })
-        Pill("No login", Wiz.Good)
+        Pill(stringResource(R.string.on_device), Wiz.Good, icon = { GlyphShield(Wiz.Good) })
+        Pill(stringResource(R.string.no_login), Wiz.Good)
     }
 }
 

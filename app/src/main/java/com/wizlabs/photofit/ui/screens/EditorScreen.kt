@@ -58,6 +58,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.photofit.R
+import com.wizlabs.photofit.ui.components.partLabel
 import com.wizlabs.photofit.data.PartKind
 import com.wizlabs.photofit.data.Work
 import com.wizlabs.photofit.engine.CropMath
@@ -71,7 +74,7 @@ import com.wizlabs.photofit.ui.components.PrimaryButton
 import com.wizlabs.photofit.ui.components.SpecText
 import com.wizlabs.photofit.ui.components.TopBar
 import com.wizlabs.photofit.ui.components.Wiz
-import com.wizlabs.photofit.ui.motion.rememberHaptics
+import com.wizlabs.photofit.ui.motion.rememberWizFeel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -79,21 +82,21 @@ import kotlin.math.roundToInt
 
 @Composable
 fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
-    val part = Work.part ?: run { StubScreen("Nothing to edit", onBack); return }
+    val part = Work.part ?: run { com.wizlabs.photofit.ui.components.EmptyState(stringResource(R.string.nothing_to_edit), onBack); return }
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    val haptics = rememberHaptics()
+    val feel = rememberWizFeel()
     var bmp by remember { mutableStateOf<Bitmap?>(Work.source) }
     var img by remember { mutableStateOf<ImageBitmap?>(Work.source?.asImageBitmap()) }
     var failed by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     val target = part.size.targetPx()
     var nameDate by rememberSaveable { mutableStateOf(part.nameDate) }
-    var name by rememberSaveable { mutableStateOf("") }
-    var date by rememberSaveable { mutableStateOf(NameDateStrip.today()) }
+    var name by rememberSaveable { mutableStateOf(com.wizlabs.photofit.data.StripMemory.name(ctx)) }
+    var date by rememberSaveable { mutableStateOf(com.wizlabs.photofit.data.StripMemory.date(ctx) ?: NameDateStrip.today()) }
     // aspect of the photo area (the strip, when on, takes the bottom of the image)
     val photoAspect = if (nameDate && part.kind == PartKind.PHOTO) target.w / (target.h * (1 - NameDateStrip.BAND)) else target.w.toFloat() / target.h
-    var crop by remember { mutableStateOf<CropState?>(null) }
+    var crop by remember { mutableStateOf<CropState?>(Work.resumeCrop.also { Work.resumeCrop = null }) }
     val inkPart = part.kind == PartKind.SIGNATURE || part.kind == PartKind.PARENT_SIGNATURE || part.kind == PartKind.DECLARATION || part.kind == PartKind.THUMB
     val photoPart = part.kind == PartKind.PHOTO || part.kind == PartKind.POSTCARD
     var bg by rememberSaveable { mutableStateOf(part.background) }
@@ -130,15 +133,15 @@ fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
                 val ratio = com.wizlabs.photofit.data.IdPresets.headRatio[Work.preset?.id] ?: 0.6f
                 Work.face = face
                 crop = CropMath.fitFace(face, b.width, b.height, photoAspect, headRatio = ratio)
-                faceLocked = true; haptics.tick()
+                faceLocked = true; feel.tick()
             }
         }
     }
 
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding().imePadding()) {
-        TopBar(part.label, SpecText.line(part), onBack = onBack)
-        if (failed) { Text("Could not open this photo. Try another one.", color = Wiz.Bad, modifier = Modifier.padding(24.dp)); return@Column }
+        TopBar(partLabel(part), (if (Work.pairActive) stringResource(R.string.step_of, Work.pairStep + 1, Work.pairOrder.size) + " · " else "") + SpecText.line(part), onBack = onBack)
+        if (failed) { Text(stringResource(R.string.could_not_open), color = Wiz.Bad, modifier = Modifier.padding(24.dp)); return@Column }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(8.dp))
             val cs = crop; val im = img
@@ -158,7 +161,7 @@ fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
             ) {
                 if (cs == null || im == null || b == null) {
                     Box(Modifier.fillMaxSize().background(Wiz.PanelHi).then(Modifier.shimmerSafe()))
-                    Text("Opening your photo…", color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.opening_photo), color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
                 }
                 else Canvas(Modifier.fillMaxSize()) {
                     val r = CropMath.rect(cs, b.width, b.height, photoAspect)
@@ -179,24 +182,24 @@ fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Text("Pinch to zoom · drag to move", color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.pinch_drag), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                GhostButton("Rotate", {
+                GhostButton(stringResource(R.string.rotate), {
                     val bb = b ?: return@GhostButton
                     val r = Bitmap.createBitmap(bb, 0, 0, bb.width, bb.height, Matrix().apply { postRotate(90f) }, true)
                     if (r !== bb) bb.recycle(); Work.source = r; bmp = r; img = r.asImageBitmap(); crop = CropState.centered(r.width, r.height)
                 }, icon = Icons.Default.Refresh)
-                GhostButton("Reset", { b?.let { crop = CropMath.clamp(CropState.centered(it.width, it.height), it.width, it.height, photoAspect) } })
+                GhostButton(stringResource(R.string.reset), { b?.let { crop = CropMath.clamp(CropState.centered(it.width, it.height), it.width, it.height, photoAspect) } })
             }
             if (photoPart) {
                 Spacer(Modifier.height(14.dp))
-                Text(if (faceLocked) "Face found and centred" else "Move the face into the oval", color = if (faceLocked) Wiz.Good else Wiz.Muted, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(if (faceLocked) R.string.face_found else R.string.face_move), color = if (faceLocked) Wiz.Good else Wiz.Muted, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(10.dp))
-                Text("Background", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.background), color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for ((v, l) in listOf(com.wizlabs.photofit.data.Bg.KEEP to "Keep", com.wizlabs.photofit.data.Bg.WHITE to "White", com.wizlabs.photofit.data.Bg.LIGHT to "Light blue")) Chip(l, bg == v) { bg = v }
+                    for ((v, l) in listOf(com.wizlabs.photofit.data.Bg.KEEP to stringResource(R.string.bg_keep), com.wizlabs.photofit.data.Bg.WHITE to stringResource(R.string.bg_white), com.wizlabs.photofit.data.Bg.LIGHT to stringResource(R.string.bg_light_blue))) Chip(l, bg == v) { bg = v }
                 }
                 if ((bg != com.wizlabs.photofit.data.Bg.KEEP && model !is com.wizlabs.photofit.engine.ModelStatus.State.Ready) || note != null) {
                     Spacer(Modifier.height(10.dp))
@@ -208,50 +211,52 @@ fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
                 Spacer(Modifier.height(16.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Name + date on photo", color = Wiz.Text, style = MaterialTheme.typography.titleMedium)
-                        Text(if (part.nameDate) "This form asks for it" else "Some forms ask for it", color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.name_date_title), color = Wiz.Text, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(if (part.nameDate) R.string.name_date_asked else R.string.name_date_some), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
                     }
                     Switch(nameDate, { nameDate = it }, colors = SwitchDefaults.colors(checkedTrackColor = Wiz.Accent, checkedThumbColor = Wiz.OnAccent))
                 }
                 if (nameDate) {
                     Spacer(Modifier.height(8.dp))
-                    Field("Your name", name) { name = it }
+                    Field(stringResource(R.string.your_name), name, keyboard = androidx.compose.foundation.text.KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Words, imeAction = androidx.compose.ui.text.input.ImeAction.Next, autoCorrectEnabled = false)) { name = it }
                     Spacer(Modifier.height(8.dp))
-                    Field("Date (dd-mm-yyyy)", date) { date = it }
+                    Field(stringResource(R.string.photo_date), date, keyboard = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number, imeAction = androidx.compose.ui.text.input.ImeAction.Done)) { date = it }
                 }
             }
             if (inkPart) {
                 Spacer(Modifier.height(16.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Clean paper", color = Wiz.Text, style = MaterialTheme.typography.titleMedium)
-                        Text("White background, sharp ink", color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.clean_paper), color = Wiz.Text, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.clean_paper_sub), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
                     }
                     Switch(clean, { clean = it }, colors = SwitchDefaults.colors(checkedTrackColor = Wiz.Accent, checkedThumbColor = Wiz.OnAccent))
                 }
                 if (clean) {
-                    Text("Strength", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.strength), color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
                     androidx.compose.material3.Slider(strength, { strength = it },
                         colors = androidx.compose.material3.SliderDefaults.colors(thumbColor = Wiz.Accent, activeTrackColor = Wiz.Accent))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for ((v, l) in listOf(SignatureCleaner.Ink.BLACK to "Black ink", SignatureCleaner.Ink.BLUE to "Blue ink", SignatureCleaner.Ink.KEEP to "Keep colour"))
+                        for ((v, l) in listOf(SignatureCleaner.Ink.BLACK to stringResource(R.string.ink_black), SignatureCleaner.Ink.BLUE to stringResource(R.string.ink_blue), SignatureCleaner.Ink.KEEP to stringResource(R.string.ink_keep)))
                             Chip(l, ink == v) { ink = v }
                     }
                 }
             }
             Spacer(Modifier.height(20.dp))
         }
-        PrimaryButton(if (busy) "Making…" else "Make ${part.label.lowercase()}", {
+        PrimaryButton(if (busy) stringResource(R.string.making) else stringResource(R.string.make_part, partLabel(part)), {
             val bb = b ?: return@PrimaryButton; val cs = crop ?: return@PrimaryButton
-            busy = true; haptics.tap()
+            busy = true; feel.tap()
+            if (nameDate && part.kind == PartKind.PHOTO) { com.wizlabs.photofit.data.StripMemory.setName(ctx, name); com.wizlabs.photofit.data.StripMemory.setDate(ctx, date) }
+            com.wizlabs.photofit.data.Work.sourceUri?.let { u -> Work.preset?.let { pr -> com.wizlabs.photofit.data.LastJob.save(ctx, com.wizlabs.photofit.data.LastJob(pr.id, Work.partIndex, u.toString(), cs.cx, cs.cy, cs.zoom, System.currentTimeMillis())) } }
             val willBg = photoPart && bg != com.wizlabs.photofit.data.Bg.KEEP
             steps = buildList {
-                add(com.wizlabs.photofit.ui.components.Step("Cropping to ${target.w} × ${target.h} px"))
-                if (willBg) add(com.wizlabs.photofit.ui.components.Step("Changing the background", "Finding you and smoothing the hair edge"))
-                if (inkPart && clean) add(com.wizlabs.photofit.ui.components.Step("Cleaning the paper", "White paper, sharp ink"))
-                if (nameDate && part.kind == PartKind.PHOTO) add(com.wizlabs.photofit.ui.components.Step("Adding name and date"))
-                add(com.wizlabs.photofit.ui.components.Step("Fitting to ${SpecText.kb(part)}", "Trying the best quality that fits"))
-                add(com.wizlabs.photofit.ui.components.Step("Done"))
+                add(com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_crop, target.w, target.h)))
+                if (willBg) add(com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_bg), ctx.getString(R.string.step_bg_sub)))
+                if (inkPart && clean) add(com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_clean), ctx.getString(R.string.clean_paper_sub)))
+                if (nameDate && part.kind == PartKind.PHOTO) add(com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_strip)))
+                add(com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_fit, SpecText.kb(part)), ctx.getString(R.string.step_fit_sub)))
+                add(com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_done)))
             }
             step = 0; live = null
             scope.launch {
@@ -260,7 +265,7 @@ fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
                     fun next() { step++ }
                     val r = CropMath.rect(cs, bb.width, bb.height, photoAspect)
                     val withStrip = nameDate && part.kind == PartKind.PHOTO
-                    val photoH = if (withStrip) (target.h * (1 - NameDateStrip.BAND)).roundToInt() else target.h
+                    val photoH = NameDateStrip.photoHeight(target.h, withStrip)
                     Work.headRatio = Work.face?.let { (it.height / r.height).coerceIn(0f, 1f) }
                     var cropped = Render.crop(bb, r, target.w, photoH)
                     next()
@@ -275,11 +280,11 @@ fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
                             cropped.recycle(); cropped = run { val sp = IntArray(swapped.width * swapped.height); swapped.getPixels(sp, 0, swapped.width, 0, 0, swapped.width, swapped.height); Bitmap.createBitmap(com.wizlabs.photofit.engine.Resample.scale(sp, swapped.width, swapped.height, target.w, photoH), target.w, photoH, Bitmap.Config.ARGB_8888) }; swapped.recycle()
                             note = null
                         } catch (e: com.wizlabs.photofit.engine.BackgroundSwap.NotReady) {
-                            note = e.message; Work.notice = "Background not changed: " + e.message
-                            steps = steps.toMutableList().also { l -> l[step] = com.wizlabs.photofit.ui.components.Step("Background kept as it is", "Tool not ready yet", failed = true) }
+                            note = e.message; Work.notice = ctx.getString(R.string.bg_not_changed, e.message ?: "")
+                            steps = steps.toMutableList().also { l -> l[step] = com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_bg_kept), ctx.getString(R.string.step_bg_not_ready), failed = true) }
                         } catch (e: Exception) {
-                            note = "Could not change the background on this photo."; Work.notice = note
-                            steps = steps.toMutableList().also { l -> l[step] = com.wizlabs.photofit.ui.components.Step("Background kept as it is", null, failed = true) }
+                            note = ctx.getString(R.string.bg_failed); Work.notice = note
+                            steps = steps.toMutableList().also { l -> l[step] = com.wizlabs.photofit.ui.components.Step(ctx.getString(R.string.step_bg_kept), null, failed = true) }
                         }
                         big.recycle(); next()
                     }
@@ -292,19 +297,19 @@ fun EditorScreen(onDone: () -> Unit, onBack: () -> Unit) {
                     } else cropped
                     Work.rendered?.recycle(); Work.rendered = full; Work.savedUri = null
                     val o = Render.encode(full, part)
-                    live = "${com.wizlabs.photofit.engine.TargetEncoder.kb(o.bytes.size)} KB"
+                    live = ctx.getString(R.string.kb_value, com.wizlabs.photofit.engine.TargetEncoder.kb(o.bytes.size))
                     step = steps.size; o
                 }
                 // keep the steps on screen long enough to read (never adds more than ~0.8 s)
                 kotlinx.coroutines.delay((900 - (System.currentTimeMillis() - started)).coerceIn(0, 900))
                 Work.output = out; busy = false; step = -1
-                if (out.ok) haptics.confirm() else haptics.reject()
+                if (out.ok) feel.play(com.wizlabs.photofit.engine.Slot.MEASURE_ZIP) else feel.reject()
                 onDone()
             }
         }, Modifier.fillMaxWidth().padding(16.dp), icon = Icons.Default.Check, enabled = !busy && b != null)
     }
     com.wizlabs.photofit.ui.components.ProcessingOverlay(
-        visible = step >= 0, title = if (step >= steps.lastIndex && steps.isNotEmpty()) "Ready!" else "Making your ${part.label.lowercase()}",
+        visible = step >= 0, title = if (step >= steps.lastIndex && steps.isNotEmpty()) stringResource(R.string.ready_bang) else stringResource(R.string.making_your, partLabel(part)),
         steps = steps, current = step, image = img, aspect = photoAspect, live = live,
     )
     }

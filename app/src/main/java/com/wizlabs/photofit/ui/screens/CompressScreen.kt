@@ -1,5 +1,9 @@
 package com.wizlabs.photofit.ui.screens
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.asImageBitmap
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -61,7 +65,7 @@ import com.wizlabs.photofit.ui.components.SectionLabel
 import com.wizlabs.photofit.ui.components.TopBar
 import com.wizlabs.photofit.ui.components.Wiz
 import com.wizlabs.photofit.ui.components.WizCard
-import com.wizlabs.photofit.ui.motion.rememberHaptics
+import com.wizlabs.photofit.ui.motion.rememberWizFeel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -72,7 +76,7 @@ import java.io.File
 fun CompressScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    val haptics = rememberHaptics()
+    val feel = rememberWizFeel()
     val batch = remember { BatchCompressor(ctx.contentResolver) }
     val items by batch.items.collectAsState()
     var kb by remember { mutableStateOf<Int?>(100) }
@@ -85,28 +89,28 @@ fun CompressScreen(onBack: () -> Unit) {
     val done = items.filterIsInstance<BatchCompressor.Item.Done>()
 
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding()) {
-        TopBar("Compress", if (items.isEmpty()) "Many photos to a target size" else "${items.size} photos", onBack = { job?.cancel(); onBack() })
+        TopBar(stringResource(R.string.compress), if (items.isEmpty()) stringResource(R.string.many_to_target) else stringResource(R.string.n_photos, items.size), onBack = { job?.cancel(); onBack() })
         if (items.isEmpty()) {
             Column(Modifier.weight(1f).fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 GlyphCompress(Wiz.AccentInk, size = 64.dp)
                 Spacer(Modifier.height(16.dp))
-                Text("Make photos smaller", color = Wiz.Text, style = MaterialTheme.typography.headlineMedium)
-                Text("Pick up to 100 photos. Everything stays on your phone.", color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.make_smaller), color = Wiz.Text, style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.pick_up_to), color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(20.dp))
-                PrimaryButton("Pick photos", { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, icon = Icons.Default.Add)
+                PrimaryButton(stringResource(R.string.pick_photos), { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, icon = Icons.Default.Add)
             }
             return@Column
         }
         Column(Modifier.padding(horizontal = 16.dp)) {
-            SectionLabel("Each photo under")
+            SectionLabel(stringResource(R.string.each_under))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(listOf(20, 50, 100, 200, 500, 1000, null)) { v -> Chip(if (v == null) "Best quality" else if (v >= 1000) "${v / 1000} MB" else "$v KB", kb == v) { kb = v } }
+                items(listOf(20, 50, 100, 200, 500, 1000, null)) { v -> Chip(if (v == null) stringResource(R.string.best_quality) else if (v >= 1000) stringResource(R.string.mb_value, v / 1000) else stringResource(R.string.kb_n, v), kb == v) { kb = v } }
             }
-            SectionLabel("Longest side")
+            SectionLabel(stringResource(R.string.longest_side))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(listOf(null, 2048, 1600, 1280, 1024, 800)) { v -> Chip(v?.let { "$it px" } ?: "Keep", maxSide == v) { maxSide = v } }
+                items(listOf(null, 2048, 1600, 1280, 1024, 800)) { v -> Chip(v?.let { stringResource(R.string.px_n, it) } ?: stringResource(R.string.keep), maxSide == v) { maxSide = v } }
             }
-            SectionLabel("Format")
+            SectionLabel(stringResource(R.string.format))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(ImgFormat.JPG, ImgFormat.WEBP, ImgFormat.PNG).forEach { f -> Chip(f.ext.uppercase(), fmt == f) { fmt = f } }
             }
@@ -116,7 +120,7 @@ fun CompressScreen(onBack: () -> Unit) {
             val frac by animateFloatAsState(finished / items.size.toFloat(), spring(0.9f, 200f), label = "all")
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Compressing $finished of ${items.size}", color = Wiz.Text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.compressing_of, finished, items.size), color = Wiz.Text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     Text("${(frac * 100).toInt()}%", color = Wiz.AccentInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.height(8.dp))
@@ -132,29 +136,29 @@ fun CompressScreen(onBack: () -> Unit) {
         }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (done.size == items.size && !running) {
-                Text("${TargetEncoder.kb(done.sumOf { it.beforeBytes.toInt() })} KB → ${TargetEncoder.kb(done.sumOf { it.bytes.size })} KB" + if (savedCount >= 0) "  ·  saved $savedCount" else "",
+                Text("${TargetEncoder.kb(done.sumOf { it.beforeBytes.toInt() })} KB → ${TargetEncoder.kb(done.sumOf { it.bytes.size })} KB" + if (savedCount >= 0) stringResource(R.string.saved_count, savedCount) else "",
                     color = Wiz.Good, style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PrimaryButton("Save all", {
+                    PrimaryButton(stringResource(R.string.save_all), {
                         scope.launch {
                             var n = 0
                             withContext(Dispatchers.IO) { done.forEachIndexed { i, d -> if (Exporter.save(ctx, d.bytes, "compressed_${System.currentTimeMillis()}_$i.${fmt.ext}", fmt) != null) n++ } }
-                            savedCount = n; haptics.confirm()
+                            savedCount = n; feel.confirm()
                         }
                     }, Modifier.weight(1f), icon = Icons.Default.Check)
-                    GhostButton("Share all", {
+                    GhostButton(stringResource(R.string.share_all), {
                         val dir = File(ctx.cacheDir, "share").apply { mkdirs() }
                         val uris = ArrayList<Uri>(done.mapIndexed { i, d -> FileProvider.getUriForFile(ctx, ctx.packageName + ".files", File(dir, "compressed_$i.${fmt.ext}").apply { writeBytes(d.bytes) }) })
                         ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND_MULTIPLE).apply {
                             type = fmt.mime; putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }, "Share photos"))
+                        }, ctx.getString(R.string.share_photos)))
                     }, Modifier.weight(1f), icon = Icons.Default.Share)
                 }
             } else {
-                PrimaryButton(if (running) "Working… (tap to stop)" else "Compress all", {
+                PrimaryButton(stringResource(if (running) R.string.working_stop else R.string.compress_all), {
                     if (running) { job?.cancel(); return@PrimaryButton }
                     batch.set(items.map { it.uri }); savedCount = -1
-                    job = scope.launch { batch.run(BatchCompressor.Settings(kb, 88, maxSide, fmt)); haptics.confirm() }
+                    job = scope.launch { batch.run(BatchCompressor.Settings(kb, 88, maxSide, fmt)); feel.confirm() }
                 }, Modifier.fillMaxWidth())
             }
         }
@@ -169,11 +173,20 @@ private fun BatchRow(i: Int, it: BatchCompressor.Item) {
             // progress bar as a scaleX transform (no layout animation)
             Box(Modifier.matchParentSize().graphicsLayer { scaleX = progress; transformOrigin = TransformOrigin(0f, 0.5f) }.background(Wiz.AccentInk.copy(alpha = 0.08f)))
             if (it is BatchCompressor.Item.Working) Box(Modifier.matchParentSize().then(with(com.wizlabs.photofit.ui.components.Loading) { Modifier.shim() }))
-            Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Photo ${i + 1}", color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val ctx = LocalContext.current
+                // Small decoded thumbnail (160 px) so the user can tell the photos apart; decoded once off the main thread.
+                val thumb by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, it.uri) {
+                    value = withContext(Dispatchers.IO) { runCatching { com.wizlabs.photofit.engine.Decode.load(ctx.contentResolver, it.uri, 160)?.asImageBitmap() }.getOrNull() }
+                }
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(Wiz.PanelHi)) {
+                    thumb?.let { b -> androidx.compose.foundation.Image(b, null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                }
+                Spacer(Modifier.width(12.dp))
+                Text(stringResource(R.string.photo_n, i + 1), color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 when (it) {
-                    is BatchCompressor.Item.Queued -> Text("Waiting", color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
-                    is BatchCompressor.Item.Working -> Text("Squeezing…", color = Wiz.AccentInk, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    is BatchCompressor.Item.Queued -> Text(stringResource(R.string.waiting), color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
+                    is BatchCompressor.Item.Working -> Text(stringResource(R.string.squeezing), color = Wiz.AccentInk, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     is BatchCompressor.Item.Failed -> Text(it.reason, color = Wiz.Bad, style = MaterialTheme.typography.bodyMedium)
                     is BatchCompressor.Item.Done -> Text("${TargetEncoder.kb(it.beforeBytes.toInt())} → ${TargetEncoder.kb(it.bytes.size)} KB  ·  ${it.w}×${it.h}",
                         color = if (it.ok) Wiz.Good else Wiz.Warn, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)

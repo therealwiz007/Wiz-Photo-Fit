@@ -1,5 +1,7 @@
 package com.wizlabs.photofit.ui.screens
 
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import android.content.ContentUris
 import android.content.Intent
 import android.graphics.Bitmap
@@ -98,7 +100,7 @@ fun SavedScreen(onBack: () -> Unit) {
         }
     }
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding()) {
-        TopBar("Saved", "Pictures/${Exporter.FOLDER}", onBack = onBack)
+        TopBar(stringResource(R.string.saved), "Pictures/${Exporter.FOLDER}", onBack = onBack)
         val list = files
         if (list != null && list.isEmpty()) {
             Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
@@ -113,7 +115,7 @@ fun SavedScreen(onBack: () -> Unit) {
                     value = withContext(Dispatchers.IO) { runCatching { Decode.load(ctx.contentResolver, f.uri, 320)?.asImageBitmap() }.getOrNull() }
                 }
                 Column(Modifier.clickable {
-                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "image/*"; putExtra(Intent.EXTRA_STREAM, f.uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }, "Share"))
+                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "image/*"; putExtra(Intent.EXTRA_STREAM, f.uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }, ctx.getString(R.string.share)))
                 }) {
                     Box(Modifier.fillMaxWidth().aspectRatio(0.8f).clip(RoundedCornerShape(10.dp)).background(Wiz.Panel)
                         .then(if (thumb == null) with(com.wizlabs.photofit.ui.components.Loading) { Modifier.shim() } else Modifier), contentAlignment = Alignment.Center) {
@@ -143,21 +145,21 @@ fun JoinerScreen(onResult: () -> Unit, onBack: () -> Unit) {
         }
     }
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding()) {
-        TopBar("Join photo + signature", "One image with the photo on top and the signature below", onBack = onBack)
+        TopBar(stringResource(R.string.join_title), stringResource(R.string.join_sub), onBack = onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
             for ((isPhoto, b) in listOf(true to photo, false to sign)) {
                 WizCard(Modifier.fillMaxWidth().clickable { pickingPhoto = isPhoto; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (isPhoto) "1. Photo" else "2. Signature", color = Wiz.Text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                        Text(if (b == null) "Tap to pick" else "${b.width}×${b.height} ✓", color = if (b == null) Wiz.Muted else Wiz.Good, style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(if (isPhoto) R.string.one_photo else R.string.two_signature), color = Wiz.Text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                        Text(if (b == null) stringResource(R.string.tap_to_pick) else "${b.width}×${b.height} ✓", color = if (b == null) Wiz.Muted else Wiz.Good, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
             }
-            SectionLabel("File size under")
+            SectionLabel(stringResource(R.string.file_size_under))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(20, 50, 100, 200).forEach { v -> Chip("$v KB", kbMax == v) { kbMax = v } } }
         }
-        PrimaryButton(if (busy) "Joining photo + signature…" else "Join", {
+        PrimaryButton(stringResource(if (busy) R.string.joining else R.string.join), {
             val p = photo ?: return@PrimaryButton; val s = sign ?: return@PrimaryButton
             busy = true
             scope.launch {
@@ -172,8 +174,8 @@ fun JoinerScreen(onResult: () -> Unit, onBack: () -> Unit) {
                         drawBitmap(p, null, android.graphics.RectF(0f, 0f, w.toFloat(), ph.toFloat()), paint)
                         drawBitmap(s, null, android.graphics.RectF(0f, (ph + gap).toFloat(), w.toFloat(), (ph + gap + sh).toFloat()), paint)
                     }
-                    val part = Part(PartKind.EXTRA, "Photo + signature", SizeSpec(px = IntSz(img.width, img.height)), null, kbMax, ImgFormat.JPG)
-                    Work.clearImages(); Work.preset = Preset("joined", "docs", "Joined photo + signature", listOf(part), Confidence.USER)
+                    val part = Part(PartKind.EXTRA, ctx.getString(R.string.photo_plus_signature), SizeSpec(px = IntSz(img.width, img.height)), null, kbMax, ImgFormat.JPG)
+                    Work.clearImages(); Work.preset = Preset("joined", "docs", ctx.getString(R.string.joined_name), listOf(part), Confidence.USER)
                     Work.partIndex = 0; Work.rendered = img; Work.notice = null
                     Render.encode(img, part)
                 }

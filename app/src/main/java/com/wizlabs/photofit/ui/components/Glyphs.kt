@@ -100,3 +100,14 @@ private fun Glyph(size: Dp, draw: DrawScope.(Float) -> Unit) = Canvas(Modifier.s
     drawLine(c, Offset(s * 0.18f, s * 0.78f), Offset(s * 0.38f, s * 0.56f), s * 0.07f, StrokeCap.Round)
     drawLine(c, Offset(s * 0.38f, s * 0.56f), Offset(s * 0.68f, s * 0.78f), s * 0.07f, StrokeCap.Round)
 }
+
+/** "Fix a size error": a frame with a diagonal two-way arrow (resize). */
+@Composable fun GlyphFix(c: Color, size: Dp = 26.dp) = Glyph(size) { s ->
+    val st = Stroke(s * 0.09f, cap = StrokeCap.Round)
+    drawRoundRect(c, Offset(s * 0.12f, s * 0.12f), Size(s * 0.76f, s * 0.76f), CornerRadius(s * 0.12f), style = st)
+    drawLine(c, Offset(s * 0.34f, s * 0.66f), Offset(s * 0.66f, s * 0.34f), s * 0.09f, StrokeCap.Round)
+    drawLine(c, Offset(s * 0.66f, s * 0.34f), Offset(s * 0.66f, s * 0.5f), s * 0.09f, StrokeCap.Round)
+    drawLine(c, Offset(s * 0.66f, s * 0.34f), Offset(s * 0.5f, s * 0.34f), s * 0.09f, StrokeCap.Round)
+    drawLine(c, Offset(s * 0.34f, s * 0.66f), Offset(s * 0.34f, s * 0.5f), s * 0.09f, StrokeCap.Round)
+    drawLine(c, Offset(s * 0.34f, s * 0.66f), Offset(s * 0.5f, s * 0.66f), s * 0.09f, StrokeCap.Round)
+}

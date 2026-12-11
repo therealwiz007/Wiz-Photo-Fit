@@ -11,6 +11,11 @@ sealed interface Screen {
     data class ExamDetail(val presetId: String) : Screen { override val route = "exam:$presetId" }
     data class Editor(val presetId: String, val part: Int) : Screen { override val route = "edit:$presetId:$part" }
     data object Result : Screen { override val route = "result" }
+    /** Between the photo and the signature of "Make both": pick the next picture. */
+    data class PairNext(val presetId: String) : Screen { override val route = "pairnext:$presetId" }
+    data object ResultPair : Screen { override val route = "resultpair" }
+    data object MoreApps : Screen { override val route = "moreapps" }
+    data object Privacy : Screen { override val route = "privacy" }
     data object PrintSheet : Screen { override val route = "print" }
     data object IdList : Screen { override val route = "ids" }
     data object Compress : Screen { override val route = "compress" }

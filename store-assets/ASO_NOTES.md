@@ -73,10 +73,22 @@ Not claimed: no "no ads", "100% offline", "no internet", "0 permissions", "best"
 ## 6. Store art check against §12.4 (gaps only, no art was rebuilt)
 Present and ok: icon-512.png (512x512 RGBA), feature-graphic-1024x500.png (RGB, text "Exam photo & sign, exact KB", Snip), 8 screenshots 1080x1920 from real emulator captures (raws in store-assets/raw/, demo clock 10:00), headline + subline, Snip on shot 1.
 Gaps:
-1. **Landmark demo-content rule not met.** Demo portrait is an astronaut portrait (NASA PD, `inputs/portrait_1200.jpg`, a recognisable face) and the signature is a made-up name. The rule needs a famous landmark per shot (hi: Taj Mahal, India Gate, Gateway of India ...; others matched to locale) and no recognisable faces. For ID/passport shots a face is needed: use a free-licence landmark in the frame or an illustrated placeholder, to be decided by the owner.
+1. (1.3.0 history, superseded in 1.4.0 round 3) **Landmark demo-content rule not met.** Demo portrait is an astronaut portrait (NASA PD, `inputs/portrait_1200.jpg`, a recognisable face) and the signature is a made-up name. The rule needs a famous landmark per shot (hi: Taj Mahal, India Gate, Gateway of India ...; others matched to locale) and no recognisable faces. For ID/passport shots a face is needed: use a free-licence landmark in the frame or an illustrated placeholder, to be decided by the owner.
 2. `store-assets/PHOTO_CREDITS.md` missing (only inputs/SOURCES.md).
 3. `store-assets/CAPTIONS.md` missing.
 4. No localised screenshot sets (hi, ar, ru, id).
 5. Feature graphic shows only the exam pitch; passport/print sheet and compress are not mentioned. Mascot-count per shot (max 2) not verified.
 6. No promo video (15-30 s) and no tablet screenshots.
 7. In-app strings are not localised (see flags).
+
+
+## 1.4.0 localisation (machine translation, flagged)
+All 341 UI string keys are now translated in the 9 locales (hi, es, pt-BR, id, ar, ru, tr, vi, fr) by machine translation (tools/i18n/tr_*.py); no English copies remain in values-xx except exam names, units and true cognates. **Every one of these is machine-translated and unreviewed by a native speaker.** Hindi is written as plain student Hindi (exam names stay official); it needs native review before promoting hi-IN. The 7 other listings (es, pt, id, ar, ru, tr, vi, fr) got a 3-bullet "photo + signature together / fix a size error / name strip" block, also machine-translated; their short descriptions are unchanged. Dynamic Play-services model messages, preset remarks/hints and share-code text stay English.
+
+## 7. 1.4.0 listing and art update (2026-12-11)
+- No "Updated for 2026" claim anywhere: spec refresh stays NOT DONE, screenshot 3 reads "36 exams. / Ready to go."
+- en-US short: "Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms" (75). First 167 chars of the full text hold exam photo, signature, KB. New sections PHOTO + SIGNATURE TOGETHER and FIX A SIZE ERROR replace HOW IT WORKS. FAQ long-tails unchanged (only true ones).
+- hi-IN short and full rewritten by hand (not a translation of the en text); needs native review.
+- 8 en shots in store-assets/screenshots/ and 8 hi shots in store-assets/screenshots-hi-IN/, all real adb captures (raws in store-assets/raw/), landmark photos in compress and print shots (PHOTO_CREDITS.md). Shots 1 and 4 show portraits supplied by the developer with the subjects' consent (WIZ_ANSWERS.md 2026-12-11), at most one shot per face per set. Shot 1 uses the STOCK SBI PO / Clerk preset (a white-background portrait passes the light-background check with Background = Keep), so no "(mine)" copy. Shot 8 is the light theme with the mascot switched off (so the mascot shows in only 2 shots).
+- Feature graphic unchanged: chips and claims ("Exam photo & sign, exact KB") are still true.
+- Still open: promo video, tablet screenshots, localised sets beyond hi-IN (ar, ru, id), A/B test of the title.

@@ -1,5 +1,7 @@
 package com.wizlabs.photofit.ui.screens
 
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.background
@@ -42,26 +44,26 @@ fun ImportScreen(repo: PresetRepo, initial: String?, onAdded: (String) -> Unit, 
     var text by remember { mutableStateOf(initial ?: "") }
     val parsed = remember(text) { if (text.isBlank()) null else runCatching { ShareCode.decode(text, PresetRepo.newId()) } }
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding().imePadding()) {
-        TopBar("Add a shared size", "Paste the code a friend or cyber café sent", onBack = onBack)
+        TopBar(stringResource(R.string.import_title), stringResource(R.string.import_sub), onBack = onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            Field("Code (starts with WPF1.)", text) { text = it }
+            Field(stringResource(R.string.import_code), text) { text = it }
             Spacer(Modifier.height(10.dp))
-            GhostButton("Paste", {
+            GhostButton(stringResource(R.string.paste), {
                 val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.let { text = it }
             })
             Spacer(Modifier.height(16.dp))
             parsed?.onSuccess { p ->
-                SectionLabel("Preview")
+                SectionLabel(stringResource(R.string.preview))
                 WizCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
                         Text(p.name, color = Wiz.Text, style = MaterialTheme.typography.titleLarge)
-                        p.parts.forEach { Spacer(Modifier.height(6.dp)); Text("${it.label}: ${SpecText.line(it)}", color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium) }
+                        p.parts.forEach { Spacer(Modifier.height(6.dp)); Text("${com.wizlabs.photofit.ui.components.partLabel(it)}: ${SpecText.line(it)}", color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium) }
                     }
                 }
-            }?.onFailure { Text(it.message ?: "Not a valid code", color = Wiz.Bad, style = MaterialTheme.typography.bodyMedium) }
+            }?.onFailure { Text(it.message ?: stringResource(R.string.not_valid_code), color = Wiz.Bad, style = MaterialTheme.typography.bodyMedium) }
         }
-        PrimaryButton("Add to Mine", { parsed?.getOrNull()?.let { repo.saveMine(it); onAdded(it.id) } },
+        PrimaryButton(stringResource(R.string.add_to_mine), { parsed?.getOrNull()?.let { repo.saveMine(it); onAdded(it.id) } },
             Modifier.fillMaxWidth().padding(16.dp), icon = Icons.Default.Add, enabled = parsed?.isSuccess == true)
     }
 }

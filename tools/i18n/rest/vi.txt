@@ -1,0 +1,256 @@
+Thêm mục khác
+Thêm vào Của tôi
+Gần xong
+Nền
+Kiểm tra
+Vừa
+Trước và sau
+Chất lượng tốt nhất
+Không đổi được nền của ảnh này.
+Giữ nguyên
+Xanh nhạt
+Nền không đổi: %1$s
+Trắng
+Cả hai đều vừa
+= %1$d × %2$d px  ·  %3$s
+  ·  ở %1$d dpi
+Không tìm thấy?
+Không tìm thấy? Tạo kích thước riêng: nhập chiều rộng, chiều cao và KB từ biểu mẫu.
+Ảnh + chữ ký %1$s đã sẵn sàng
+Thẻ nhỏ có Snip và liên kết Play. Ảnh của bạn không bao giờ nằm trong đó.
+Làm bằng Wiz Photo Fit
+Dùng công cụ Nền.
+cần màu sáng
+cần màu trắng
+%1$d × %2$d px (cần %3$d × %4$d)
+Cắt lại đúng kích thước.
+%1$d dpi (cần %2$d)
+Lưu lại để đặt lại dpi.
+%1$d %% chiều cao (mục tiêu %2$d %%)
+Dùng Tự căn khuôn mặt.
+%1$s (cần %2$s)
+Xuất dưới dạng %1$s.
+%1$s KB (cần %2$s)
+Chạm Lớn hơn.
+Chạm Nhỏ hơn.
+Giấy sạch
+Nền trắng, mực sắc nét
+Xóa
+So sánh trước và sau. Dùng nút Gốc và Cuối bên dưới.
+Đang nén %1$d trên %2$d
+Đã kiểm tra nhiều nguồn
+Các nguồn khác nhau: hãy kiểm tra lại
+Phần lớn đã xác nhận
+Kích thước riêng của bạn
+Tiếp tục %1$s · %2$s
+Số bản (tối đa %1$d)
+Sao chép và sửa
+Chép các con số từ biểu mẫu của bạn
+Không mở được ảnh này. Hãy thử ảnh khác.
+Kích thước riêng
+Đường cắt
+Kích thước theo pixel / cm
+Bỏ
+Bỏ kích thước này?
+DPI
+Mỗi ảnh dưới
+Sửa kích thước
+DPI phải từ 50 đến 1200.
+DPI phải từ 50 đến 1200
+Nhập chiều rộng và chiều cao
+KB tối thiểu lớn hơn KB tối đa
+KB tối thiểu lớn hơn KB tối đa.
+KB phải là số nguyên đến 20000.
+KB phải là số nguyên
+Nhập chiều rộng và chiều cao. Chỉ cần KB? Dùng Nén.
+Kích thước đó quá lớn (tối đa 10000 px mỗi cạnh).
+Quá lớn: %1$d × %2$d px (tối đa 6000)
+Ảnh thi
+Tài liệu thêm
+Đã tìm thấy khuôn mặt và căn giữa
+Đưa khuôn mặt vào hình bầu dục
+Hóa đơn, biên lai và bảo hành ở một nơi
+Bảng đo bồn nhiên liệu, ngoại tuyến
+Khối lượng riêng nhiên liệu ở 15°C, tức thì
+Ảnh đóng dấu địa điểm và thời gian
+Thử GPS riêng tư cho nhà phát triển
+Quét, ghép và thu nhỏ PDF
+Không tìm thấy ứng dụng thư. Đã chép địa chỉ: %1$s
+Dung lượng tệp (KB)
+Dung lượng tệp dưới
+Sửa lỗi kích thước
+Định dạng
+%1$d biểu mẫu · chọn của bạn
+Đặt tên
+Nông nghiệp
+Ngân hàng
+Quốc phòng
+Giấy tờ nhà nước
+Sau lớp 12: kỹ thuật và khác
+Bậc đại học
+CCCD / Hộ chiếu
+Y khoa và điều dưỡng
+Của tôi
+NTA (JEE / CUET)
+Đường sắt
+Trường học (trước lớp 12)
+SSC
+PSC bang và cảnh sát
+UPSC
+Chiều cao (%1$s)
+nền bất kỳ
+nền xanh nhạt
+nền trắng
+%1$s ở %2$d dpi · %3$s
+Chọn kích thước, rồi in nhiều ảnh trên một tờ
+CCCD / Hộ chiếu
+Mã (bắt đầu bằng WPF1.)
+Dán mã bạn bè hoặc quán net gửi
+Thêm kích thước được chia sẻ
+Mực đen
+Mực xanh
+Giữ màu
+Một ảnh có ảnh chân dung ở trên và chữ ký ở dưới
+Ghép ảnh + chữ ký
+Ảnh + chữ ký đã ghép
+Đang ghép ảnh + chữ ký…
+KB bất kỳ
+ít nhất %1$d KB
+%1$d KB
+%1$d–%2$d KB
+tối đa %1$d KB
+%1$s KB
+Giữ nguyên
+Tiếp tục sửa
+Thêm
+Chữ ký phụ huynh
+Ảnh bưu thiếp
+Nhãn
+Đang sắp xếp %1$d ảnh…
+Biểu mẫu này nay chụp ảnh trực tiếp bằng máy ảnh. Có thể bạn chỉ cần chữ ký.
+Cạnh dài nhất
+Tạo kích thước riêng
+Tạo %1$s
+Đang tạo…
+Đang tạo %1$s của bạn
+Nhiều ảnh về kích thước mục tiêu
+KB tối đa
+KB tối đa (để trống = không giới hạn)
+%1$d MB
+KB tối thiểu
+KB tối thiểu (không bắt buộc)
+Ảnh %1$s × %2$s mm
+Đang kiểm tra công cụ khuôn mặt + nền…
+Dịch vụ Google Play · %1$d,%2$d / %3$d MB · chỉ một lần
+Dịch vụ Google Play đang tải chúng · chỉ một lần
+Đang lấy công cụ khuôn mặt + nền
+Công cụ khuôn mặt + nền chưa sẵn sàng
+Công cụ khuôn mặt + nền đã sẵn sàng
+Sẵn sàng dùng trên điện thoại của bạn
+Các công cụ miễn phí khác từ Wiz Labs
+ (của tôi)
+%1$d ảnh
+Biểu mẫu này yêu cầu
+Một số biểu mẫu yêu cầu
+Tên + ngày trên ảnh
+Tên (vd. Biểu mẫu trường của tôi)
+Cần: %1$s
+Tiếp: %1$s
+Không tìm thấy kỳ thi
+Không tìm thấy
+Đây không phải công cụ chính thức. Đại sứ quán và cơ quan hộ chiếu thay đổi quy định: hãy kiểm tra trước khi in.
+Mã không hợp lệ
+Ghi chú (không bắt buộc)
+Ghi chú
+Chưa có gì ở đây.
+Không có gì để sửa.
+Không có gì để in
+Chờ một chút
+1. Ảnh
+Chỉ cần KB? Dùng Nén
+Mở
+Đang mở ảnh của bạn…
+Hoặc chỉ một phần
+hoặc
+Kích thước khác (mm)
+Đã thêm đệm để đạt kích thước tối thiểu (ảnh không đổi).
+Ảnh + chữ ký
+Giấy
+%1$s đã sẵn sàng
+Dán
+PDF (in đúng kích thước)
+Ngày (DD/MM/YYYY)
+Ảnh %1$d
+Ảnh + chữ ký
+Chọn tối đa 100 ảnh. Mọi thứ ở lại trên điện thoại của bạn.
+Chụm để phóng to · kéo để di chuyển
+Kích thước cổng %1$s
+Xem trước
+In ở 100 %% / "kích thước thật" (không vừa trang) để mỗi ảnh đúng %1$s × %2$s mm.
+Tờ in
+Những gì ở lại trên điện thoại của bạn
+%1$d px
+Xong!
+Xóa
+Đặt lại
+Xoay
+Lưu thành mẫu
+Lưu kích thước
+  ·  đã lưu %1$d
+Đã lưu vào %1$s
+Nén xuống KB
+Ảnh thi
+Ảnh và chữ ký thi
+Sửa lỗi kích thước
+Tìm kỳ thi, vd. SSC, NEET, PAN
+Mở ứng dụng thư của bạn
+Chia sẻ ảnh
+Chia sẻ / in
+Chia sẻ kích thước
+Chia sẻ %1$s
+Xem lại phần giới thiệu
+Snip, người giúp việc
+Chữ ký (kích thước phổ biến)
+Mực đen trên giấy trắng. Sửa kích thước nếu biểu mẫu của bạn khác.
+kích thước bất kỳ
+Kích thước thay đổi mỗi năm. Hãy xem thông báo mới nhất và sửa kích thước nếu khác.
+Gần được. Chạm một lần là xong.
+Chào, mình là Snip. Mình giúp ảnh vừa khít.
+Tìm thấy %1$d kết quả.
+Thấy rồi.
+Khuya rồi? Cứ thong thả.
+Đang lấy công cụ nền… %1$d%%
+Công cụ nền cần Dịch vụ Google Play.
+Thử kích thước riêng.
+Vừa với %1$s. Sẵn sàng tải lên.
+Tiếp tục chỗ đang dở?
+Ảnh đã lưu sẽ hiện ở đây.
+Cho mình biết cổng yêu cầu gì.
+Âm thanh và xúc giác
+Âm thanh nhẹ cho kết quả và chạm
+Nguồn (thông báo công khai)
+%1$d × %2$d px
+Đang nén nhỏ…
+Đang đổi nền
+Giữ nguyên nền
+Công cụ chưa sẵn sàng
+Đang nhận diện bạn và làm mượt viền tóc
+Đang làm sạch giấy
+Đang cắt về %1$d × %2$d px
+Xong
+Đang chỉnh về %1$s
+Đang thử chất lượng tốt nhất vừa khít
+Bước %1$d trên %2$d
+Đang thêm tên và ngày
+Cường độ
+Chạm để chọn
+Chạm vào điều bạn cần
+Thử kích thước riêng.
+2. Chữ ký
+Đơn vị
+Phiên bản %1$s · Wiz Labs
+Đang chờ
+Chiều rộng (%1$s)
+Đang làm… (chạm để dừng)
+Tên của bạn
+Kích thước riêng của bạn

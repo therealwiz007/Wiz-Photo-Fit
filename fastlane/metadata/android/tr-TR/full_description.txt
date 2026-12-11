@@ -24,6 +24,11 @@ Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğ
 • İmza temizleyici: kağıt daha beyaz, mürekkep daha koyu
 • px, cm, mm veya inç cinsinden kendi ölçün, DPI ve KB aralığıyla; kodla paylaşılabilir
 
+★ FOTOĞRAF VE İMZA BİRLİKTE
+• Sınav fotoğrafını ve imzasını tek adımda hazırlayın, kaydetmeden önce ikisini de kontrol edin
+• Boyut hatasını düzeltin: portalın istediği KB ve piksel değerlerini yazın
+• İsteyen formlar için fotoğrafa isim ve tarih şeridi
+
 ★ ÖZEL VE HAFİF
 • Hesap yok. Fotoğrafların telefonunda işlenir, uygulama bunları yüklemez
 • Android'in fotoğraf seçicisini ve kamerasını kullanır, depolama veya kamera izni gerekmez

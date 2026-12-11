@@ -1,1 +1,1 @@
-Resize photo & signature to exact KB for SSC, UPSC, NEET, JEE and bank forms
+Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms

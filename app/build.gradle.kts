@@ -14,20 +14,21 @@ android {
         applicationId = "com.wizlabs.photofit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.3.0"
+        versionCode = 5
+        versionName = "1.4.0"
         // Ship only English resources (drops dozens of unused library translations).
-        resourceConfigurations += listOf("en")
+        resourceConfigurations += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr", "en-rXA", "ar-rXB")
     }
 
     buildTypes {
+        debug { isPseudoLocalesEnabled = true }   // en-XA / ar-XB for QA only
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // House rule: local release builds use the common Wiz key (read by absolute path, never copied or printed);
             // CI uses the KEYSTORE_* GitHub secrets.
-            val common = file("/Users/aashish/Desktop/Personal FIles/Wiz Labs/KEYS/keystore.properties")
+            val common = file("D:/Claude Code/Key/keystore.properties")
             val ks = System.getenv("KEYSTORE_FILE")
             if (!ks.isNullOrBlank()) {
                 signingConfig = signingConfigs.create("release") {
@@ -38,7 +39,8 @@ android {
                 }
             } else if (common.exists()) {
                 val props = Properties().apply { common.inputStream().use { load(it) } }
-                signingConfig = signingConfigs.create("release") {
+                // The shared file may hold a path from another machine; then the local release stays unsigned (CI signs).
+                if (file(props.getProperty("storeFile")).exists()) signingConfig = signingConfigs.create("release") {
                     storeFile = file(props.getProperty("storeFile"))
                     storePassword = props.getProperty("storePassword")
                     keyAlias = props.getProperty("keyAlias")
@@ -53,7 +55,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
+    testOptions { unitTests.isReturnDefaultValues = true }
 }
 
 dependencies {
@@ -71,7 +74,11 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.exifinterface:exifinterface:1.4.0")
     implementation("androidx.core:core-splashscreen:1.0.1")
+    // Play In-App Updates and In-App Review (Java artifacts, used by com.wizlabs.update).
+    // Pin the cached fragment 1.8.6 (play-services-basement wants 1.1.0, which is not in the offline cache).
+    implementation("androidx.fragment:fragment:1.8.6")
     implementation("com.google.android.play:app-update-ktx:2.1.0")
+    implementation("com.google.android.play:review:2.0.2")
 
     // On-device ML Kit through Google Play services ("thin" clients): the models are fetched once by Play
     // services and run on the phone. Keeps the APK small (the bundled selfie model alone is ~21 MB per ABI)

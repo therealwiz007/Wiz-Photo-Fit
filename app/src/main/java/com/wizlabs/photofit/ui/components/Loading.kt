@@ -1,5 +1,7 @@
 package com.wizlabs.photofit.ui.components
 
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -148,13 +150,13 @@ fun Modifier.shimmer(): Modifier = composed {
 @Composable
 fun ModelReadyCard(state: ModelStatus.State, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     val (title, sub, col, prog) = when (state) {
-        ModelStatus.State.Ready -> listOf("Face + background tools ready", "Ready to use on your phone", Wiz.Good, 1f)
-        ModelStatus.State.Unknown, ModelStatus.State.Checking -> listOf("Checking face + background tools…", "One moment", Wiz.AccentInk, null)
-        is ModelStatus.State.Downloading -> listOf("Getting face + background tools",
-            if (state.total > 0) "Google Play services · ${state.bytes / 1024 / 1024}.${(state.bytes / 1024 % 1024) / 103} of ${state.total / 1024 / 1024} MB · one time only"
-            else "Google Play services is downloading them · one time only", Wiz.AccentInk, state.progress)
-        is ModelStatus.State.Installing -> listOf("Almost ready", state.note, Wiz.AccentInk, 0.98f)
-        is ModelStatus.State.Failed -> listOf("Face + background tools not ready", state.reason, Wiz.Warn, null)
+        ModelStatus.State.Ready -> listOf(stringResource(R.string.model_ready), stringResource(R.string.model_ready_sub), Wiz.Good, 1f)
+        ModelStatus.State.Unknown, ModelStatus.State.Checking -> listOf(stringResource(R.string.model_checking), stringResource(R.string.one_moment), Wiz.AccentInk, null)
+        is ModelStatus.State.Downloading -> listOf(stringResource(R.string.model_getting),
+            if (state.total > 0) stringResource(R.string.model_dl_sub, state.bytes / 1024 / 1024, (state.bytes / 1024 % 1024) / 103, state.total / 1024 / 1024)
+            else stringResource(R.string.model_dl_sub2), Wiz.AccentInk, state.progress)
+        is ModelStatus.State.Installing -> listOf(stringResource(R.string.almost_ready), state.note, Wiz.AccentInk, 0.98f)
+        is ModelStatus.State.Failed -> listOf(stringResource(R.string.model_not_ready), state.reason, Wiz.Warn, null)
     }
     val target = (prog as Float?) ?: 0f
     val p by animateFloatAsState(target, spring(0.9f, 200f), label = "model")
@@ -175,7 +177,7 @@ fun ModelReadyCard(state: ModelStatus.State, onRetry: () -> Unit, modifier: Modi
                         Text(title as String, color = Wiz.Text, style = MaterialTheme.typography.titleMedium)
                         Text(sub as String, color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
                     }
-                    if (state is ModelStatus.State.Failed) Text("Retry", color = Wiz.AccentInk, style = MaterialTheme.typography.labelLarge, modifier = Modifier.clickable(onClick = onRetry).padding(8.dp))
+                    if (state is ModelStatus.State.Failed) Text(stringResource(R.string.retry), color = Wiz.AccentInk, style = MaterialTheme.typography.labelLarge, modifier = Modifier.clickable(onClick = onRetry).padding(8.dp))
                     if (prog != null && state !is ModelStatus.State.Ready) Text("${(p * 100).toInt()}%", color = Wiz.AccentInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }
                 if (state !is ModelStatus.State.Ready && state !is ModelStatus.State.Failed) {

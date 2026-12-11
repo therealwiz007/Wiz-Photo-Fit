@@ -24,6 +24,11 @@ Wiz Photo Fit réunit trois outils dans une seule appli : photo d'identité avec
 • Nettoyeur de signature : papier plus blanc, encre plus foncée
 • Taille personnalisée en px, cm, mm ou pouces, avec DPI et plage de Ko, partageable par code
 
+★ PHOTO ET SIGNATURE ENSEMBLE
+• Préparez la photo et la signature d'un examen en une étape et vérifiez les deux avant d'enregistrer
+• Corrigez une erreur de taille : saisissez les Ko et les pixels demandés par le portail
+• Bandeau nom et date sur la photo pour les formulaires qui l'exigent
+
 ★ PRIVÉ ET LÉGER
 • Sans compte. Vos photos sont traitées sur votre téléphone et l'appli ne les envoie pas
 • Utilise le sélecteur de photos et l'appareil photo d'Android, sans autorisation de stockage ni de caméra

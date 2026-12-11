@@ -15,6 +15,9 @@ CI (`.github/workflows/android.yml`) builds the signed release APK and AAB on ev
 Design: `../WIZ_PHOTO_FIT_SPEC.md`, `../WIZ_PHOTO_FIT_ARCHITECTURE.md`. Presets: `app/src/main/assets/presets.json`.
 
 ## Changelog
+### 1.4.0 (5) - Make both, Fix a size error, resume, share card, 10 languages
+- Photo and signature in one go; size-error sheet; continue where you left off; More Wiz apps; sound/vibration/mascot switches; 10 UI languages; launcher shortcuts.
+
 ### 1.3.0 (4) - Studio Indigo, livelier Snip, ad slots (ads OFF), new icon and store art, edge-to-edge
 - New "Studio Indigo" theme (indigo + sky, light and dark). No black/yellow left in the app.
 - Snip is always alive on Home (72 dp): blinks, breathes, glances at search, idle beat every 8-15 s; 10 emotions with eyebrows; reacts to search, downloads, checks, saving; four tap reactions with a haptic tick.

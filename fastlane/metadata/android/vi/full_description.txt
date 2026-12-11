@@ -24,6 +24,11 @@ Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ
 • Làm sạch chữ ký: giấy trắng hơn, mực đậm hơn
 • Kích thước riêng theo px, cm, mm hoặc inch, kèm DPI và khoảng KB, chia sẻ bằng mã
 
+★ ẢNH VÀ CHỮ KÝ CÙNG LÚC
+• Làm ảnh và chữ ký thi trong một bước, kiểm tra cả hai trước khi lưu
+• Sửa lỗi kích thước: nhập KB và pixel mà cổng yêu cầu
+• Dải tên và ngày trên ảnh cho các biểu mẫu yêu cầu
+
 ★ RIÊNG TƯ VÀ NHẸ
 • Không cần tài khoản. Ảnh được xử lý trên điện thoại, ứng dụng không tải ảnh lên
 • Dùng trình chọn ảnh và camera của Android, không cần quyền bộ nhớ hay camera

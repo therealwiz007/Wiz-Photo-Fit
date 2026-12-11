@@ -1,0 +1,256 @@
+Tambah item lain
+Tambah ke Milikku
+Hampir siap
+Latar
+Periksa
+Pas
+Sebelum dan sesudah
+Kualitas terbaik
+Tidak bisa mengubah latar foto ini.
+Biarkan
+Biru muda
+Latar tidak diubah: %1$s
+Putih
+Keduanya pas
+= %1$d × %2$d px  ·  %3$s
+  ·  pada %1$d dpi
+Tidak ketemu?
+Tidak ketemu? Buat ukuran sendiri: isi lebar, tinggi, dan KB dari formulirmu.
+Foto + tanda tangan %1$s siap
+Kartu kecil dengan Snip dan tautan Play. Fotomu tidak pernah ada di dalamnya.
+Dibuat dengan Wiz Photo Fit
+Pakai alat Latar.
+perlu warna terang
+perlu putih
+%1$d × %2$d px (perlu %3$d × %4$d)
+Potong lagi ke ukuran yang tepat.
+%1$d dpi (perlu %2$d)
+Simpan ulang untuk mengatur ulang dpi.
+%1$d %% dari tinggi (target %2$d %%)
+Pakai Atur otomatis wajah.
+%1$s (perlu %2$s)
+Ekspor sebagai %1$s.
+%1$s KB (perlu %2$s)
+Ketuk Lebih besar.
+Ketuk Lebih kecil.
+Kertas bersih
+Latar putih, tinta tajam
+Hapus
+Perbandingan sebelum dan sesudah. Pakai tombol Asli dan Akhir di bawah.
+Mengompres %1$d dari %2$d
+Dicek di beberapa sumber
+Sumber berbeda: periksa lagi
+Hampir pasti
+Ukuran buatanmu sendiri
+Lanjutkan %1$s · %2$s
+Salinan (maks. %1$d)
+Salin dan ubah
+Salin angka dari formulirmu
+Foto ini tidak bisa dibuka. Coba yang lain.
+Ukuran sendiri
+Garis potong
+Ukuran dalam piksel / cm
+Buang
+Buang ukuran ini?
+DPI
+Setiap foto di bawah
+Ubah ukuran
+DPI harus antara 50 dan 1200.
+DPI harus antara 50 dan 1200
+Isi lebar dan tinggi
+KB minimum lebih besar dari maksimum
+KB minimum lebih besar dari maksimum.
+KB harus bilangan bulat sampai 20000.
+KB harus bilangan bulat
+Isi lebar dan tinggi. Hanya KB? Pakai Kompres.
+Ukuran itu terlalu besar (maks. 10000 px per sisi).
+Terlalu besar: %1$d × %2$d px (maks. 6000)
+Foto ujian
+Dokumen tambahan
+Wajah ditemukan dan di tengah
+Geser wajah ke dalam oval
+Tagihan, struk, dan garansi di satu tempat
+Tabel celup untuk tangki bahan bakar, offline
+Massa jenis bahan bakar pada 15°C, instan
+Foto dengan cap lokasi dan waktu
+Uji GPS pribadi untuk pengembang
+Pindai, gabung, dan kecilkan PDF
+Aplikasi email tidak ditemukan. Alamat disalin: %1$s
+Ukuran file (KB)
+Ukuran file di bawah
+Perbaiki error ukuran
+Format
+%1$d formulir · pilih milikmu
+Beri nama
+Pertanian
+Perbankan
+Pertahanan
+Dokumen pemerintah
+Setelah kelas 12: teknik dan lainnya
+Tingkat sarjana
+KTP / Paspor
+Kedokteran dan keperawatan
+Milikku
+NTA (JEE / CUET)
+Kereta api
+Sekolah (sebelum kelas 12)
+SSC
+PSC negara bagian dan polisi
+UPSC
+Tinggi (%1$s)
+latar apa saja
+latar biru muda
+latar putih
+%1$s pada %2$d dpi · %3$s
+Pilih ukuran, lalu cetak banyak dalam satu lembar
+KTP / Paspor
+Kode (diawali WPF1.)
+Tempel kode dari teman atau warnet
+Tambah ukuran yang dibagikan
+Tinta hitam
+Tinta biru
+Pertahankan warna
+Satu gambar dengan foto di atas dan tanda tangan di bawah
+Gabung foto + tanda tangan
+Foto + tanda tangan gabungan
+Menggabung foto + tanda tangan…
+KB apa saja
+minimal %1$d KB
+%1$d KB
+%1$d–%2$d KB
+hingga %1$d KB
+%1$s KB
+Biarkan
+Lanjut mengedit
+Tambahan
+Tanda tangan orang tua
+Foto kartu pos
+Label
+Menata %1$d foto…
+Formulir ini sekarang mengambil fotomu langsung dengan kamera. Mungkin kamu hanya perlu tanda tangan.
+Sisi terpanjang
+Buat ukuran sendiri
+Buat %1$s
+Membuat…
+Membuat %1$s-mu
+Banyak foto ke ukuran target
+KB maks.
+KB maks. (kosong = tanpa batas)
+%1$d MB
+KB min.
+KB min. (opsional)
+Foto %1$s × %2$s mm
+Memeriksa alat wajah + latar…
+Layanan Google Play · %1$d.%2$d dari %3$d MB · hanya sekali
+Layanan Google Play sedang mengunduhnya · hanya sekali
+Mengambil alat wajah + latar
+Alat wajah + latar belum siap
+Alat wajah + latar siap
+Siap dipakai di ponselmu
+Alat gratis lain dari Wiz Labs
+ (milikku)
+%1$d foto
+Formulir ini memintanya
+Beberapa formulir memintanya
+Nama + tanggal di foto
+Nama (mis. Formulir kampusku)
+Diperlukan: %1$s
+Berikutnya: %1$s
+Ujian tidak ditemukan
+Tidak ditemukan
+Bukan alat resmi. Kedutaan dan kantor paspor mengubah aturan: periksa sebelum mencetak.
+Kode tidak valid
+Catatan (opsional)
+Catatan
+Belum ada apa-apa di sini.
+Tidak ada yang diedit.
+Tidak ada yang dicetak
+Sebentar
+1. Foto
+Hanya KB? Pakai Kompres
+Buka
+Membuka fotomu…
+Atau satu bagian saja
+atau
+Ukuran lain (mm)
+Ditambah bantalan agar mencapai ukuran minimum (gambar tidak berubah).
+Foto + tanda tangan
+Kertas
+%1$s siap
+Tempel
+PDF (dicetak pada ukuran tepat)
+Tanggal (DD/MM/YYYY)
+Foto %1$d
+Foto + tanda tangan
+Pilih hingga 100 foto. Semua tetap di ponselmu.
+Cubit untuk zoom · seret untuk menggeser
+Ukuran portal %1$s
+Pratinjau
+Cetak pada 100 %% / "ukuran sebenarnya" (tanpa menyesuaikan halaman) agar setiap foto tepat %1$s × %2$s mm.
+Lembar cetak
+Apa yang tetap di ponselmu
+%1$d px
+Siap!
+Hapus
+Atur ulang
+Putar
+Simpan sebagai preset
+Simpan ukuran
+  ·  %1$d disimpan
+Disimpan di %1$s
+Kompres ke KB
+Foto ujian
+Foto dan tanda tangan ujian
+Perbaiki error ukuran
+Cari ujian, mis. SSC, NEET, PAN
+Membuka aplikasi emailmu
+Bagikan foto
+Bagikan / cetak
+Bagikan ukuran
+Bagikan %1$s
+Tampilkan pengantar lagi
+Snip, si pembantu
+Tanda tangan (ukuran umum)
+Tinta hitam di kertas putih. Ubah ukuran jika formulirmu berbeda.
+ukuran apa saja
+Ukuran berubah setiap tahun. Cek pengumuman terbarumu dan ubah ukuran jika berbeda.
+Hampir. Satu ketukan memperbaikinya.
+Hai, aku Snip. Aku membuat foto pas.
+Ditemukan %1$d hasil.
+Ketemu.
+Larut malam? Santai saja.
+Mengambil alat latar… %1$d%%
+Alat latar butuh Layanan Google Play.
+Coba ukuran sendiri.
+Pas untuk %1$s. Siap diunggah.
+Lanjut dari yang tadi?
+Foto tersimpan muncul di sini.
+Beri tahu aku apa yang diminta portal.
+Suara dan sentuhan
+Suara lembut untuk hasil dan ketukan
+Sumber (pengumuman resmi)
+%1$d × %2$d px
+Memeras…
+Mengubah latar
+Latar dibiarkan apa adanya
+Alat belum siap
+Mencari dirimu dan menghaluskan tepi rambut
+Membersihkan kertas
+Memotong ke %1$d × %2$d px
+Selesai
+Menyesuaikan ke %1$s
+Mencoba kualitas terbaik yang muat
+Langkah %1$d dari %2$d
+Menambah nama dan tanggal
+Kekuatan
+Ketuk untuk memilih
+Ketuk yang kamu butuhkan
+Coba ukuran sendiri.
+2. Tanda tangan
+Satuan
+Versi %1$s · Wiz Labs
+Menunggu
+Lebar (%1$s)
+Bekerja… (ketuk untuk berhenti)
+Namamu
+Ukuran buatanmu sendiri

@@ -1,5 +1,6 @@
 package com.wizlabs.photofit.ui.components
 
+import com.wizlabs.photofit.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -32,9 +33,10 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun CompareSlider(before: ImageBitmap, after: ImageBitmap, split: Float, onSplit: (Float) -> Unit, modifier: Modifier = Modifier) {
+    val desc = androidx.compose.ui.res.stringResource(R.string.compare_desc)
     Box(
         modifier.fillMaxWidth().aspectRatio(after.width.toFloat() / after.height).clipToBounds()
-            .semantics { contentDescription = "Before and after comparison. Use the Original and Final buttons below." }
+            .semantics { contentDescription = desc }
             .pointerInput(Unit) { detectHorizontalDragGestures { change, _ -> change.consume(); onSplit((change.position.x / size.width).coerceIn(0f, 1f)) } }
             .drawWithContent { drawContent() },
     ) {
