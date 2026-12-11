@@ -1,3 +1,13 @@
 # Ahead-of-time compile the app's own code on install (startup + first frames).
 HSPLcom/wizlabs/photofit/**;->**(**)**
 Lcom/wizlabs/photofit/**;
+# 1.4.0 screens (also covered by the wildcards above; listed so a profile review shows them)
+Lcom/wizlabs/photofit/ui/screens/PairScreensKt;
+Lcom/wizlabs/photofit/ui/screens/SizeFixSheetKt;
+Lcom/wizlabs/photofit/ui/screens/AboutScreenKt;
+Lcom/wizlabs/photofit/ui/share/ShareCard;
+Lcom/wizlabs/photofit/ui/family/**;
+Lcom/wizlabs/photofit/data/LastJob**;
+Lcom/wizlabs/photofit/data/SizeFix**;
+Lcom/wizlabs/update/**;
+HSPLcom/wizlabs/update/**;->**(**)**

@@ -21,7 +21,7 @@
     <string name="bigger">Maior</string>
     <string name="both_fit">As duas servem</string>
     <string name="builder_summary">= %1$d × %2$d px  ·  %3$s</string>
-    <string name="builder_summary_dpi">  ·  a %1$d dpi</string>
+    <string name="builder_summary_dpi">"  ·  a %1$d dpi"</string>
     <string name="cant_find">Não encontrou?</string>
     <string name="cant_find_long">Não encontrou? Crie um tamanho próprio: digite largura, altura e KB do seu formulário.</string>
     <string name="card_headline">Foto + assinatura de %1$s prontas</string>
@@ -192,7 +192,7 @@
     <string name="model_ready_sub">Prontas para usar no seu celular</string>
     <string name="more_wiz_apps">Mais apps Wiz</string>
     <string name="more_wiz_sub">Outras ferramentas gratuitas da Wiz Labs</string>
-    <string name="my_copy_suffix"> (meu)</string>
+    <string name="my_copy_suffix">" (meu)"</string>
     <string name="n_photos">%1$d fotos</string>
     <string name="name_date_asked">Este formulário pede isso</string>
     <string name="name_date_some">Alguns formulários pedem isso</string>
@@ -258,7 +258,7 @@
     <string name="save_both">Salvar as duas</string>
     <string name="save_size">Salvar tamanho</string>
     <string name="saved">Salvo</string>
-    <string name="saved_count">  ·  %1$d salvas</string>
+    <string name="saved_count">"  ·  %1$d salvas"</string>
     <string name="saved_to">Salvo em %1$s</string>
     <string name="sc_compress">Comprimir para KB</string>
     <string name="sc_exam">Foto de prova</string>

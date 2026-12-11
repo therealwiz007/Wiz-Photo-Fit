@@ -17,10 +17,11 @@ android {
         versionCode = 5
         versionName = "1.4.0"
         // Ship only English resources (drops dozens of unused library translations).
-        resourceConfigurations += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr")
+        resourceConfigurations += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr", "en-rXA", "ar-rXB")
     }
 
     buildTypes {
+        debug { isPseudoLocalesEnabled = true }   // en-XA / ar-XB for QA only
         release {
             isMinifyEnabled = true
             isShrinkResources = true

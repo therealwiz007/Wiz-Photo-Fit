@@ -21,7 +21,7 @@
     <string name="bigger">Lớn hơn</string>
     <string name="both_fit">Cả hai đều vừa</string>
     <string name="builder_summary">= %1$d × %2$d px  ·  %3$s</string>
-    <string name="builder_summary_dpi">  ·  ở %1$d dpi</string>
+    <string name="builder_summary_dpi">"  ·  ở %1$d dpi"</string>
     <string name="cant_find">Không tìm thấy?</string>
     <string name="cant_find_long">Không tìm thấy? Tạo kích thước riêng: nhập chiều rộng, chiều cao và KB từ biểu mẫu.</string>
     <string name="card_headline">Ảnh + chữ ký %1$s đã sẵn sàng</string>
@@ -192,7 +192,7 @@
     <string name="model_ready_sub">Sẵn sàng dùng trên điện thoại của bạn</string>
     <string name="more_wiz_apps">Thêm ứng dụng Wiz</string>
     <string name="more_wiz_sub">Các công cụ miễn phí khác từ Wiz Labs</string>
-    <string name="my_copy_suffix"> (của tôi)</string>
+    <string name="my_copy_suffix">" (của tôi)"</string>
     <string name="n_photos">%1$d ảnh</string>
     <string name="name_date_asked">Biểu mẫu này yêu cầu</string>
     <string name="name_date_some">Một số biểu mẫu yêu cầu</string>
@@ -258,7 +258,7 @@
     <string name="save_both">Lưu cả hai</string>
     <string name="save_size">Lưu kích thước</string>
     <string name="saved">Đã lưu</string>
-    <string name="saved_count">  ·  đã lưu %1$d</string>
+    <string name="saved_count">"  ·  đã lưu %1$d"</string>
     <string name="saved_to">Đã lưu vào %1$s</string>
     <string name="sc_compress">Nén xuống KB</string>
     <string name="sc_exam">Ảnh thi</string>

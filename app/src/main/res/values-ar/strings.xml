@@ -21,7 +21,7 @@
     <string name="bigger">أكبر</string>
     <string name="both_fit">كلاهما مناسب</string>
     <string name="builder_summary">= %1$d × %2$d بكسل  ·  %3$s</string>
-    <string name="builder_summary_dpi">  ·  بدقة %1$d dpi</string>
+    <string name="builder_summary_dpi">"  ·  بدقة %1$d dpi"</string>
     <string name="cant_find">لا تجده؟</string>
     <string name="cant_find_long">لا تجده؟ أنشئ مقاساً مخصصاً: أدخل العرض والارتفاع والكيلوبايت من نموذجك.</string>
     <string name="card_headline">صورة وتوقيع %1$s جاهزان</string>
@@ -192,7 +192,7 @@
     <string name="model_ready_sub">جاهزة للاستخدام على هاتفك</string>
     <string name="more_wiz_apps">المزيد من تطبيقات Wiz</string>
     <string name="more_wiz_sub">أدوات مجانية أخرى من Wiz Labs</string>
-    <string name="my_copy_suffix"> (لي)</string>
+    <string name="my_copy_suffix">" (لي)"</string>
     <string name="n_photos">%1$d صور</string>
     <string name="name_date_asked">هذا النموذج يطلبه</string>
     <string name="name_date_some">بعض النماذج تطلبه</string>
@@ -258,7 +258,7 @@
     <string name="save_both">حفظ الاثنين</string>
     <string name="save_size">حفظ المقاس</string>
     <string name="saved">تم الحفظ</string>
-    <string name="saved_count">  ·  حُفظ %1$d</string>
+    <string name="saved_count">"  ·  حُفظ %1$d"</string>
     <string name="saved_to">حُفظ في %1$s</string>
     <string name="sc_compress">ضغط إلى KB</string>
     <string name="sc_exam">صورة الامتحان</string>

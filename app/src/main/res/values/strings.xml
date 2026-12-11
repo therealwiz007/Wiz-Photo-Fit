@@ -21,7 +21,7 @@
     <string name="bigger">Bigger</string>
     <string name="both_fit">Both fit</string>
     <string name="builder_summary">= %1$d × %2$d px  ·  %3$s</string>
-    <string name="builder_summary_dpi">  ·  at %1$d dpi</string>
+    <string name="builder_summary_dpi">"  ·  at %1$d dpi"</string>
     <string name="cant_find">Can\'t find it?</string>
     <string name="cant_find_long">Can\'t find it? Make a custom size: enter the width, height and KB from your form.</string>
     <string name="card_headline">%1$s photo + signature ready</string>
@@ -192,7 +192,7 @@
     <string name="model_ready_sub">Ready to use on your phone</string>
     <string name="more_wiz_apps">More Wiz apps</string>
     <string name="more_wiz_sub">Other free tools from Wiz Labs</string>
-    <string name="my_copy_suffix"> (mine)</string>
+    <string name="my_copy_suffix">" (mine)"</string>
     <string name="n_photos">%1$d photos</string>
     <string name="name_date_asked">This form asks for it</string>
     <string name="name_date_some">Some forms ask for it</string>
@@ -258,7 +258,7 @@
     <string name="save_both">Save both</string>
     <string name="save_size">Save size</string>
     <string name="saved">Saved</string>
-    <string name="saved_count">  ·  saved %1$d</string>
+    <string name="saved_count">"  ·  saved %1$d"</string>
     <string name="saved_to">Saved to %1$s</string>
     <string name="sc_compress">Compress to KB</string>
     <string name="sc_exam">Exam photo</string>

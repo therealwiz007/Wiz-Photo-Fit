@@ -1,5 +1,7 @@
 package com.wizlabs.photofit.ui.screens
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.asImageBitmap
 import com.wizlabs.photofit.R
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
@@ -171,7 +173,16 @@ private fun BatchRow(i: Int, it: BatchCompressor.Item) {
             // progress bar as a scaleX transform (no layout animation)
             Box(Modifier.matchParentSize().graphicsLayer { scaleX = progress; transformOrigin = TransformOrigin(0f, 0.5f) }.background(Wiz.AccentInk.copy(alpha = 0.08f)))
             if (it is BatchCompressor.Item.Working) Box(Modifier.matchParentSize().then(with(com.wizlabs.photofit.ui.components.Loading) { Modifier.shim() }))
-            Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val ctx = LocalContext.current
+                // Small decoded thumbnail (160 px) so the user can tell the photos apart; decoded once off the main thread.
+                val thumb by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, it.uri) {
+                    value = withContext(Dispatchers.IO) { runCatching { com.wizlabs.photofit.engine.Decode.load(ctx.contentResolver, it.uri, 160)?.asImageBitmap() }.getOrNull() }
+                }
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(Wiz.PanelHi)) {
+                    thumb?.let { b -> androidx.compose.foundation.Image(b, null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                }
+                Spacer(Modifier.width(12.dp))
                 Text(stringResource(R.string.photo_n, i + 1), color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 when (it) {
                     is BatchCompressor.Item.Queued -> Text(stringResource(R.string.waiting), color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)

@@ -21,7 +21,7 @@
     <string name="bigger">Daha büyük</string>
     <string name="both_fit">İkisi de uygun</string>
     <string name="builder_summary">= %1$d × %2$d px  ·  %3$s</string>
-    <string name="builder_summary_dpi">  ·  %1$d dpi</string>
+    <string name="builder_summary_dpi">"  ·  %1$d dpi"</string>
     <string name="cant_find">Bulamadın mı?</string>
     <string name="cant_find_long">Bulamadın mı? Özel boyut yap: formundaki genişliği, yüksekliği ve KB\'yi gir.</string>
     <string name="card_headline">%1$s fotoğraf + imza hazır</string>
@@ -192,7 +192,7 @@
     <string name="model_ready_sub">Telefonunda kullanıma hazır</string>
     <string name="more_wiz_apps">Diğer Wiz uygulamaları</string>
     <string name="more_wiz_sub">Wiz Labs\'ten diğer ücretsiz araçlar</string>
-    <string name="my_copy_suffix"> (benim)</string>
+    <string name="my_copy_suffix">" (benim)"</string>
     <string name="n_photos">%1$d fotoğraf</string>
     <string name="name_date_asked">Bu form bunu istiyor</string>
     <string name="name_date_some">Bazı formlar bunu istiyor</string>
@@ -258,7 +258,7 @@
     <string name="save_both">İkisini kaydet</string>
     <string name="save_size">Boyutu kaydet</string>
     <string name="saved">Kaydedildi</string>
-    <string name="saved_count">  ·  %1$d kaydedildi</string>
+    <string name="saved_count">"  ·  %1$d kaydedildi"</string>
     <string name="saved_to">%1$s konumuna kaydedildi</string>
     <string name="sc_compress">KB\'ye sıkıştır</string>
     <string name="sc_exam">Sınav fotoğrafı</string>

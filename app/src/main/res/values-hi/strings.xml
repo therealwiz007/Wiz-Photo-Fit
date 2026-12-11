@@ -21,7 +21,7 @@
     <string name="bigger">बड़ा</string>
     <string name="both_fit">दोनों फिट</string>
     <string name="builder_summary">= %1$d × %2$d px  ·  %3$s</string>
-    <string name="builder_summary_dpi">  ·  %1$d dpi पर</string>
+    <string name="builder_summary_dpi">"  ·  %1$d dpi पर"</string>
     <string name="cant_find">नहीं मिल रहा?</string>
     <string name="cant_find_long">नहीं मिल रहा? अपना साइज़ बनाएँ: फ़ॉर्म से चौड़ाई, ऊँचाई और KB डालें।</string>
     <string name="card_headline">%1$s फोटो + हस्ताक्षर तैयार</string>
@@ -192,7 +192,7 @@
     <string name="model_ready_sub">आपके फ़ोन पर इस्तेमाल के लिए तैयार</string>
     <string name="more_wiz_apps">और Wiz ऐप्स</string>
     <string name="more_wiz_sub">Wiz Labs के दूसरे मुफ़्त टूल</string>
-    <string name="my_copy_suffix"> (मेरा)</string>
+    <string name="my_copy_suffix">" (मेरा)"</string>
     <string name="n_photos">%1$d फोटो</string>
     <string name="name_date_asked">यह फ़ॉर्म इसे माँगता है</string>
     <string name="name_date_some">कुछ फ़ॉर्म इसे माँगते हैं</string>
@@ -258,7 +258,7 @@
     <string name="save_both">दोनों सेव करें</string>
     <string name="save_size">साइज़ सेव करें</string>
     <string name="saved">सेव हो गया</string>
-    <string name="saved_count">  ·  %1$d सेव हुईं</string>
+    <string name="saved_count">"  ·  %1$d सेव हुईं"</string>
     <string name="saved_to">%1$s में सेव हुआ</string>
     <string name="sc_compress">KB में कंप्रेस</string>
     <string name="sc_exam">परीक्षा फोटो</string>

@@ -21,7 +21,9 @@ def write(folder, tr, trp):
     for k in sorted(en.EN):
         v = en.EN[k] if tr is None else tr.get(k)
         if v is None: v = en.EN[k]; missing.append(k)
-        out.append(f'    <string name="{k}">{esc(v)}</string>')
+        e = esc(v)
+        if v != v.strip(): e = '"' + e + '"'   # Android trims unquoted leading/trailing spaces
+        out.append(f'    <string name="{k}">{e}</string>')
     for k in sorted(en.PLURALS):
         q = en.PLURALS[k] if trp is None else trp.get(k)
         if q is None: q = en.PLURALS[k]; missing.append(k)

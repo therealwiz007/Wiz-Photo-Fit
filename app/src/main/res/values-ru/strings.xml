@@ -21,7 +21,7 @@
     <string name="bigger">Больше</string>
     <string name="both_fit">Оба подходят</string>
     <string name="builder_summary">= %1$d × %2$d px  ·  %3$s</string>
-    <string name="builder_summary_dpi">  ·  при %1$d dpi</string>
+    <string name="builder_summary_dpi">"  ·  при %1$d dpi"</string>
     <string name="cant_find">Не нашли?</string>
     <string name="cant_find_long">Не нашли? Задайте свой размер: введите ширину, высоту и КБ из вашей анкеты.</string>
     <string name="card_headline">Фото + подпись для «%1$s» готовы</string>
@@ -192,7 +192,7 @@
     <string name="model_ready_sub">Готовы к работе на вашем телефоне</string>
     <string name="more_wiz_apps">Другие приложения Wiz</string>
     <string name="more_wiz_sub">Другие бесплатные инструменты от Wiz Labs</string>
-    <string name="my_copy_suffix"> (мой)</string>
+    <string name="my_copy_suffix">" (мой)"</string>
     <string name="n_photos">Фото: %1$d</string>
     <string name="name_date_asked">Эта анкета требует это</string>
     <string name="name_date_some">Некоторые анкеты требуют это</string>
@@ -258,7 +258,7 @@
     <string name="save_both">Сохранить оба</string>
     <string name="save_size">Сохранить размер</string>
     <string name="saved">Сохранено</string>
-    <string name="saved_count">  ·  сохранено %1$d</string>
+    <string name="saved_count">"  ·  сохранено %1$d"</string>
     <string name="saved_to">Сохранено в %1$s</string>
     <string name="sc_compress">Сжать до КБ</string>
     <string name="sc_exam">Фото для экзамена</string>
