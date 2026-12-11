@@ -1,6 +1,6 @@
 Faça foto para documentos, passaporte e visto no celular, reduza o tamanho da foto para os KB exatos e imprima uma folha 4x6 ou A4. Também ajusta fotos e assinaturas para formulários.
 
-Não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Os tamanhos de foto e assinatura vêm do aviso oficial de cada exame ou serviço de passaportes (links no app e abaixo).
+Não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Confira sempre o aviso oficial mais recente antes de enviar: o site oficial de cada exame, serviço de passaportes e embaixada está linkado no app e abaixo.
 
 O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folha de impressão, reduzir foto em KB (compressor em lote) e foto e assinatura com tamanho exato em pixels e KB para formulários online.
 
@@ -34,7 +34,7 @@ O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folh
 ★ PRIVADO E LEVE
 • Sem cadastro. Suas fotos são processadas no celular e o app não as envia
 
-★ FONTES OFICIAIS
+★ SITES OFICIAIS
 UPSC https://upsc.gov.in
 SSC https://ssc.gov.in
 NTA (NEET, JEE, CUET) https://nta.ac.in

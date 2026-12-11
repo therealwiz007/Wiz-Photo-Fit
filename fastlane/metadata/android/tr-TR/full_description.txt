@@ -1,6 +1,6 @@
 Telefonunda vesikalık, pasaport ve vize fotoğrafı yap, fotoğraf boyutunu tam KB değerine küçült ve 4x6 veya A4 baskı sayfası hazırla. Online formlar için fotoğraf ve imzayı da ayarlar.
 
-Hiçbir devlet kurumu, pasaport dairesi, büyükelçilik veya sınav kuruluşuyla bağlantılı değildir. Fotoğraf ve imza boyutları her sınavın veya pasaport dairesinin resmî duyurusundan alınır (bağlantılar uygulamada ve aşağıda).
+Hiçbir devlet kurumu, pasaport dairesi, büyükelçilik veya sınav kuruluşuyla bağlantılı değildir. Yüklemeden önce her zaman en güncel resmî duyuruyu kontrol edin: her sınavın, pasaport dairesinin ve büyükelçiliğin resmî web sitesi uygulamada ve aşağıda bağlantılıdır.
 
 Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğraf, fotoğraf boyutu küçültme KB (toplu sıkıştırıcı) ve online formlar için piksel ve KB olarak tam ölçülü fotoğraf ile imza.
 
@@ -34,7 +34,7 @@ Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğ
 ★ ÖZEL VE HAFİF
 • Hesap yok. Fotoğrafların telefonunda işlenir, uygulama bunları yüklemez
 
-★ RESMÎ KAYNAKLAR
+★ RESMÎ WEB SİTELERİ
 UPSC https://upsc.gov.in
 SSC https://ssc.gov.in
 NTA (NEET, JEE, CUET) https://nta.ac.in

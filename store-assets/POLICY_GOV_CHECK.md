@@ -2,16 +2,18 @@
 
 Policy read 2026-12-11 (support.google.com/googleplay/android-developer/answer/9888077 and the coordinator note citing answer/9514050): no false claim of affiliation with a government entity; information sources easy to see in the description and store listing. Every URL below returned HTTP 200 (curl -L, 2026-12-11).
 
-Rules applied: disclaimer is the paragraph right after the hook in every locale; every exam/body named in a locale's description has its own official URL in that locale's "Official sources" section (en/hi list all named exams; the other 8 locales name only the bodies in their 10-line list); no coaching or third-party URLs; no "official / government / sarkari / govt" in any title or short description.
+Honesty rule (round 3): nothing says our sizes were taken from official notices (spec refresh is NOT DONE). Listing paragraph 2, the in-app disclaimer, intro text and both privacy policies now say: always check the official notice; each exam links to its official website. In-app label = Official website, listing heading = OFFICIAL WEBSITES. grep for come from / taken from / provienen / viennent de / vêm d / berasal dari / مأخوذ / взяты / alınır / lấy từ / से लिए गए over listing + strings + policy = 0 hits.
+
+Rules applied: disclaimer is the paragraph right after the hook in every locale; every exam/body named in a locale's description has its own official URL in that locale's "Official websites" section (en/hi list all named exams; the other 8 locales name only the bodies in their 10-line list); no coaching or third-party URLs; no "official / government / sarkari / govt" in any title or short description.
 
 Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Australia (passports.gov.au/dfat.gov.au unreachable from here: 403/timeout; the app preset stays with officialUrl null). USA uses https://www.usa.gov/passport (travel.state.gov returns 403 to bots, unverifiable). the Canada page loads in a browser fetch but curl times out. PAN uses incometax.gov.in; Wiz DNS Changer removed from all footers; 36 forms = what ExamList shows.
 
 ## en-US
 - Title (30): Wiz Photo Fit: Exam Photo&Sign
 - Short (75): Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms
-- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Photo and signature sizes come from each exam's or passport office's official notice (links in the app and below).
+- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Always check the latest official notice before you upload: the official website of each exam, passport office and embassy is linked in the app and below.
 - Hook (1st paragraph): Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
-- Official URLs (35):
+- Official websites (35):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -64,9 +66,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## hi-IN
 - Title (30): Wiz Photo Fit: परीक्षा फोटो KB
 - Short (65): परीक्षा फोटो और सिग्नेचर एक साथ सही KB में: SSC, UPSC, NEET फॉर्म
-- Disclaimer = 2nd paragraph (right after the hook): किसी सरकारी संस्था, पासपोर्ट कार्यालय, दूतावास या परीक्षा बोर्ड से जुड़ा नहीं है। फोटो और सिग्नेचर के साइज़ हर परीक्षा या पासपोर्ट कार्यालय के आधिकारिक नोटिस से लिए गए हैं (लिंक ऐप में और नीचे)।
+- Disclaimer = 2nd paragraph (right after the hook): किसी सरकारी संस्था, पासपोर्ट कार्यालय, दूतावास या परीक्षा बोर्ड से जुड़ा नहीं है। अपलोड करने से पहले हमेशा ताज़ा आधिकारिक नोटिस देखें: हर परीक्षा, पासपोर्ट कार्यालय और दूतावास की आधिकारिक वेबसाइट ऐप में और नीचे दी गई है।
 - Hook (1st paragraph): परीक्षा फोटो और सिग्नेचर को एक साथ सही KB और साइज़ में रिसाइज़ करें: SSC, UPSC, NEET, JEE और बैंक फॉर्म। साइज़ एरर ठीक करें। पासपोर्ट साइज़ फोटो मेकर। फोटो 50 KB में कंप्रेस करें।
-- Official URLs (35):
+- Official websites (35):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -119,9 +121,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## es-419
 - Title (29): Wiz Photo Fit: Foto Pasaporte
 - Short (79): Foto pasaporte, carnet y visa; reduce fotos a KB exactos. Hoja de impresión 4x6
-- Disclaimer = 2nd paragraph (right after the hook): No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Los tamaños de foto y firma provienen del aviso oficial de cada examen u oficina de pasaportes (enlaces en la app y abajo).
+- Disclaimer = 2nd paragraph (right after the hook): No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Revisa siempre el último aviso oficial antes de subir tus archivos: el sitio web oficial de cada examen, oficina de pasaportes y embajada está enlazado en la app y abajo.
 - Hook (1st paragraph): Haz foto pasaporte, carnet y visa en tu móvil, reduce el tamaño de una foto a los KB exactos y imprime una hoja 4x6 o A4. También redimensiona fotos y firmas para formularios.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -157,9 +159,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## pt-BR
 - Title (29): Wiz Photo Fit: Foto Documento
 - Short (70): Foto para documentos e fotos em KB exatos. Folha de impressão 4x6 e A4
-- Disclaimer = 2nd paragraph (right after the hook): Não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Os tamanhos de foto e assinatura vêm do aviso oficial de cada exame ou serviço de passaportes (links no app e abaixo).
+- Disclaimer = 2nd paragraph (right after the hook): Não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Confira sempre o aviso oficial mais recente antes de enviar: o site oficial de cada exame, serviço de passaportes e embaixada está linkado no app e abaixo.
 - Hook (1st paragraph): Faça foto para documentos, passaporte e visto no celular, reduza o tamanho da foto para os KB exatos e imprima uma folha 4x6 ou A4. Também ajusta fotos e assinaturas para formulários.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -195,9 +197,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## id
 - Title (28): Wiz Photo Fit: Pas Foto & KB
 - Short (76): Pas foto paspor/visa dan kecilkan foto ke KB tepat. Cetak lembar 4x6 atau A4
-- Disclaimer = 2nd paragraph (right after the hook): Tidak berafiliasi dengan lembaga pemerintah, kantor paspor, kedutaan, atau badan ujian mana pun. Ukuran foto dan tanda tangan berasal dari pengumuman resmi tiap ujian atau kantor paspor (tautan di aplikasi dan di bawah).
+- Disclaimer = 2nd paragraph (right after the hook): Tidak berafiliasi dengan lembaga pemerintah, kantor paspor, kedutaan, atau badan ujian mana pun. Selalu periksa pengumuman resmi terbaru sebelum mengunggah: situs web resmi setiap ujian, kantor paspor, dan kedutaan ditautkan di aplikasi dan di bawah.
 - Hook (1st paragraph): Buat pas foto paspor dan visa di ponsel, kecilkan foto ke ukuran KB yang tepat, lalu cetak lembar kertas 4x6 inci atau A4. Juga mengubah ukuran foto dan tanda tangan untuk formulir online.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -233,9 +235,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## ar
 - Title (30): Wiz Photo Fit: صورة جواز السفر
 - Short (73): صور جواز السفر والهوية وتصغير الصورة إلى KB محدد، مع ورقة طباعة 4x6 أو A4
-- Disclaimer = 2nd paragraph (right after the hook): غير تابع لأي جهة حكومية أو مكتب جوازات أو سفارة أو هيئة امتحانات. مقاسات الصورة والتوقيع مأخوذة من الإعلان الرسمي لكل امتحان أو مكتب جوازات (الروابط في التطبيق وأدناه).
+- Disclaimer = 2nd paragraph (right after the hook): غير تابع لأي جهة حكومية أو مكتب جوازات أو سفارة أو هيئة امتحانات. تحقّق دائمًا من أحدث إعلان رسمي قبل الرفع: الموقع الرسمي لكل امتحان ومكتب جوازات وسفارة مرتبط في التطبيق وأدناه.
 - Hook (1st paragraph): اصنع صورة جواز السفر والهوية والتأشيرة من هاتفك، وصغّر حجم الصورة إلى KB محدد، واطبع ورقة 4x6 أو A4. كما يضبط الصور والتواقيع للنماذج الإلكترونية.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -271,9 +273,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## ru-RU
 - Title (30): Wiz Photo Fit: Фото на паспорт
 - Short (76): Фото на документы, паспорт и визу, сжатие фото до точных КБ. Лист 4x6 или A4
-- Disclaimer = 2nd paragraph (right after the hook): Не связано с государственными органами, паспортными службами, посольствами и экзаменационными организациями. Размеры фото и подписи взяты из официальных объявлений экзаменов и паспортных служб (ссылки в приложении и ниже).
+- Disclaimer = 2nd paragraph (right after the hook): Не связано с государственными органами, паспортными службами, посольствами и экзаменационными организациями. Перед загрузкой всегда проверяйте последнее официальное объявление: официальный сайт каждого экзамена, паспортной службы и посольства указан в приложении и ниже.
 - Hook (1st paragraph): Сделайте фото на документы, паспорт и визу на телефоне, сожмите фото до точного размера в КБ и распечатайте лист 4x6 или A4. Также подгоняет фото и подписи под онлайн-формы.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -309,9 +311,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## tr-TR
 - Title (29): Wiz Photo Fit: Vesikalık & KB
 - Short (77): Vesikalık, pasaport ve vize fotoğrafı yap, fotoğraf boyutunu tam KB'ye küçült
-- Disclaimer = 2nd paragraph (right after the hook): Hiçbir devlet kurumu, pasaport dairesi, büyükelçilik veya sınav kuruluşuyla bağlantılı değildir. Fotoğraf ve imza boyutları her sınavın veya pasaport dairesinin resmî duyurusundan alınır (bağlantılar uygulamada ve aşağıda).
+- Disclaimer = 2nd paragraph (right after the hook): Hiçbir devlet kurumu, pasaport dairesi, büyükelçilik veya sınav kuruluşuyla bağlantılı değildir. Yüklemeden önce her zaman en güncel resmî duyuruyu kontrol edin: her sınavın, pasaport dairesinin ve büyükelçiliğin resmî web sitesi uygulamada ve aşağıda bağlantılıdır.
 - Hook (1st paragraph): Telefonunda vesikalık, pasaport ve vize fotoğrafı yap, fotoğraf boyutunu tam KB değerine küçült ve 4x6 veya A4 baskı sayfası hazırla. Online formlar için fotoğraf ve imzayı da ayarlar.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -347,9 +349,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## vi
 - Title (27): Wiz Photo Fit: Ảnh thẻ & KB
 - Short (79): Làm ảnh thẻ, hộ chiếu, visa; giảm dung lượng ảnh về đúng KB. In khổ 4x6 hoặc A4
-- Disclaimer = 2nd paragraph (right after the hook): Không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Kích thước ảnh và chữ ký lấy từ thông báo chính thức của từng kỳ thi hoặc cơ quan hộ chiếu (liên kết trong ứng dụng và bên dưới).
+- Disclaimer = 2nd paragraph (right after the hook): Không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Luôn kiểm tra thông báo chính thức mới nhất trước khi tải lên: trang web chính thức của từng kỳ thi, cơ quan hộ chiếu và đại sứ quán có liên kết trong ứng dụng và bên dưới.
 - Hook (1st paragraph): Làm ảnh thẻ, ảnh hộ chiếu và visa ngay trên điện thoại, giảm dung lượng ảnh về đúng KB và in tờ 4x6 hoặc A4. Cũng chỉnh ảnh và chữ ký cho biểu mẫu trực tuyến.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -385,9 +387,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## fr-FR
 - Title (29): Wiz Photo Fit: Photo identité
 - Short (80): Photo d'identité et passeport, réduction de photo au Ko exact. Planche 4x6 ou A4
-- Disclaimer = 2nd paragraph (right after the hook): Non affiliée à un organisme gouvernemental, un bureau des passeports, une ambassade ou un organisme d'examen. Les tailles de photo et de signature viennent de l'avis officiel de chaque examen ou service des passeports (liens dans l'appli et ci-dessous).
+- Disclaimer = 2nd paragraph (right after the hook): Non affiliée à un organisme gouvernemental, un bureau des passeports, une ambassade ou un organisme d'examen. Vérifiez toujours le dernier avis officiel avant de téléverser : le site officiel de chaque examen, service des passeports et ambassade est lié dans l'appli et ci-dessous.
 - Hook (1st paragraph): Faites une photo d'identité, passeport ou visa sur votre téléphone, réduisez la taille de la photo au Ko exact et imprimez une planche 4x6 ou A4. Ajuste aussi photos et signatures pour les formulaires en ligne.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -423,9 +425,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## en-IN
 - Title (30): Wiz Photo Fit: Exam Photo&Sign
 - Short (75): Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms
-- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Photo and signature sizes come from each exam's or passport office's official notice (links in the app and below).
+- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Always check the latest official notice before you upload: the official website of each exam, passport office and embassy is linked in the app and below.
 - Hook (1st paragraph): Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
-- Official URLs (35):
+- Official websites (35):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -478,9 +480,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## en-GB
 - Title (30): Wiz Photo Fit: Exam Photo&Sign
 - Short (75): Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms
-- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Photo and signature sizes come from each exam's or passport office's official notice (links in the app and below).
+- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Always check the latest official notice before you upload: the official website of each exam, passport office and embassy is linked in the app and below.
 - Hook (1st paragraph): Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
-- Official URLs (35):
+- Official websites (35):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -533,9 +535,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## en-AU
 - Title (30): Wiz Photo Fit: Exam Photo&Sign
 - Short (75): Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms
-- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Photo and signature sizes come from each exam's or passport office's official notice (links in the app and below).
+- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Always check the latest official notice before you upload: the official website of each exam, passport office and embassy is linked in the app and below.
 - Hook (1st paragraph): Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
-- Official URLs (35):
+- Official websites (35):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -588,9 +590,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## en-CA
 - Title (30): Wiz Photo Fit: Exam Photo&Sign
 - Short (75): Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms
-- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Photo and signature sizes come from each exam's or passport office's official notice (links in the app and below).
+- Disclaimer = 2nd paragraph (right after the hook): Not affiliated with any government, passport office, embassy or exam body. Always check the latest official notice before you upload: the official website of each exam, passport office and embassy is linked in the app and below.
 - Hook (1st paragraph): Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
-- Official URLs (35):
+- Official websites (35):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -643,9 +645,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## es-ES
 - Title (29): Wiz Photo Fit: Foto Pasaporte
 - Short (79): Foto pasaporte, carnet y visa; reduce fotos a KB exactos. Hoja de impresión 4x6
-- Disclaimer = 2nd paragraph (right after the hook): No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Los tamaños de foto y firma provienen del aviso oficial de cada examen u oficina de pasaportes (enlaces en la app y abajo).
+- Disclaimer = 2nd paragraph (right after the hook): No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Revisa siempre el último aviso oficial antes de subir tus archivos: el sitio web oficial de cada examen, oficina de pasaportes y embajada está enlazado en la app y abajo.
 - Hook (1st paragraph): Haz foto pasaporte, carnet y visa en tu móvil, reduce el tamaño de una foto a los KB exactos y imprime una hoja 4x6 o A4. También redimensiona fotos y firmas para formularios.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -681,9 +683,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## es-US
 - Title (29): Wiz Photo Fit: Foto Pasaporte
 - Short (79): Foto pasaporte, carnet y visa; reduce fotos a KB exactos. Hoja de impresión 4x6
-- Disclaimer = 2nd paragraph (right after the hook): No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Los tamaños de foto y firma provienen del aviso oficial de cada examen u oficina de pasaportes (enlaces en la app y abajo).
+- Disclaimer = 2nd paragraph (right after the hook): No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Revisa siempre el último aviso oficial antes de subir tus archivos: el sitio web oficial de cada examen, oficina de pasaportes y embajada está enlazado en la app y abajo.
 - Hook (1st paragraph): Haz foto pasaporte, carnet y visa en tu móvil, reduce el tamaño de una foto a los KB exactos y imprime una hoja 4x6 o A4. También redimensiona fotos y firmas para formularios.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -719,9 +721,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## pt-PT
 - Title (29): Wiz Photo Fit: Foto Documento
 - Short (70): Foto para documentos e fotos em KB exatos. Folha de impressão 4x6 e A4
-- Disclaimer = 2nd paragraph (right after the hook): Não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Os tamanhos de foto e assinatura vêm do aviso oficial de cada exame ou serviço de passaportes (links no app e abaixo).
+- Disclaimer = 2nd paragraph (right after the hook): Não é afiliado a nenhum órgão do governo, serviço de passaportes, embaixada ou entidade de exames. Confira sempre o aviso oficial mais recente antes de enviar: o site oficial de cada exame, serviço de passaportes e embaixada está linkado no app e abaixo.
 - Hook (1st paragraph): Faça foto para documentos, passaporte e visto no celular, reduza o tamanho da foto para os KB exatos e imprima uma folha 4x6 ou A4. Também ajusta fotos e assinaturas para formulários.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in
@@ -757,9 +759,9 @@ Removed from listing text: NMMS / NTSE / Olympiad and TET (no official URL), Aus
 ## fr-CA
 - Title (29): Wiz Photo Fit: Photo identité
 - Short (80): Photo d'identité et passeport, réduction de photo au Ko exact. Planche 4x6 ou A4
-- Disclaimer = 2nd paragraph (right after the hook): Non affiliée à un organisme gouvernemental, un bureau des passeports, une ambassade ou un organisme d'examen. Les tailles de photo et de signature viennent de l'avis officiel de chaque examen ou service des passeports (liens dans l'appli et ci-dessous).
+- Disclaimer = 2nd paragraph (right after the hook): Non affiliée à un organisme gouvernemental, un bureau des passeports, une ambassade ou un organisme d'examen. Vérifiez toujours le dernier avis officiel avant de téléverser : le site officiel de chaque examen, service des passeports et ambassade est lié dans l'appli et ci-dessous.
 - Hook (1st paragraph): Faites une photo d'identité, passeport ou visa sur votre téléphone, réduisez la taille de la photo au Ko exact et imprimez une planche 4x6 ou A4. Ajuste aussi photos et signatures pour les formulaires en ligne.
-- Official URLs (18):
+- Official websites (18):
   - https://upsc.gov.in
   - https://ssc.gov.in
   - https://nta.ac.in

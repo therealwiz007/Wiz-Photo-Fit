@@ -137,7 +137,7 @@
     <string name="ink_black">Mực đen</string>
     <string name="ink_blue">Mực xanh</string>
     <string name="ink_keep">Giữ màu</string>
-    <string name="intro_1_b">Tìm SSC, NEET, UPSC, biểu mẫu ngân hàng, hộ chiếu và hơn thế. Kích thước lấy từ thông báo công khai.</string>
+    <string name="intro_1_b">Tìm SSC, NEET, UPSC, biểu mẫu ngân hàng, hộ chiếu và hơn thế. Mỗi kỳ thi có liên kết đến trang web chính thức.</string>
     <string name="intro_1_t">Chọn kỳ thi</string>
     <string name="intro_2_b">Kéo đường dẫn để căn khuôn mặt hoặc chữ ký. Photo Fit kiểm tra từng quy tắc.</string>
     <string name="intro_2_t">Cắt và kiểm tra</string>
@@ -345,8 +345,8 @@
     <plurals name="snip_checks_fail">
         <item quantity="other">%d mục kiểm tra cần sửa. Dễ thôi.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Kích thước lấy từ thông báo chính thức; luôn kiểm tra thông báo chính thức trước khi tải lên.</string>
+    <string name="disclaimer_full">Wiz Photo Fit không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Luôn kiểm tra thông báo chính thức trước khi tải lên; mỗi kích thước có liên kết đến trang web chính thức.</string>
     <string name="disclaimer_short">Không phải ứng dụng của chính phủ. Nguồn có trong từng kỳ thi.</string>
-    <string name="official_source">Nguồn chính thức: %1$s</string>
+    <string name="official_source">Trang web chính thức: %1$s</string>
     <string name="check_official">Xem thông báo chính thức</string>
 </resources>

@@ -137,7 +137,7 @@
     <string name="ink_black">Tinta negra</string>
     <string name="ink_blue">Tinta azul</string>
     <string name="ink_keep">Mantener color</string>
-    <string name="intro_1_b">Busca SSC, NEET, UPSC, formularios de banco, pasaporte y más. Los tamaños vienen de avisos públicos.</string>
+    <string name="intro_1_b">Busca SSC, NEET, UPSC, formularios de banco, pasaporte y más. Cada examen enlaza a su sitio web oficial.</string>
     <string name="intro_1_t">Elige tu examen</string>
     <string name="intro_2_b">Arrastra las guías para encuadrar tu rostro o firma. Photo Fit revisa cada regla.</string>
     <string name="intro_2_t">Recorta y revisa</string>
@@ -347,8 +347,8 @@
         <item quantity="many">%d revisiones necesitan arreglo. Es fácil.</item>
         <item quantity="other">%d revisiones necesitan arreglo. Es fácil.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit no está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Los tamaños provienen de avisos oficiales; revisa siempre el aviso oficial antes de subir tus archivos.</string>
+    <string name="disclaimer_full">Wiz Photo Fit no está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Revisa siempre el aviso oficial antes de subir tus archivos; cada tamaño enlaza al sitio web oficial.</string>
     <string name="disclaimer_short">No es una app del gobierno. Fuentes en cada examen.</string>
-    <string name="official_source">Fuente oficial: %1$s</string>
+    <string name="official_source">Sitio web oficial: %1$s</string>
     <string name="check_official">Consulta el aviso oficial</string>
 </resources>

@@ -1,6 +1,6 @@
 Faites une photo d'identité, passeport ou visa sur votre téléphone, réduisez la taille de la photo au Ko exact et imprimez une planche 4x6 ou A4. Ajuste aussi photos et signatures pour les formulaires en ligne.
 
-Non affiliée à un organisme gouvernemental, un bureau des passeports, une ambassade ou un organisme d'examen. Les tailles de photo et de signature viennent de l'avis officiel de chaque examen ou service des passeports (liens dans l'appli et ci-dessous).
+Non affiliée à un organisme gouvernemental, un bureau des passeports, une ambassade ou un organisme d'examen. Vérifiez toujours le dernier avis officiel avant de téléverser : le site officiel de chaque examen, service des passeports et ambassade est lié dans l'appli et ci-dessous.
 
 Wiz Photo Fit réunit trois outils dans une seule appli : photo d'identité avec planche d'impression, réduire la taille d'une photo en Ko (par lot), et photo et signature à la taille exacte en pixels et en Ko pour les formulaires en ligne.
 
@@ -34,7 +34,7 @@ Wiz Photo Fit réunit trois outils dans une seule appli : photo d'identité avec
 ★ PRIVÉ ET LÉGER
 • Sans compte. Vos photos sont traitées sur votre téléphone et l'appli ne les envoie pas
 
-★ SOURCES OFFICIELLES
+★ SITES OFFICIELS
 UPSC https://upsc.gov.in
 SSC https://ssc.gov.in
 NTA (NEET, JEE, CUET) https://nta.ac.in

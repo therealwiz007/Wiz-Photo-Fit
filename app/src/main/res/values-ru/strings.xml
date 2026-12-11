@@ -137,7 +137,7 @@
     <string name="ink_black">Чёрные чернила</string>
     <string name="ink_blue">Синие чернила</string>
     <string name="ink_keep">Оставить цвет</string>
-    <string name="intro_1_b">Ищите SSC, NEET, UPSC, банковские анкеты, паспорт и другое. Размеры взяты из публичных уведомлений.</string>
+    <string name="intro_1_b">Ищите SSC, NEET, UPSC, банковские анкеты, паспорт и другое. У каждого экзамена есть ссылка на официальный сайт.</string>
     <string name="intro_1_t">Выберите экзамен</string>
     <string name="intro_2_b">Перетащите направляющие, чтобы обрамить лицо или подпись. Photo Fit проверит каждое правило.</string>
     <string name="intro_2_t">Обрежьте и проверьте</string>
@@ -348,8 +348,8 @@
         <item quantity="many">Нужно исправить %d проверок. Это просто.</item>
         <item quantity="other">Нужно исправить %d проверки. Это просто.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit не связано с государственными органами, паспортными службами, посольствами и экзаменационными организациями. Размеры взяты из официальных объявлений; перед загрузкой всегда проверяйте официальное объявление.</string>
+    <string name="disclaimer_full">Wiz Photo Fit не связано с государственными органами, паспортными службами, посольствами и экзаменационными организациями. Перед загрузкой всегда проверяйте официальное объявление; у каждого размера есть ссылка на официальный сайт.</string>
     <string name="disclaimer_short">Не государственное приложение. Источники в каждом экзамене.</string>
-    <string name="official_source">Официальный источник: %1$s</string>
+    <string name="official_source">Официальный сайт: %1$s</string>
     <string name="check_official">Проверьте официальное объявление</string>
 </resources>

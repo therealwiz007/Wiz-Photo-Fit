@@ -1,6 +1,6 @@
 Buat pas foto paspor dan visa di ponsel, kecilkan foto ke ukuran KB yang tepat, lalu cetak lembar kertas 4x6 inci atau A4. Juga mengubah ukuran foto dan tanda tangan untuk formulir online.
 
-Tidak berafiliasi dengan lembaga pemerintah, kantor paspor, kedutaan, atau badan ujian mana pun. Ukuran foto dan tanda tangan berasal dari pengumuman resmi tiap ujian atau kantor paspor (tautan di aplikasi dan di bawah).
+Tidak berafiliasi dengan lembaga pemerintah, kantor paspor, kedutaan, atau badan ujian mana pun. Selalu periksa pengumuman resmi terbaru sebelum mengunggah: situs web resmi setiap ujian, kantor paspor, dan kedutaan ditautkan di aplikasi dan di bawah.
 
 Wiz Photo Fit adalah tiga alat dalam satu aplikasi: pas foto dengan lembar cetak, kompres foto ke KB (massal), serta foto dan tanda tangan dengan ukuran piksel dan KB yang tepat untuk formulir online.
 
@@ -34,7 +34,7 @@ Wiz Photo Fit adalah tiga alat dalam satu aplikasi: pas foto dengan lembar cetak
 ★ PRIVAT DAN RINGAN
 • Tanpa akun. Foto Anda diproses di ponsel dan tidak diunggah oleh aplikasi
 
-★ SUMBER RESMI
+★ SITUS RESMI
 UPSC https://upsc.gov.in
 SSC https://ssc.gov.in
 NTA (NEET, JEE, CUET) https://nta.ac.in

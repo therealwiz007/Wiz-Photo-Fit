@@ -1,6 +1,6 @@
 Haz foto pasaporte, carnet y visa en tu móvil, reduce el tamaño de una foto a los KB exactos y imprime una hoja 4x6 o A4. También redimensiona fotos y firmas para formularios.
 
-No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Los tamaños de foto y firma provienen del aviso oficial de cada examen u oficina de pasaportes (enlaces en la app y abajo).
+No está afiliada a ningún organismo gubernamental, oficina de pasaportes, embajada ni entidad de exámenes. Revisa siempre el último aviso oficial antes de subir tus archivos: el sitio web oficial de cada examen, oficina de pasaportes y embajada está enlazado en la app y abajo.
 
 Wiz Photo Fit tiene tres herramientas en una app: foto pasaporte e ID con hoja de impresión, reducir tamaño de foto en KB (compresor por lotes) y fotos y firmas con tamaño exacto en píxeles y KB para trámites en línea.
 
@@ -34,7 +34,7 @@ Wiz Photo Fit tiene tres herramientas en una app: foto pasaporte e ID con hoja d
 ★ PRIVADA Y LIGERA
 • Sin cuenta. Tus fotos se procesan en tu móvil y la app no las sube
 
-★ FUENTES OFICIALES
+★ SITIOS WEB OFICIALES
 UPSC https://upsc.gov.in
 SSC https://ssc.gov.in
 NTA (NEET, JEE, CUET) https://nta.ac.in

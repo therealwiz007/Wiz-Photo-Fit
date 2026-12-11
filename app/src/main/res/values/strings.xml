@@ -137,7 +137,7 @@
     <string name="ink_black">Black ink</string>
     <string name="ink_blue">Blue ink</string>
     <string name="ink_keep">Keep colour</string>
-    <string name="intro_1_b">Search SSC, NEET, UPSC, bank forms, passport and more. Sizes come from public notices.</string>
+    <string name="intro_1_b">Search SSC, NEET, UPSC, bank forms, passport and more. Each exam links to its official website.</string>
     <string name="intro_1_t">Pick your exam</string>
     <string name="intro_2_b">Drag the guides to frame your face or signature. Photo Fit checks every rule for you.</string>
     <string name="intro_2_t">Crop and check</string>
@@ -346,8 +346,8 @@
         <item quantity="one">%d check needs a fix. Easy to sort.</item>
         <item quantity="other">%d checks need a fix. Easy to sort.</item>
     </plurals>
-    <string name="disclaimer_full">Wiz Photo Fit is not affiliated with any government, passport office, embassy or exam body. Sizes are taken from official notices; always check the official notice before you upload.</string>
+    <string name="disclaimer_full">Wiz Photo Fit is not affiliated with any government, passport office, embassy or exam body. Always check the official notice before you upload; each size links to the official website.</string>
     <string name="disclaimer_short">Not a government app. Sources in each exam.</string>
-    <string name="official_source">Official source: %1$s</string>
+    <string name="official_source">Official website: %1$s</string>
     <string name="check_official">Check the official notice</string>
 </resources>

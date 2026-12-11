@@ -1,6 +1,6 @@
 Làm ảnh thẻ, ảnh hộ chiếu và visa ngay trên điện thoại, giảm dung lượng ảnh về đúng KB và in tờ 4x6 hoặc A4. Cũng chỉnh ảnh và chữ ký cho biểu mẫu trực tuyến.
 
-Không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Kích thước ảnh và chữ ký lấy từ thông báo chính thức của từng kỳ thi hoặc cơ quan hộ chiếu (liên kết trong ứng dụng và bên dưới).
+Không liên kết với bất kỳ cơ quan chính phủ, cơ quan hộ chiếu, đại sứ quán hay đơn vị tổ chức kỳ thi nào. Luôn kiểm tra thông báo chính thức mới nhất trước khi tải lên: trang web chính thức của từng kỳ thi, cơ quan hộ chiếu và đại sứ quán có liên kết trong ứng dụng và bên dưới.
 
 Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ in, giảm dung lượng ảnh theo KB (hàng loạt), và ảnh cùng chữ ký đúng kích thước pixel và KB cho biểu mẫu trực tuyến.
 
@@ -34,7 +34,7 @@ Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ
 ★ RIÊNG TƯ VÀ NHẸ
 • Không cần tài khoản. Ảnh được xử lý trên điện thoại, ứng dụng không tải ảnh lên
 
-★ NGUỒN CHÍNH THỨC
+★ TRANG WEB CHÍNH THỨC
 UPSC https://upsc.gov.in
 SSC https://ssc.gov.in
 NTA (NEET, JEE, CUET) https://nta.ac.in
