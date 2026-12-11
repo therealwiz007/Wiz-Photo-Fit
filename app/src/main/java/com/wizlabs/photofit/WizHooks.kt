@@ -1,6 +1,7 @@
 package com.wizlabs.photofit
 
 import android.app.Activity
+import android.content.Context
 import androidx.compose.ui.graphics.toArgb
 import com.wizlabs.photofit.ui.components.Wiz
 import com.wizlabs.update.UpdatePalette
@@ -48,4 +49,19 @@ internal fun android.content.Context.findActivity(): Activity? {
     var c: android.content.Context = this
     while (c is android.content.ContextWrapper) { if (c is Activity) return c; c = c.baseContext }
     return null
+}
+
+/** Dynamic shortcut for the last exam the user worked on (long-press the launcher icon). */
+object LastExamShortcut {
+    fun update(ctx: Context, presetId: String, label: String) {
+        runCatching {
+            val i = android.content.Intent(android.content.Intent.ACTION_VIEW).setClassName(ctx, MainActivity::class.java.name)
+                .putExtra(MainActivity.EXTRA_ROUTE, "exam:$presetId")
+            val sc = androidx.core.content.pm.ShortcutInfoCompat.Builder(ctx, "last_exam")
+                .setShortLabel(label.take(24)).setLongLabel(label.take(40))
+                .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(ctx, R.mipmap.ic_launcher))
+                .setIntent(i).build()
+            androidx.core.content.pm.ShortcutManagerCompat.pushDynamicShortcut(ctx, sc)
+        }
+    }
 }

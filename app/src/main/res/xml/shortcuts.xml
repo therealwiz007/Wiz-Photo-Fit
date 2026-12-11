@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="exams" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_exam" android:shortcutLongLabel="@string/sc_exam_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.wizlabs.photofit" android:targetClass="com.wizlabs.photofit.MainActivity">
+            <extra android:name="route" android:value="exams" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="compress" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_compress" android:shortcutLongLabel="@string/sc_compress">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.wizlabs.photofit" android:targetClass="com.wizlabs.photofit.MainActivity">
+            <extra android:name="route" android:value="compress" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="sizefix" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_fix" android:shortcutLongLabel="@string/sc_fix">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.wizlabs.photofit" android:targetClass="com.wizlabs.photofit.MainActivity">
+            <extra android:name="route" android:value="sizefix" />
+        </intent>
+    </shortcut>
+</shortcuts>

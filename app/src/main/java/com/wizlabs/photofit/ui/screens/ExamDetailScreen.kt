@@ -84,6 +84,7 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
         if (pairing && pairOrder != null) { Work.beginPair(p, pairOrder); target = pairOrder.first() } else { Work.endPair(); Work.clearImages(); Work.preset = p }
         Work.partIndex = target; Work.sourceUri = uri
         com.wizlabs.photofit.data.LastJob.save(ctx, com.wizlabs.photofit.data.LastJob(p.id, target, uri.toString(), 0f, 0f, 1f, System.currentTimeMillis()))
+        if (!p.mine) com.wizlabs.photofit.LastExamShortcut.update(ctx, p.id, p.name)
         open(Screen.Editor(p.id, target))
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) start(uri) }

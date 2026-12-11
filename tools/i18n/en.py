@@ -1,5 +1,9 @@
 """English source strings (res/values/strings.xml). Edit here, then run gen.py."""
 EN = {
+    'sc_exam': 'Exam photo',
+    'sc_exam_long': 'Exam photo and signature',
+    'sc_compress': 'Compress to KB',
+    'sc_fix': 'Fix a size error',
     'about': 'About',
     'add_another': 'Add another item',
     'add_to_mine': 'Add to Mine',

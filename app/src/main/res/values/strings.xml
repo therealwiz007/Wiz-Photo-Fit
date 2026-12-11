@@ -260,6 +260,10 @@
     <string name="saved">Saved</string>
     <string name="saved_count">  ·  saved %1$d</string>
     <string name="saved_to">Saved to %1$s</string>
+    <string name="sc_compress">Compress to KB</string>
+    <string name="sc_exam">Exam photo</string>
+    <string name="sc_exam_long">Exam photo and signature</string>
+    <string name="sc_fix">Fix a size error</string>
     <string name="search_exam_hint">Search exam, e.g. SSC, NEET, PAN</string>
     <string name="search_hint">Search exam or document…</string>
     <string name="send_feedback">Send feedback</string>
