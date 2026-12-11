@@ -17,7 +17,7 @@ NOT DONE: spec refresh (accepted by Opus; no "Updated for 2026" claim anywhere);
 - Update card: qa/update-card-home.png. Rating: FakeReviewManager fired after each of 2 saves (wiz_review.xml events=2 asks=2); shows no UI by design.
 
 ## Decisions taken (1.4.0)
-- Round 2: mascot visible in only 2 of 8 shots (1 and 7); shot 8 retaken with Show mascot OFF, en and hi. Shot 1 keeps the "(mine)" copy: every stock preset in presets.json has a photo background rule (checked all 36), so no stock pair can pass without the Play-services background model; the suffix is honest.
+- Round 2: mascot visible in only 2 of 8 shots (1 and 7); shot 8 retaken with Show mascot OFF, en and hi. Round 3: NASA portrait replaced by consented portraits (en shot 1 white-background portrait, hi shot 1 another white-background portrait, shot 4 wall portrait in both sets). Shot 1 now uses the STOCK SBI PO / Clerk preset with Background = Keep and passes ("Both fit"), so "(mine)" is gone. SSC/UPSC are live-capture and have no Make both.
 - Size-fix sheet has NO Snip (PLAN section 7: never on input forms; overrides handoff 6b).
 - ResultPair gets a zero-height ad slot; size-fix sheet, pair step, share card and More apps are no-ad screens (AdsSetupTest updated, noAd count 11 -> 15).
 - Name/date strip date format dd/MM/yyyy.
@@ -50,7 +50,7 @@ Earlier releases: 1.0.0 (1) live; 1.1.0 (2) redesign; 1.2.0 (3) INTERNET for Pla
 - Local release signing: `app/build.gradle.kts` reads the common key props by absolute path (`/Users/aashish/Desktop/Personal FIles/Wiz Labs/KEYS/keystore.properties`) when `KEYSTORE_FILE` is unset; CI still uses the `KEYSTORE_*` secrets. Local release APK verified signer CN=Wiz Labs. NOTE: Photo Fit 1.0.0 was originally signed with `photo fit.jks`; if Play rejects a Common-key upload (key mismatch), STOP and report, do not switch keys.
 - Screenshot 8 = dark Home ("Light and dark themes") because the app ships English only (no Hindi UI). No hi-IN image folder exists, so none was made.
 - Result screenshot (1) uses the Signature slot of SSC (passes all 4 checks). The Photo slot needs a white background, and the emulator has no Play-services ML modules (background tool "not ready"), so a Photo result would show a failing background check; that is real app behaviour, not hidden.
-- Photo input = NASA public-domain portrait; signature input generated for this release (store-assets/inputs/SOURCES.md). No private person used.
+- Photo input (1.3.0 history) = NASA public-domain portrait; signature input generated for this release (store-assets/inputs/SOURCES.md). No private person used.
 - Emulator GNSS icon sits in the status bar of screenshot 2 (demo mode cannot hide it). Left unedited.
 - Removed old 1.1.0 art sources: `tools/store-art/feature.html`, `sample-*.html`, old `raw/*`, old `screenshots/*`, old HTML-based icon. New pipeline: `tools/store-art/make_shots.py` (frame + headline only), `snip_svg.py`.
 

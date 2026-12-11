@@ -7,12 +7,12 @@ Branch feat/photo-fit-1.4.0 (from main 22ba021). Not merged. Package com.wizlabs
 - Emulator QA done on AVD wiz35 (see STATUS.md "Gates" and store-assets/qa/): font 2.0, ar RTL, en-XA, update card, FakeReviewManager, release cold start 614 ms (median of 3), 48 dp audit, contrast 22/22 AA.
 - Re-marked store-assets/PRE_PUBLISH_CHECK.md line by line. Remaining NOT DONE / NOT TESTED lines have reasons there.
 - Round 2: mascot in 2 of 8 shots; big RTL values read "24 KB"; idle CPU 1.3.0 vs 1.4.0 measured the same way = equal (emulator limit, phone check needed); premium-bar gaps + 1.5.0 fixes in STATUS.md.
-- Known open items: NASA PD portrait (a real face) in shots 1 and 4, "(mine)" in shot 1 (no stock pair can pass without the background model), no rival side-by-side (score 8/10).
+- Round 3: shots 1 and 4 (en + hi) re-shot with consented portraits supplied by the developer (WIZ_ANSWERS.md 2026-12-11); shot 1 uses the stock SBI PO / Clerk preset, no "(mine)". Raw portraits are not in the repo. Open: no rival side-by-side for the premium bar (NOT DONE, 1.5.0).
 
 ## Store assets (done)
 - 8 en shots store-assets/screenshots/1..8.png and 8 hi shots store-assets/screenshots-hi-IN/1..8.png (real adb captures in store-assets/raw/, framed by tools/store-art/make_shots.py). Order = CAPTIONS.md. Screenshot 3 is "36 exams. / Ready to go." (no 2026 claim).
 - Listing text: en-US (+ en-IN/GB/AU/CA copies) and hi-IN rewritten; es, pt, id, ar, ru, tr, vi, fr got a translated feature block. LISTING_COUNTS.md all OK. Short descriptions of the 7 non-en/hi locales unchanged.
-- PHOTO_CREDITS.md (Wikimedia Commons: Taj Mahal CC BY-SA 4.0, India Gate and Gateway of India Free Art Licence; NASA portrait public domain).
+- PHOTO_CREDITS.md (Wikimedia Commons: Taj Mahal CC BY-SA 4.0, India Gate and Gateway of India Free Art Licence; portraits supplied by the developer with consent).
 - Feature graphic unchanged.
 
 ## Shared kit changes

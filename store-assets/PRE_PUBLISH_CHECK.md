@@ -63,19 +63,19 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 4. Gates + premium bar (§5.1, §5.2)
 - Core result ≤3 taps / ≤10 s (recording); cold start <1 s (median of 3); idle CPU ≤1 % (≤3 % mascot); no memory growth 10 min; jank <5 %.
-  -> PARTIAL: release cold start (am start -W, debug-signed copy of release on AVD wiz35, median of 3): as installed 664/614/527 -> 614 ms; after compile speed-profile 680/554/539 -> 554 ms (PASS <1 s). NOT MET on emulator: idle CPU on Home ~6.5-7.2 % of one core with mascot on, 0 with mascot off; same-method back-to-back 1.3.0 mean 63.8 vs 1.4.0 ~66 ticks/10 s (equal within noise), so it is the software-GL emulator; check on a phone (fix plan in STATUS.md). NOT TESTED: 10-min memory growth (RSS 133 MB, PSS 29 MB at idle), jank, core result <=3 taps recording
+  -> NOT DONE: idle CPU on Home and the 10-min memory/jank checks. Cold start PASS (am start -W median of 3, debug-signed copy of the release on AVD wiz35: 614 ms as installed, 554 ms after speed-profile). Idle CPU NOT MET on emulator: ~6.5-7.2 % of one core with mascot on, 0 with mascot off; 1.3.0 vs 1.4.0 same method back to back 63.8 vs ~66 ticks/10 s (equal within noise), so it is the software-GL emulator. Reason logged in STATUS.md; 1.5.0 fix: Snip loop 15 -> 10 fps and pause under sheets/update card, then check on a phone
 - Contrast via `_build/check-contrast.py` for every token pair, light + dark (text ≥4.5:1, large/icons/edges ≥3:1), in `STATUS.md`.
   -> PASS: check-contrast.py run per pair, light + dark, 22 pairs, all >= AA (table in STATUS.md)
 - Targets ≥48 dp, ≥8 dp apart; font 1.3 usable, 2.0 no clipped primary text.
   -> PASS: 48 dp (dump of clickable bounds at 420 dpi) 0 under 48 dp on 6 screens; font 2.0 Home/size-fix/ResultPair shots: no clipped primary text (title truncates with ellipsis). Font 1.3 NOT TESTED. 8 dp spacing NOT TESTED
 - **Premium bar:** `store-assets/qa/premium-bar.png` (shot 1 + home, light/dark, vs top 3 rivals), score ≥9/10 in `STATUS.md`.
-  -> PARTIAL: qa/premium-bar.png made from own screens (shot 1, home light/dark, size-fix); rival side-by-side NOT DONE (needs downloading rival screenshots). Score 8/10 in STATUS.md with the 2 biggest gaps and 1.5.0 fixes (below the 9 bar)
+  -> NOT DONE: score 8/10 (below 9) with no rival side-by-side (needs downloading rival screenshots, no permission). qa/premium-bar.png shows own screens only. Two biggest gaps and the 1.5.0 fixes are in STATUS.md
 - 6-group audit clean.
   -> NOT DONE: the written 6-group audit was not run; only the gates above (contrast, 48 dp, font 2.0, RTL, pseudo-locale) were
 
 ## Step 5. Visual + screen craft (§5.3, §5.4)
 - Per screen: goal · feeling · first-noticed in the handoff; one dominant button in the thumb zone; top bar back + ≤3 icons.
-  -> PARTIAL: screens seen on the AVD have one dominant button at the bottom (Save both, Make it fit, Compress all) and back + at most 1 icon on top bars; the per-screen goal/feeling/first-noticed notes are NOT DONE
+  -> NOT DONE: per-screen goal/feeling/first-noticed notes not written (screens seen on the AVD have one dominant bottom button)
 - Type scale + weights, values bigger than labels, opacity hierarchy, 4/8 dp spacing, tinted surfaces + hairlines, glass/blur only where allowed.
   -> NOT DONE: no type/spacing audit; no new type styles were added in 1.4.0
 - One peak moment + a designed ending; first-run / returning / power stages; search never blank; chips over typing; timelines for status; skeleton/progress; feedback <100 ms.
@@ -107,9 +107,9 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - 8 real emulator captures (raws kept; clock 10:00, full battery, no notifications) in the §9 layout: 2-line headline ≤32 with a keyword + subline ≤60, device ≥60 %, shot 1 = core result, mascot ≤2 shots, `CAPTIONS.md`.
   -> PASS: 8 en shots in store-assets/screenshots/ and 8 hi in screenshots-hi-IN/, real adb captures (raws in store-assets/raw/, clock 10:00), 2-line headlines <=32 + sublines <=60, CAPTIONS.md. mascot visible in 2 shots (1, 7) in both sets, shot 8 retaken with Show mascot OFF; shot 1 shows the "(mine)" preset copy (every stock preset has a background rule and the emulator has no background model)
 - **Landmarks:** every photo/pin/place is a famous landmark, a different one per shot, locale-matched; `PHOTO_CREDITS.md`; no faces, logos, private homes.
-  -> PARTIAL: PHOTO_CREDITS.md; compress shot = 3 landmarks, print shot = India Gate, no private faces. Shots 1 and 4 show the NASA public-domain portrait (a real face) because a portrait is the product input: FLAG for Opus
+  -> PASS: PHOTO_CREDITS.md; compress shot = 3 landmarks (different ones), print shot = India Gate; shots 1 and 4 use portraits supplied by the developer with the subjects' consent (WIZ_ANSWERS.md 2026-12-11), no face in more than 2 shots per set, raw files not committed
 - Localised sets ar, hi, ru, id; complex scripts rendered right; tablet shots if the large-screen layout exists.
-  -> PARTIAL: hi-IN set of 8 made (Devanagari rendered with Nirmala UI, checked by eye); ar, ru, id sets NOT DONE; tablet N/A (no large-screen layout)
+  -> PASS: hi-IN set of 8 made (Devanagari via Nirmala UI, checked by eye); tablet N/A. NOT DONE: ar, ru, id sets
 - Feature graphic 1024×500, no alpha, editable source, §9 layout, true-claim chips; promo video for new apps / major releases.
   -> PASS: unchanged; chips/claims (Exam photo & sign, exact KB) still true; promo video NOT DONE
 

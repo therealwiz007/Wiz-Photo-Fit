@@ -4,10 +4,10 @@ Headline max 32 chars, subline max 60. Rule: every screen is an unedited adb cap
 
 | # | en headline | en subline | Screen | Demo content |
 |---|---|---|---|---|
-| 1 | Photo + signature. / Both fit. | Make both in one go, checked before you save | ResultPair | NASA PD portrait, invented signature |
+| 1 | Photo + signature. / Both fit. | Make both in one go, checked before you save | ResultPair | consented portrait (white background), invented signature |
 | 2 | Fix a size error. / In seconds. | Type what the portal asked for | Size-fix sheet | numbers only |
 | 3 | 36 exams. / Ready to go. | SSC, UPSC, bank, NEET, JEE and more | Exam list | none |
-| 4 | Name and date strip. | Added on the photo for forms that ask | Editor | NASA PD portrait, invented name |
+| 4 | Name and date strip. | Added on the photo for forms that ask | Editor | consented portrait (wall), invented name |
 | 5 | Compress to any KB. | Many photos at once, each under your limit | Compress | Gateway of India, India Gate, Taj Mahal |
 | 6 | Passport and ID prints. | Cut-line sheets on 4x6 or A4 paper | Print sheet | India Gate |
 | 7 | Works in Hindi. | 10 languages, the same simple screens | Home (hi UI) | none |
