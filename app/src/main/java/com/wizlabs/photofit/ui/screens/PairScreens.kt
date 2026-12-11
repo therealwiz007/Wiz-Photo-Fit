@@ -223,6 +223,7 @@ fun ResultPairScreen(onFixSize: () -> Unit, onTellFriend: (String) -> Unit, onHo
                 Text(stringResource(R.string.fix_size_link), color = Wiz.AccentInk, style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.heightIn(min = 48.dp).clickable(onClick = onFixSize).padding(vertical = 14.dp, horizontal = 4.dp))
             }
+            Work.preset?.officialUrl?.let { com.wizlabs.photofit.ui.components.CheckOfficialLink(it) }
             Spacer(Modifier.height(8.dp))
         }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

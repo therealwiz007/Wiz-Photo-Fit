@@ -1,5 +1,7 @@
 Telefonunda vesikalık, pasaport ve vize fotoğrafı yap, fotoğraf boyutunu tam KB değerine küçült ve 4x6 veya A4 baskı sayfası hazırla. Online formlar için fotoğraf ve imzayı da ayarlar.
 
+Hiçbir devlet kurumu veya sınav kuruluşuyla bağlantılı değildir. Fotoğraf ve imza boyutları her sınavın resmî duyurusundan alınır (bağlantılar uygulamada ve aşağıda).
+
 Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğraf, fotoğraf boyutu küçültme KB (toplu sıkıştırıcı) ve online formlar için piksel ve KB olarak tam ölçülü fotoğraf ile imza.
 
 ★ NASIL ÇALIŞIR
@@ -31,12 +33,21 @@ Wiz Photo Fit tek uygulamada üç araç sunar: baskı sayfalı vesikalık fotoğ
 
 ★ ÖZEL VE HAFİF
 • Hesap yok. Fotoğrafların telefonunda işlenir, uygulama bunları yüklemez
-• Android'in fotoğraf seçicisini ve kamerasını kullanır, depolama veya kamera izni gerekmez
-• Küçük indirme. Uygulama metinleri İngilizcedir
+
+★ RESMÎ KAYNAKLAR
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN (Protean) https://tinpan.proteantech.in
 
 ★ SORULAR
 Telefonla vesikalık fotoğraf nasıl yapılır? ID / Passport'u aç, yüzünü hizala, arka planı seç ve sayfayı yazdır.
-Fotoğraf 100 KB'ye nasıl küçültülür? Compress aracını aç, 100 KB'yi seç ve kaydet.
 
 Fotoğraf kuralları değişebilir: her zaman resmî kuralları kontrol et. Wiz Photo Fit, Wiz Labs'in bağımsız bir aracıdır ve hiçbir resmî kurumla bağlantılı değildir.
 

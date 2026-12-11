@@ -302,7 +302,7 @@
     <string name="sound_touch">Âm thanh và xúc giác</string>
     <string name="sounds">Âm thanh</string>
     <string name="sounds_sub">Âm thanh nhẹ cho kết quả và chạm</string>
-    <string name="sources">Nguồn (thông báo công khai)</string>
+    <string name="sources">Thêm tài liệu tham khảo</string>
     <string name="spec_px">%1$d × %2$d px</string>
     <string name="squeezing">Đang nén nhỏ…</string>
     <string name="start">Bắt đầu</string>
@@ -345,4 +345,8 @@
     <plurals name="snip_checks_fail">
         <item quantity="other">%d mục kiểm tra cần sửa. Dễ thôi.</item>
     </plurals>
+    <string name="disclaimer_full">Wiz Photo Fit không liên kết với bất kỳ cơ quan chính phủ hay đơn vị tổ chức kỳ thi nào. Kích thước lấy từ thông báo chính thức; luôn kiểm tra thông báo chính thức trước khi tải lên.</string>
+    <string name="disclaimer_short">Không phải ứng dụng của chính phủ. Nguồn có trong từng kỳ thi.</string>
+    <string name="official_source">Nguồn chính thức: %1$s</string>
+    <string name="check_official">Xem thông báo chính thức</string>
 </resources>

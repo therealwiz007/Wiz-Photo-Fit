@@ -105,7 +105,7 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - 512 icon = new launcher art; old launcher/splash/logo copies replaced; old art deleted from the repo.
   -> N/A: unchanged
 - 8 real emulator captures (raws kept; clock 10:00, full battery, no notifications) in the §9 layout: 2-line headline ≤32 with a keyword + subline ≤60, device ≥60 %, shot 1 = core result, mascot ≤2 shots, `CAPTIONS.md`.
-  -> PASS: 8 en shots in store-assets/screenshots/ and 8 hi in screenshots-hi-IN/, real adb captures (raws in store-assets/raw/, clock 10:00), 2-line headlines <=32 + sublines <=60, CAPTIONS.md. mascot visible in 2 shots (1, 7) in both sets, shot 8 retaken with Show mascot OFF; shot 1 shows the "(mine)" preset copy (every stock preset has a background rule and the emulator has no background model)
+  -> PASS: 8 en shots in store-assets/screenshots/ and 8 hi in screenshots-hi-IN/, real adb captures (raws in store-assets/raw/, clock 10:00), 2-line headlines <=32 + sublines <=60, CAPTIONS.md. mascot visible in 2 shots (1, 7) in both sets, shot 8 retaken with Show mascot OFF; shot 1 uses the stock SBI PO / Clerk preset with Background = Keep ("Both fit"), no "(mine)"; no headline or caption says official or government (gov-source fix)
 - **Landmarks:** every photo/pin/place is a famous landmark, a different one per shot, locale-matched; `PHOTO_CREDITS.md`; no faces, logos, private homes.
   -> PASS: PHOTO_CREDITS.md; compress shot = 3 landmarks (different ones), print shot = India Gate; shots 1 and 4 use portraits supplied by the developer with the subjects' consent (WIZ_ANSWERS.md 2026-12-11), no face in more than 2 shots per set, raw files not committed
 - Localised sets ar, hi, ru, id; complex scripts rendered right; tablet shots if the large-screen layout exists.
@@ -117,9 +117,21 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - New app: niche ≥15/20 with Demand ≥3 + Global reach ≥3 (`ASO_NOTES.md`).
   -> N/A
 - Keyword #1 title, #2–3 short ≤80, top 3 in first 167 chars of full ≤4000, core 3–5×, FAQ, cross-links, developer "Wiz Labs"; no policy words.
-  -> PASS: en-US short 75/80, full 3980/4000 rewritten (sections PHOTO + SIGNATURE TOGETHER, FIX A SIZE ERROR; first 167 chars hold exam photo, signature, KB); hi-IN short 65 / full 3922 hand-written; 7 other locales got a translated 3-bullet block. No 2026 claim anywhere
+  -> PASS: en-US short 75/80, full 3865/4000 (after the gov-source fix; was 3980) rewritten (sections PHOTO + SIGNATURE TOGETHER, FIX A SIZE ERROR; first 167 chars hold exam photo, signature, KB); hi-IN short 65 / full 3922 hand-written; 7 other locales got a translated 3-bullet block. No 2026 claim anywhere
 - Top-10 locales (tier 2 + custom listings once >10k installs); keywords per language; `LISTING_COUNTS.md`.
   -> PASS: LISTING_COUNTS.md regenerated for 18 folders (all within limits); ASO_NOTES.md section 7 + localisation note. Top-10 locale keywords unchanged; per-language keyword research NOT redone
+
+## Step 9b. Gov-source fix (Play rejection "Missing Source Link for Government Information")
+- Every non-custom preset has an https `officialUrl` on the exam body's own domain, curl 200; engine test OfficialUrlTest.
+  -> PASS (34 URLs, 122 tests green). Spec numbers unchanged (spec refresh NOT DONE)
+- In-app: "Official source: <domain>" on ExamDetail (>=48 dp), "Check the official notice" on Result/ResultPair; unofficial refs behind "More references".
+  -> PASS on emulator (ExamDetail en/hi/ar, link opens Chrome); Result/ResultPair link NOT TESTED on emulator
+- Not-affiliated disclaimer in 10 locales on IntroGuide, ExamList (short), ExamDetail, About; privacy policy x2.
+  -> PASS (IntroGuide, ExamList, ExamDetail seen; About NOT TESTED visually)
+- Listing: disclaimer = paragraph 2 in all 18 folders; "Official sources" has a URL for every exam/body named; no "official/government/sarkari/govt" in title/short; `grep -ri "official size|govt approved|sarkari" fastlane app/src/main/res` = 0.
+  -> PASS (store-assets/POLICY_GOV_CHECK.md, LISTING_COUNTS.md all within 4000; hi-IN hand-written, others machine-translated: flagged)
+- Haiku must merge this branch into `main` BEFORE the CI AAB (the old main has the unfixed code).
+  -> OPEN (Haiku)
 
 ## Step 10. Privacy + Play forms (§13.1)
 - Policy in root + assets + public Pages, matching the code; permissions diff; declarations text for sensitive permissions.

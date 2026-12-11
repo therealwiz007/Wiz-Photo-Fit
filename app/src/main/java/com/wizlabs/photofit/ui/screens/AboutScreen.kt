@@ -61,6 +61,7 @@ fun AboutScreen(onBack: () -> Unit, onShowIntro: () -> Unit = {}, onMoreApps: ()
             }
             Spacer(Modifier.height(12.dp))
             GhostButton(stringResource(R.string.show_intro), onShowIntro, Modifier.fillMaxWidth())
+            com.wizlabs.photofit.ui.components.Disclaimer(center = true, modifier = Modifier.padding(horizontal = 8.dp).padding(top = 12.dp))
             TrustStrip(Modifier.padding(vertical = 14.dp))
             com.wizlabs.photofit.AdsSetup.AdFreeRow()
         }

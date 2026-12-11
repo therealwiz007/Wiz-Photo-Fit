@@ -82,7 +82,7 @@ fun ExamListScreen(repo: PresetRepo, open: (Screen) -> Unit, onBack: () -> Unit)
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(chips, key = { it.first }) { (id, label) -> Chip(label, id == group) { group = id } }
             }
-            Spacer(Modifier.height(8.dp))
+            com.wizlabs.photofit.ui.components.Disclaimer(short = true, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
             LazyColumn(
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 120.dp),

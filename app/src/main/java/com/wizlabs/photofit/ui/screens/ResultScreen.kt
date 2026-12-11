@@ -156,6 +156,7 @@ fun ResultScreen(onNextPart: (() -> Unit)?, onPrint: (() -> Unit)? = null, onFix
                 Text(stringResource(R.string.fix_size_link), color = Wiz.AccentInk, style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.heightIn(min = 48.dp).clickable(onClick = onFixSize).padding(vertical = 14.dp, horizontal = 4.dp))
             }
+            Work.preset?.officialUrl?.let { com.wizlabs.photofit.ui.components.CheckOfficialLink(it) }
             val original = Work.source
             if (original != null) {
                 Spacer(Modifier.height(12.dp))

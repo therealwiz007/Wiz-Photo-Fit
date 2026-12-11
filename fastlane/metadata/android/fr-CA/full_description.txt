@@ -1,5 +1,7 @@
 Faites une photo d'identité, passeport ou visa sur votre téléphone, réduisez la taille de la photo au Ko exact et imprimez une planche 4x6 ou A4. Ajuste aussi photos et signatures pour les formulaires en ligne.
 
+Non affiliée à un organisme gouvernemental ou d'examen. Les tailles de photo et de signature viennent de l'avis officiel de chaque examen (liens dans l'appli et ci-dessous).
+
 Wiz Photo Fit réunit trois outils dans une seule appli : photo d'identité avec planche d'impression, réduire la taille d'une photo en Ko (par lot), et photo et signature à la taille exacte en pixels et en Ko pour les formulaires en ligne.
 
 ★ COMMENT ÇA MARCHE
@@ -31,12 +33,21 @@ Wiz Photo Fit réunit trois outils dans une seule appli : photo d'identité avec
 
 ★ PRIVÉ ET LÉGER
 • Sans compte. Vos photos sont traitées sur votre téléphone et l'appli ne les envoie pas
-• Utilise le sélecteur de photos et l'appareil photo d'Android, sans autorisation de stockage ni de caméra
-• Petit téléchargement. Les textes de l'appli sont en anglais
+
+★ SOURCES OFFICIELLES
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN (Protean) https://tinpan.proteantech.in
 
 ★ QUESTIONS
 Comment faire une photo d'identité avec son téléphone ? Ouvrez ID / Passport, ajustez le visage, choisissez le fond et imprimez la planche.
-Comment réduire une photo à 100 Ko ? Utilisez Compress, choisissez 100 Ko et enregistrez.
 
 Les règles de photo changent : vérifiez toujours les règles officielles. Wiz Photo Fit est un outil indépendant de Wiz Labs, sans lien avec un organisme officiel.
 

@@ -302,7 +302,7 @@
     <string name="sound_touch">Sonido y tacto</string>
     <string name="sounds">Sonidos</string>
     <string name="sounds_sub">Sonidos suaves para resultados y toques</string>
-    <string name="sources">Fuentes (convocatorias públicas)</string>
+    <string name="sources">Más referencias</string>
     <string name="spec_px">%1$d × %2$d px</string>
     <string name="squeezing">Reduciendo…</string>
     <string name="start">Empezar</string>
@@ -347,4 +347,8 @@
         <item quantity="many">%d revisiones necesitan arreglo. Es fácil.</item>
         <item quantity="other">%d revisiones necesitan arreglo. Es fácil.</item>
     </plurals>
+    <string name="disclaimer_full">Wiz Photo Fit no está afiliada a ningún organismo gubernamental ni de exámenes. Los tamaños provienen de avisos oficiales; revisa siempre el aviso oficial antes de subir tus archivos.</string>
+    <string name="disclaimer_short">No es una app del gobierno. Fuentes en cada examen.</string>
+    <string name="official_source">Fuente oficial: %1$s</string>
+    <string name="check_official">Consulta el aviso oficial</string>
 </resources>

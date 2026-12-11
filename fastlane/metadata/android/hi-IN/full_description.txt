@@ -1,19 +1,19 @@
 परीक्षा फोटो और सिग्नेचर को एक साथ सही KB और साइज़ में रिसाइज़ करें: SSC, UPSC, NEET, JEE और बैंक फॉर्म। साइज़ एरर ठीक करें। पासपोर्ट साइज़ फोटो मेकर। फोटो 50 KB में कंप्रेस करें।
 
+किसी सरकारी संस्था या परीक्षा बोर्ड से जुड़ा नहीं है। फोटो और सिग्नेचर के साइज़ हर परीक्षा के आधिकारिक नोटिस से लिए गए हैं (लिंक ऐप में और नीचे)।
+
 Wiz Photo Fit ऑनलाइन फॉर्म के लिए फोटो रिसाइज़र और सिग्नेचर रिसाइज़र है। अपनी परीक्षा चुनें, फोटो चुनें, गाइड से क्रॉप करें और फॉर्म की लिमिट में फिट फाइल पाएं, जैसे 20-50 KB की फोटो और 10-20 KB का सिग्नेचर। सेव करने से पहले पास/फेल चेक बताता है कि साइज़, KB और फॉर्मेट सही हैं या नहीं। Snip, एक छोटा साथी, आपकी सर्च और चेक पर रिएक्ट करता है।
 
 ★ फोटो और सिग्नेचर एक साथ
 • परीक्षा की फोटो और सिग्नेचर एक ही बार में बनाएं, सेव करने से पहले दोनों की जाँच देखें
 • जिन फॉर्म में माँगा जाए, फोटो पर नाम और तारीख़ की पट्टी जोड़ें
-• शॉर्टकट से परीक्षा, कंप्रेस या साइज़ एरर ठीक करें सीधे होम स्क्रीन से खोलें
 
 ★ साइज़ एरर ठीक करें
 • पोर्टल ने कहा "फोटो 20-50 KB और 200 x 230 px की हो"? ये नंबर लिखें और "फिट करें" दबाएं
 • फोटो या सिग्नेचर, px, cm या mm में, JPG या PNG में
-• नंबर अपने प्रीसेट में सेव करें, अगली बार काम आएंगे
 
 ★ परीक्षा फोटो और सिग्नेचर रिसाइज़र (35 परीक्षा साइज़)
-• सरकारी नौकरी, बैंक परीक्षा, एंट्रेंस टेस्ट और स्कूल फॉर्म के तैयार साइज़, सार्वजनिक नोटिफिकेशन से जुटाए गए
+• नौकरी, बैंक परीक्षा, एंट्रेंस टेस्ट और स्कूल फॉर्म के तैयार साइज़, सार्वजनिक नोटिफिकेशन से जुटाए गए
 • फोटो साइज़ KB में कम करें: फाइल हमेशा लिमिट के अंदर आती है (20 KB, 50 KB, 100 KB, 200 KB ...)
 • सिग्नेचर रिसाइज़: 10 KB से 20 KB, 140 x 60 px, क्लीनर के साथ जो कागज़ को सफेद और स्याही को गहरा करता है
 • जहां परीक्षा मांगे वहां अंगूठे का निशान, हस्तलिखित घोषणा और अभिभावक के सिग्नेचर के साइज़
@@ -21,8 +21,6 @@ Wiz Photo Fit ऑनलाइन फॉर्म के लिए फोटो �
 
 ★ पास/फेल चेक और तुलना
 • हर रिज़ल्ट पर साइज़, KB रेंज, फॉर्मेट, DPI, बैकग्राउंड रंग और (ID फोटो में) चेहरे का साइज़ चेक होता है
-• पहले और बाद का स्लाइडर: ओरिजिनल और फाइनल फाइल की तुलना
-• लाइट और डार्क थीम
 
 ★ अपना साइज़ बनाएं
 • किसी भी नोटिफिकेशन से चौड़ाई-ऊंचाई px, cm, mm या इंच में, DPI और न्यूनतम / अधिकतम KB भरें
@@ -35,20 +33,38 @@ Wiz Photo Fit ऑनलाइन फॉर्म के लिए फोटो �
 
 ★ फोटो KB में कंप्रेस करें (फोटो साइज़ कम करें)
 • एक साथ कई फोटो 20 KB, 50 KB, 100 KB, 200 KB या 500 KB में कंप्रेस करें
-• सबसे लंबी साइड घटाएं, JPG, WEBP या PNG में बदलें, सब सेव या सब शेयर करें
-
-★ सपोर्टेड परीक्षाएं
-SSC CGL / CHSL / MTS / Steno, SSC GD, UPSC CSE / NDA / CDS / CAPF, RRB NTPC / Group D / ALP / JE, IBPS PO / Clerk / SO / RRB, SBI PO / Clerk, RBI Grade B / Assistant, JEE Main, JEE Advanced, BITSAT, MHT CET, WBJEE, COMEDK UGET, NEET UG, NEET PG / MDS, CUET UG / PG, GATE, CAT, XAT, CLAT, NIFT, NATA, ICAR AIEEA PG / JRF, UGC NET / CSIR NET, CTET / TET, BPSC, MPSC, UP Police, Agniveer, नवोदय JNVST, सैनिक स्कूल AISSEE, NMMS / NTSE / ओलंपियाड, PAN कार्ड (NSDL और UTIITSL)।
 
 ★ प्राइवेट और हल्का
 • लॉगिन नहीं। आपकी फोटो आपके फोन पर प्रोसेस होती हैं, ऐप उन्हें अपलोड नहीं करता
-• Android के अपने फोटो पिकर और कैमरे का उपयोग, इसलिए स्टोरेज या कैमरा परमिशन नहीं चाहिए
-• छोटा डाउनलोड
 
-★ सवाल-जवाब
-फोटो 50 KB में कैसे करें? अपनी परीक्षा या कंप्रेस टूल चुनें, फोटो चुनें और KB लिमिट सेट करें।
-सिग्नेचर 20 KB में कैसे करें? परीक्षा खोलें, सिग्नेचर चुनें, क्रॉप करें और सेव करें। क्लीनर स्याही को गहरा करता है।
-क्या पासपोर्ट साइज़ फोटो बन सकती है? हां। ID / पासपोर्ट चुनें, चेहरा फिट करें, बैकग्राउंड चुनें और 4x6 या A4 शीट पर प्रिंट करें।
+★ आधिकारिक स्रोत (सपोर्टेड परीक्षाएं)
+UPSC CSE / NDA / CDS / CAPF: https://upsc.gov.in
+SSC CGL / CHSL / MTS / GD: https://ssc.gov.in
+NTA: NEET UG, JEE Main, CUET UG / PG, UGC NET, CSIR NET, ICAR AIEEA PG, AISSEE: https://nta.ac.in
+NEET PG / MDS: https://nbe.edu.in
+RRB NTPC / Group D / ALP / JE: https://indianrailways.gov.in
+IBPS PO / Clerk / SO / RRB: https://ibps.in
+SBI PO / Clerk: https://sbi.co.in
+RBI Grade B / Assistant: https://opportunities.rbi.org.in
+JEE Advanced: https://jeeadv.ac.in
+BITSAT: https://www.bitsadmission.com
+MHT CET: https://cetcell.mahacet.org
+WBJEE: https://wbjeeb.nic.in
+COMEDK UGET: https://www.comedk.org
+GATE: https://gate2026.iitg.ac.in
+CAT: https://iimcat.ac.in
+XAT: https://xatonline.in
+CLAT: https://consortiumofnlus.ac.in
+NIFT: https://www.nift.ac.in
+NATA: https://www.nata.in
+CTET: https://ctet.nic.in
+BPSC: https://bpsc.bihar.gov.in
+MPSC: https://mpsc.gov.in
+UP Police: https://uppbpb.gov.in
+Agniveer: https://joinindianarmy.nic.in
+Navodaya JNVST: https://navodaya.gov.in
+PAN card (NSDL / Protean): https://tinpan.proteantech.in
+PAN card (UTIITSL): https://www.pan.utiitsl.com
 
 परीक्षा के फोटो साइज़ हर साल बदलते हैं, इसलिए हमेशा अपना ताज़ा आधिकारिक नोटिफिकेशन देखें। हर साइज़ बदला जा सकता है। Wiz Photo Fit Wiz Labs का स्वतंत्र टूल है और किसी सरकारी संस्था या परीक्षा प्राधिकरण से जुड़ा नहीं है।
 

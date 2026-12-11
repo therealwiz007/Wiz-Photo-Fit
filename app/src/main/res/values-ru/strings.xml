@@ -302,7 +302,7 @@
     <string name="sound_touch">Звук и отклик</string>
     <string name="sounds">Звуки</string>
     <string name="sounds_sub">Мягкие звуки для результатов и нажатий</string>
-    <string name="sources">Источники (публичные объявления)</string>
+    <string name="sources">Ещё источники</string>
     <string name="spec_px">%1$d × %2$d px</string>
     <string name="squeezing">Сжимаем…</string>
     <string name="start">Начать</string>
@@ -348,4 +348,8 @@
         <item quantity="many">Нужно исправить %d проверок. Это просто.</item>
         <item quantity="other">Нужно исправить %d проверки. Это просто.</item>
     </plurals>
+    <string name="disclaimer_full">Wiz Photo Fit не связано ни с каким государственным органом или экзаменационной организацией. Размеры взяты из официальных объявлений; перед загрузкой всегда проверяйте официальное объявление.</string>
+    <string name="disclaimer_short">Не государственное приложение. Источники в каждом экзамене.</string>
+    <string name="official_source">Официальный источник: %1$s</string>
+    <string name="check_official">Проверьте официальное объявление</string>
 </resources>

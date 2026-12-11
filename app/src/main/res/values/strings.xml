@@ -302,7 +302,7 @@
     <string name="sound_touch">Sound and touch</string>
     <string name="sounds">Sounds</string>
     <string name="sounds_sub">Soft sounds for results and taps</string>
-    <string name="sources">Sources (public notices)</string>
+    <string name="sources">More references</string>
     <string name="spec_px">%1$d × %2$d px</string>
     <string name="squeezing">Squeezing…</string>
     <string name="start">Start</string>
@@ -346,4 +346,8 @@
         <item quantity="one">%d check needs a fix. Easy to sort.</item>
         <item quantity="other">%d checks need a fix. Easy to sort.</item>
     </plurals>
+    <string name="disclaimer_full">Wiz Photo Fit is not affiliated with any government or exam body. Sizes are taken from official notices; always check the official notice before you upload.</string>
+    <string name="disclaimer_short">Not a government app. Sources in each exam.</string>
+    <string name="official_source">Official source: %1$s</string>
+    <string name="check_official">Check the official notice</string>
 </resources>

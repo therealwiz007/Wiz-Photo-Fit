@@ -1,5 +1,7 @@
 Làm ảnh thẻ, ảnh hộ chiếu và visa ngay trên điện thoại, giảm dung lượng ảnh về đúng KB và in tờ 4x6 hoặc A4. Cũng chỉnh ảnh và chữ ký cho biểu mẫu trực tuyến.
 
+Không liên kết với bất kỳ cơ quan chính phủ hay đơn vị tổ chức kỳ thi nào. Kích thước ảnh và chữ ký lấy từ thông báo chính thức của từng kỳ thi (liên kết trong ứng dụng và bên dưới).
+
 Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ in, giảm dung lượng ảnh theo KB (hàng loạt), và ảnh cùng chữ ký đúng kích thước pixel và KB cho biểu mẫu trực tuyến.
 
 ★ CÁCH DÙNG
@@ -31,12 +33,21 @@ Wiz Photo Fit gồm ba công cụ trong một ứng dụng: ảnh thẻ có tờ
 
 ★ RIÊNG TƯ VÀ NHẸ
 • Không cần tài khoản. Ảnh được xử lý trên điện thoại, ứng dụng không tải ảnh lên
-• Dùng trình chọn ảnh và camera của Android, không cần quyền bộ nhớ hay camera
-• Dung lượng tải nhỏ. Văn bản trong ứng dụng bằng tiếng Anh
+
+★ NGUỒN CHÍNH THỨC
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN (Protean) https://tinpan.proteantech.in
 
 ★ CÂU HỎI
 Làm ảnh thẻ bằng điện thoại thế nào? Mở ID / Passport, căn khuôn mặt, chọn nền rồi in tờ ảnh.
-Giảm ảnh xuống 100 KB thế nào? Dùng Compress, chọn 100 KB rồi lưu.
 
 Quy định ảnh có thể thay đổi: luôn kiểm tra quy định chính thức. Wiz Photo Fit là công cụ độc lập của Wiz Labs và không liên kết với cơ quan nhà nước nào.
 

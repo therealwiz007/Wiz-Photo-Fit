@@ -1,5 +1,7 @@
 Buat pas foto paspor dan visa di ponsel, kecilkan foto ke ukuran KB yang tepat, lalu cetak lembar kertas 4x6 inci atau A4. Juga mengubah ukuran foto dan tanda tangan untuk formulir online.
 
+Tidak berafiliasi dengan lembaga pemerintah atau badan ujian mana pun. Ukuran foto dan tanda tangan berasal dari pengumuman resmi tiap ujian (tautan di aplikasi dan di bawah).
+
 Wiz Photo Fit adalah tiga alat dalam satu aplikasi: pas foto dengan lembar cetak, kompres foto ke KB (massal), serta foto dan tanda tangan dengan ukuran piksel dan KB yang tepat untuk formulir online.
 
 ★ CARA KERJA
@@ -31,12 +33,21 @@ Wiz Photo Fit adalah tiga alat dalam satu aplikasi: pas foto dengan lembar cetak
 
 ★ PRIVAT DAN RINGAN
 • Tanpa akun. Foto Anda diproses di ponsel dan tidak diunggah oleh aplikasi
-• Memakai pemilih foto dan kamera bawaan Android, tanpa izin penyimpanan atau kamera
-• Unduhan kecil. Teks aplikasi berbahasa Inggris
+
+★ SUMBER RESMI
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN (Protean) https://tinpan.proteantech.in
 
 ★ PERTANYAAN
 Bagaimana membuat pas foto di ponsel? Buka ID / Paspor, sesuaikan wajah, pilih latar, lalu cetak lembarnya.
-Bagaimana mengecilkan foto jadi 100 KB? Pakai Kompres, pilih 100 KB, lalu simpan.
 
 Aturan foto bisa berubah: selalu cek aturan resmi kedutaan atau instansi. Wiz Photo Fit adalah alat independen dari Wiz Labs dan tidak berafiliasi dengan lembaga mana pun.
 

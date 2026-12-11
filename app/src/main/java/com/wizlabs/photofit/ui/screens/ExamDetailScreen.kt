@@ -109,7 +109,7 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                 ConfidenceDot(p.confidence); Spacer(Modifier.width(8.dp))
                 Text(confidenceLabel(p.confidence), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             }
-            Spacer(Modifier.height(10.dp))
+            if (p.officialUrl != null) com.wizlabs.photofit.ui.components.OfficialSourceLink(p.officialUrl) else Spacer(Modifier.height(10.dp))
             if (pairOrder != null) {
                 // The main action: photo and signature in one flow (the single-part cards below stay as secondary).
                 PrimaryButton(stringResource(R.string.make_both), {
@@ -141,10 +141,17 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                     ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.share_size)))
                 }, Modifier.weight(1f), icon = Icons.Default.Share)
             }
+            Spacer(Modifier.height(8.dp))
+            if (p.officialUrl != null) {
+                com.wizlabs.photofit.ui.components.OfficialSourceLink(p.officialUrl)
+            }
+            com.wizlabs.photofit.ui.components.Disclaimer(modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp))
             if (p.sources.isNotEmpty()) {
-                Spacer(Modifier.height(16.dp))
-                SectionLabel(stringResource(R.string.sources))
-                p.sources.forEach { s ->
+                // Unofficial references stay folded away; they are never presented as official.
+                var more by rememberSaveable { mutableStateOf(false) }
+                Text(stringResource(R.string.sources) + if (more) "  \u2191" else "  \u2193", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.heightIn(min = 48.dp).clickable { more = !more }.padding(vertical = 14.dp, horizontal = 4.dp))
+                if (more) p.sources.forEach { s ->
                     Text(s.removePrefix("https://").removePrefix("www.").substringBefore('?').take(70), color = Wiz.Muted,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(vertical = 3.dp).clickable {

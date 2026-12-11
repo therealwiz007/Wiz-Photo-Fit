@@ -53,6 +53,8 @@ data class Preset(
     val confidence: Confidence,
     val remarks: String? = null,
     val sources: List<String> = emptyList(),
+    /** The exam body's official site (https); null for Custom / generic and user presets. */
+    val officialUrl: String? = null,
     val mine: Boolean = false,
     val copiedFrom: String? = null,
 )

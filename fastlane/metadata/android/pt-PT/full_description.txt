@@ -1,5 +1,7 @@
 Faça foto para documentos, passaporte e visto no celular, reduza o tamanho da foto para os KB exatos e imprima uma folha 4x6 ou A4. Também ajusta fotos e assinaturas para formulários.
 
+Não é afiliado a nenhum órgão do governo ou de exames. Os tamanhos de foto e assinatura vêm do edital oficial de cada exame (links no app e abaixo).
+
 O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folha de impressão, reduzir foto em KB (compressor em lote) e foto e assinatura com tamanho exato em pixels e KB para formulários online.
 
 ★ COMO FUNCIONA
@@ -31,12 +33,21 @@ O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folh
 
 ★ PRIVADO E LEVE
 • Sem cadastro. Suas fotos são processadas no celular e o app não as envia
-• Usa o seletor de fotos e a câmera do Android, sem permissão de armazenamento ou câmera
-• Download pequeno. Os textos do app estão em inglês
+
+★ FONTES OFICIAIS
+UPSC https://upsc.gov.in
+SSC https://ssc.gov.in
+NTA (NEET, JEE, CUET) https://nta.ac.in
+IBPS https://ibps.in
+SBI https://sbi.co.in
+RBI https://opportunities.rbi.org.in
+RRB / Railways https://indianrailways.gov.in
+CTET https://ctet.nic.in
+Navodaya https://navodaya.gov.in
+PAN (Protean) https://tinpan.proteantech.in
 
 ★ PERGUNTAS
 Como fazer foto para documento no celular? Abra ID / Passaporte, ajuste o rosto, escolha o fundo e imprima a folha.
-Como reduzir uma foto para 100 KB? Use Comprimir, escolha 100 KB e salve.
 
 As regras de foto mudam: confira sempre as regras oficiais do órgão que pede o documento. O Wiz Photo Fit é uma ferramenta independente da Wiz Labs e não é afiliado a nenhum órgão.
 
