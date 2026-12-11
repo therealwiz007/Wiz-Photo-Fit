@@ -6,9 +6,12 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 
-/** White band at the bottom with NAME and date (dd-MM-yyyy), the font sized to fit 92 % of the width. */
+/** White band at the bottom with NAME and date (DD/MM/YYYY), the font sized to fit 92 % of the width. */
 object NameDateStrip {
     const val BAND = 0.18f
+
+    /** Height in px of the photo area when the strip is on (the strip takes the bottom [BAND] of the final image). */
+    fun photoHeight(targetH: Int, withStrip: Boolean): Int = if (withStrip) Math.round(targetH * (1 - BAND)) else targetH
 
     /** Draws onto [img] in place; the photo area must already be the top (1 - BAND) of the image. */
     fun draw(img: Bitmap, name: String, date: String) {
@@ -31,5 +34,5 @@ object NameDateStrip {
         }
     }
 
-    fun today(): String = java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.US).format(java.util.Date())
+    fun today(): String = java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.US).format(java.util.Date())
 }

@@ -1,5 +1,8 @@
 package com.wizlabs.photofit.ui.screens
 
+import com.wizlabs.photofit.ui.components.S
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -62,7 +65,7 @@ import com.wizlabs.photofit.ui.components.TopBar
 import com.wizlabs.photofit.ui.components.Wiz
 import com.wizlabs.photofit.ui.components.WizCard
 import com.wizlabs.photofit.ui.motion.WizBackHandler
-import com.wizlabs.photofit.ui.motion.rememberHaptics
+import com.wizlabs.photofit.ui.motion.rememberWizFeel
 
 /** Editable form state of one part (strings, so half-typed numbers are allowed). */
 private class PartForm(p: Part) {
@@ -87,16 +90,16 @@ private class PartForm(p: Part) {
     /** Null + message when invalid. */
     fun build(): Pair<Part?, String?> {
         val wv = num(w); val hv = num(h); val d = dpi.toIntOrNull() ?: 0
-        if (wv == null || hv == null || wv <= 0 || hv <= 0) return null to "Enter width and height"
-        if (unit != LenUnit.PX && d !in 50..1200) return null to "DPI must be 50–1200"
+        if (wv == null || hv == null || wv <= 0 || hv <= 0) return null to S.t(R.string.err_enter_wh)
+        if (unit != LenUnit.PX && d !in 50..1200) return null to S.t(R.string.err_dpi_range)
         val size = if (unit == LenUnit.PX) SizeSpec(px = IntSz(wv.toInt(), hv.toInt()), dpi = d.coerceIn(50, 1200).takeIf { it > 0 } ?: 200)
         else SizeSpec(phys = wv to hv, unit = unit, dpi = d)
         val t = size.targetPx()
-        if (t.w > 6000 || t.h > 6000) return null to "Too big: ${t.w} × ${t.h} px (max 6000)"
+        if (t.w > 6000 || t.h > 6000) return null to S.t(R.string.err_too_big, t.w, t.h)
         val mn = kbMin.trim().takeIf { it.isNotEmpty() }?.toIntOrNull()
         val mx = kbMax.trim().takeIf { it.isNotEmpty() }?.toIntOrNull()
-        if (kbMin.isNotBlank() && mn == null || kbMax.isNotBlank() && mx == null) return null to "KB must be a whole number"
-        if (mn != null && mx != null && mn > mx) return null to "Min KB is bigger than max KB"
+        if (kbMin.isNotBlank() && mn == null || kbMax.isNotBlank() && mx == null) return null to S.t(R.string.err_kb_whole)
+        if (mn != null && mx != null && mn > mx) return null to S.t(R.string.err_kb_min_max)
         return Part(kind, label.ifBlank { kind.label }, size, mn, mx, format, bg, nameDate = nameDate, hint = hint.ifBlank { null }) to null
     }
 
@@ -104,15 +107,16 @@ private class PartForm(p: Part) {
         val (p, err) = build()
         if (p == null) return err ?: ""
         val t = p.size.targetPx()
-        return "= ${t.w} × ${t.h} px  ·  ${Units.ratio(t.w, t.h)}" + (if (unit != LenUnit.PX) "  ·  at ${p.size.dpi} dpi" else "")
+        return S.t(R.string.builder_summary, t.w, t.h, Units.ratio(t.w, t.h)) + (if (unit != LenUnit.PX) S.t(R.string.builder_summary_dpi, p.size.dpi) else "")
     }
 }
 
 @Composable
 fun PresetBuilderScreen(repo: PresetRepo, editId: String?, copyFrom: String?, onSaved: (String) -> Unit, onBack: () -> Unit) {
-    val haptics = rememberHaptics()
+    val feel = rememberWizFeel()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val base = remember { (editId ?: copyFrom)?.let { repo.find(it) } }
-    var name by remember { mutableStateOf(when { editId != null -> base?.name ?: ""; base != null -> base.name + " (mine)"; else -> "" }) }
+    var name by remember { mutableStateOf(when { editId != null -> base?.name ?: ""; base != null -> base.name + S.t(R.string.my_copy_suffix); else -> "" }) }
     val forms = remember {
         mutableStateListOf<PartForm>().apply {
             (base?.parts ?: listOf(Part(PartKind.PHOTO, "Photo", SizeSpec(px = IntSz(200, 230)), 20, 50))).forEach { add(PartForm(it)) }
@@ -123,30 +127,30 @@ fun PresetBuilderScreen(repo: PresetRepo, editId: String?, copyFrom: String?, on
     WizBackHandler("builder-discard") { confirm = true }
 
     if (confirm) AlertDialog(onDismissRequest = { confirm = false }, containerColor = Wiz.Panel,
-        title = { Text("Discard this size?", color = Wiz.Text) },
-        confirmButton = { TextButton({ confirm = false; onBack() }) { Text("Discard", color = Wiz.Bad) } },
-        dismissButton = { TextButton({ confirm = false }) { Text("Keep editing", color = Wiz.AccentInk) } })
+        title = { Text(stringResource(R.string.discard_q), color = Wiz.Text) },
+        confirmButton = { TextButton({ confirm = false; onBack() }) { Text(stringResource(R.string.discard), color = Wiz.Bad) } },
+        dismissButton = { TextButton({ confirm = false }) { Text(stringResource(R.string.keep_editing), color = Wiz.AccentInk) } })
 
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding().imePadding()) {
-        TopBar(if (editId != null) "Edit size" else "Make your own size", "Copy the numbers from your form", onBack = { confirm = true })
+        TopBar(stringResource(if (editId != null) R.string.edit_size else R.string.make_own_size), stringResource(R.string.copy_numbers), onBack = { confirm = true })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            Field("Name (e.g. My college form)", name) { name = it.take(60) }
+            Field(stringResource(R.string.name_hint), name) { name = it.take(60) }
             Spacer(Modifier.height(14.dp))
             forms.forEachIndexed { i, f ->
                 PartEditor(f, canDelete = forms.size > 1, onDelete = { forms.removeAt(i) })
                 Spacer(Modifier.height(12.dp))
             }
             if (forms.size < 8) {
-                SectionLabel("Add another item")
+                SectionLabel(stringResource(R.string.add_another))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(PartKind.entries.filter { k -> k == PartKind.EXTRA || forms.none { it.kind == k } }) { k ->
-                        Chip("+ ${k.label}", false) {
+                        Chip("+ " + stringResource(com.wizlabs.photofit.ui.components.kindRes(k)), false) {
                             val def = when (k) {
                                 PartKind.SIGNATURE, PartKind.PARENT_SIGNATURE -> Part(k, k.label, SizeSpec(px = IntSz(140, 60)), 10, 20)
                                 PartKind.THUMB -> Part(k, k.label, SizeSpec(px = IntSz(240, 240)), 20, 50)
                                 PartKind.DECLARATION -> Part(k, k.label, SizeSpec(px = IntSz(800, 400)), 50, 100)
                                 PartKind.POSTCARD -> Part(k, k.label, SizeSpec(phys = 10.2f to 15.2f, unit = LenUnit.CM, dpi = 150), 10, 200)
-                                PartKind.EXTRA -> Part(k, "Extra document", SizeSpec(px = IntSz(600, 800)), null, 200)
+                                PartKind.EXTRA -> Part(k, ctx.getString(R.string.extra_document), SizeSpec(px = IntSz(600, 800)), null, 200)
                                 PartKind.PHOTO -> Part(k, k.label, SizeSpec(px = IntSz(200, 230)), 20, 50)
                             }
                             forms.add(PartForm(def))
@@ -157,16 +161,16 @@ fun PresetBuilderScreen(repo: PresetRepo, editId: String?, copyFrom: String?, on
             error?.let { Spacer(Modifier.height(10.dp)); Text(it, color = Wiz.Bad, style = MaterialTheme.typography.bodyMedium) }
             Spacer(Modifier.height(20.dp))
         }
-        PrimaryButton("Save size", {
+        PrimaryButton(stringResource(R.string.save_size), {
             val built = forms.map { it.build() }
             val bad = built.indexOfFirst { it.first == null }
             when {
-                name.isBlank() -> { error = "Give it a name"; haptics.reject() }
-                bad >= 0 -> { error = "${forms[bad].label}: ${built[bad].second}"; forms[bad].shake++; haptics.reject() }
+                name.isBlank() -> { error = ctx.getString(R.string.give_name); feel.reject() }
+                bad >= 0 -> { error = "${com.wizlabs.photofit.ui.components.S.t(com.wizlabs.photofit.ui.components.kindRes(forms[bad].kind))}: ${built[bad].second}"; forms[bad].shake++; feel.reject() }
                 else -> {
                     val id = editId ?: PresetRepo.newId()
                     repo.saveMine(Preset(id, "mine", name.trim(), built.map { it.first!! }, Confidence.USER, mine = true, copiedFrom = copyFrom ?: base?.copiedFrom))
-                    haptics.confirm(); onSaved(id)
+                    feel.confirm(); onSaved(id)
                 }
             }
         }, Modifier.fillMaxWidth().padding(16.dp), icon = Icons.Default.Check)
@@ -182,11 +186,11 @@ private fun PartEditor(f: PartForm, canDelete: Boolean, onDelete: () -> Unit) {
     WizCard(Modifier.fillMaxWidth().graphicsLayer { translationX = dx.value * 10.dp.toPx() }) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(f.kind.label.uppercase(), color = Wiz.AccentInk, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Black, modifier = Modifier.weight(1f))
-                if (canDelete) RoundIconButton(Icons.Default.Delete, "Remove", onDelete, tint = Wiz.Muted, size = 40.dp)
+                Text(stringResource(com.wizlabs.photofit.ui.components.kindRes(f.kind)).uppercase(), color = Wiz.AccentInk, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Black, modifier = Modifier.weight(1f))
+                if (canDelete) RoundIconButton(Icons.Default.Delete, stringResource(R.string.remove), onDelete, tint = Wiz.Muted, size = 40.dp)
             }
-            if (f.kind == PartKind.EXTRA) { Field("Label", f.label) { f.label = it.take(40) }; Spacer(Modifier.height(8.dp)) }
-            Text("Unit", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
+            if (f.kind == PartKind.EXTRA) { Field(stringResource(R.string.label), f.label) { f.label = it.take(40) }; Spacer(Modifier.height(8.dp)) }
+            Text(stringResource(R.string.unit), color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LenUnit.entries.forEach { u -> Chip(u.label, f.unit == u) {
@@ -199,38 +203,38 @@ private fun PartEditor(f: PartForm, canDelete: Boolean, onDelete: () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Field("Width (${f.unit.label})", f.w, Modifier.weight(1f), num) { f.w = it.take(8) }
-                Field("Height (${f.unit.label})", f.h, Modifier.weight(1f), num) { f.h = it.take(8) }
-                if (f.unit != LenUnit.PX) Field("DPI", f.dpi, Modifier.weight(0.8f), int) { f.dpi = it.take(4) }
+                Field(stringResource(R.string.width_unit, f.unit.label), f.w, Modifier.weight(1f), num) { f.w = it.take(8) }
+                Field(stringResource(R.string.height_unit, f.unit.label), f.h, Modifier.weight(1f), num) { f.h = it.take(8) }
+                if (f.unit != LenUnit.PX) Field(stringResource(R.string.dpi), f.dpi, Modifier.weight(0.8f), int) { f.dpi = it.take(4) }
             }
             Spacer(Modifier.height(6.dp))
             Text(f.summary(), color = if (f.build().first != null) Wiz.Good else Wiz.Warn, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Field("Min KB (optional)", f.kbMin, Modifier.weight(1f), int) { f.kbMin = it.take(6) }
-                Field("Max KB (blank = no limit)", f.kbMax, Modifier.weight(1f), int) { f.kbMax = it.take(6) }
+                Field(stringResource(R.string.min_kb_opt), f.kbMin, Modifier.weight(1f), int) { f.kbMin = it.take(6) }
+                Field(stringResource(R.string.max_kb_blank), f.kbMax, Modifier.weight(1f), int) { f.kbMax = it.take(6) }
             }
             Spacer(Modifier.height(10.dp))
-            Text("Format", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.format), color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(ImgFormat.JPG, ImgFormat.PNG, ImgFormat.PDF).forEach { x -> Chip(x.ext.uppercase(), f.format == x) { f.format = x } }
             }
             if (f.kind == PartKind.PHOTO || f.kind == PartKind.POSTCARD) {
                 Spacer(Modifier.height(10.dp))
-                Text("Background", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.background), color = Wiz.Muted, style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(Bg.KEEP to "Keep", Bg.WHITE to "White", Bg.LIGHT to "Light blue").forEach { (b, l) -> Chip(l, f.bg == b) { f.bg = b } }
+                    listOf(Bg.KEEP to stringResource(R.string.bg_keep), Bg.WHITE to stringResource(R.string.bg_white), Bg.LIGHT to stringResource(R.string.bg_light_blue)).forEach { (b, l) -> Chip(l, f.bg == b) { f.bg = b } }
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Name + date on photo", color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.name_date_title), color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     Switch(f.nameDate, { f.nameDate = it }, colors = SwitchDefaults.colors(checkedTrackColor = Wiz.Accent, checkedThumbColor = Wiz.OnAccent))
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Field("Note (optional)", f.hint) { f.hint = it.take(80) }
+            Field(stringResource(R.string.note_opt), f.hint) { f.hint = it.take(80) }
         }
     }
 }

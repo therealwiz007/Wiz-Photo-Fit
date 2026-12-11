@@ -13,7 +13,7 @@ class AdsSetupTest {
     }
 
     @Test fun fiveSlotsAsPlanned() {
-        assertEquals(listOf("result", "exam_list", "about", "result_exit", "adfree"), AdsSetup.slots.map { it.id })
+        assertEquals(listOf("result", "result_pair", "exam_list", "about", "result_exit", "adfree"), AdsSetup.slots.map { it.id })
     }
 
     @Test fun noSlotSitsOnANoAdScreen() {
@@ -23,7 +23,10 @@ class AdsSetupTest {
     @Test fun everyNoAdScreenExists() {
         assertTrue(AdsSetup.allScreens.containsAll(AdsSetup.noAdScreens))
         assertTrue(AdsSetup.allScreens.containsAll(AdsSetup.adScreens))
-        assertEquals(11, AdsSetup.noAdScreens.size)
+        assertEquals(15, AdsSetup.noAdScreens.size)
+        // 1.4.0: ResultPair may carry a (zero-height) slot; the size-error sheet, pair step, share card and More apps never do.
+        assertTrue(AdsSetup.RESULT_PAIR !in AdsSetup.noAdScreens)
+        assertTrue(listOf(AdsSetup.SIZE_FIX, AdsSetup.SHARE_CARD, AdsSetup.PAIR_STEP, AdsSetup.MORE_APPS).all { it in AdsSetup.noAdScreens })
     }
 
     @Test fun debugGuardThrowsOnNoAdScreen() {

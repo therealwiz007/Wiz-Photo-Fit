@@ -42,16 +42,22 @@ object AdsSetup {
     const val SHARE_SHEET = "share_sheet"
     const val INTRO = "intro"
     const val NEXT_PART = "next_part"
+    const val RESULT_PAIR = "result_pair"
+    const val PAIR_STEP = "pair_step"
+    const val SIZE_FIX = "size_fix"
+    const val SHARE_CARD = "share_card"
+    const val MORE_APPS = "more_apps"
 
     /** Every screen name a slot or a no-ad rule may refer to. */
     val allScreens: Set<String> = setOf(
         HOME, HOME_SEARCH, EXAM_LIST, EXAM_DETAIL, EDITOR, MODEL_CARD, RESULT, PRINT, BUILDER, IMPORT,
-        COMPRESS, COMPRESS_RUNNING, JOINER, SAVED, ABOUT, SHARE_SHEET, INTRO, NEXT_PART,
+        COMPRESS, COMPRESS_RUNNING, JOINER, SAVED, ABOUT, SHARE_SHEET, INTRO, NEXT_PART, RESULT_PAIR, PAIR_STEP, SIZE_FIX, SHARE_CARD, MORE_APPS,
     )
 
     /** Nothing may load or show here (handoff 16A). */
     val noAdScreens: Set<String> = setOf(
         HOME_SEARCH, EDITOR, MODEL_CARD, PRINT, BUILDER, IMPORT, COMPRESS_RUNNING, JOINER, SHARE_SHEET, INTRO, NEXT_PART,
+        PAIR_STEP, SIZE_FIX, SHARE_CARD, MORE_APPS,
     )
 
     enum class Format { NATIVE, BANNER, INTERSTITIAL, REWARDED }
@@ -59,6 +65,7 @@ object AdsSetup {
 
     val slots: List<Slot> = listOf(
         Slot("result", Format.NATIVE, RESULT),
+        Slot("result_pair", Format.NATIVE, RESULT_PAIR),
         Slot("exam_list", Format.NATIVE, EXAM_LIST),
         Slot("about", Format.BANNER, ABOUT),
         Slot("result_exit", Format.INTERSTITIAL, RESULT),

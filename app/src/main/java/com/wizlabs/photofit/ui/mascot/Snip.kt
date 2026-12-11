@@ -18,7 +18,8 @@ import androidx.compose.ui.unit.dp
 import com.wizlabs.photofit.engine.SnipAction
 import com.wizlabs.photofit.engine.SnipExpression
 import com.wizlabs.photofit.ui.components.Wiz
-import com.wizlabs.photofit.ui.motion.rememberHaptics
+import com.wizlabs.photofit.ui.motion.WizSettings
+import com.wizlabs.photofit.ui.motion.rememberWizFeel
 import com.wizlabs.photofit.ui.motion.rememberMotionAllowed
 import kotlinx.coroutines.delay
 
@@ -46,7 +47,7 @@ private fun rememberAliveClock(running: Boolean, fps: Int): State<Float> {
  * Decorative: no content description; any line it says is real Text next to it. The clock is read only inside the draw
  * lambda. Reduce-motion, Battery Saver or an unfocused window freeze it on a still frame of [expression].
  * [oneShot] plays for ≤600 ms whenever [shotKey] changes, then Snip settles into [expression]. A tap plays one of four
- * delight reactions with a haptic tick.
+ * delight reactions with a voice sound and a haptic tick (WizFeel).
  */
 @Composable
 fun Snip(
@@ -60,15 +61,17 @@ fun Snip(
     lookAtSearch: Boolean = false,
     tappable: Boolean = true,
 ) {
+    // "Show mascot" OFF removes Snip everywhere: nothing is drawn, no clock runs (the composable emits nothing).
+    if (!WizSettings.showMascot) return
     val art = remember { SnipArt() }
     val pose = remember { SnipPose() }
     val driver = remember { SnipDriver() }
-    val haptics = rememberHaptics()
+    val feel = rememberWizFeel()
     val allowed = rememberMotionAllowed()
     val clock = rememberAliveClock(running = allowed, fps = 15)
-    LaunchedEffect(shotKey) { if (shotKey != 0) driver.requestShot(oneShot, shotMs) }
+    LaunchedEffect(shotKey) { if (shotKey != 0) { driver.requestShot(oneShot, shotMs); oneShot?.let { feel.emotion(it) } } }
     var m = modifier.size(size).semantics { contentDescription = "" }
-    if (tappable) m = m.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { driver.tap(); haptics.tick() }
+    if (tappable) m = m.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { driver.tap(); feel.mascotTap() }
     Canvas(m) {
         if (allowed) driver.frame(pose, clock.value, expression, action, lookAtSearch) else driver.still(pose, expression)
         art.draw(this, pose, Wiz.dark)

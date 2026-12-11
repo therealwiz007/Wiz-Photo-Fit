@@ -24,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Share
@@ -44,7 +45,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.photofit.R
 import com.wizlabs.photofit.Screen
+import com.wizlabs.photofit.ui.components.PrimaryButton
+import com.wizlabs.photofit.ui.components.groupLabel
+import com.wizlabs.photofit.ui.components.partLabel
 import com.wizlabs.photofit.data.Exporter
 import com.wizlabs.photofit.data.Part
 import com.wizlabs.photofit.data.PartKind
@@ -67,29 +73,34 @@ import com.wizlabs.photofit.ui.motion.pressScale
 
 @Composable
 fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit, onBack: () -> Unit) {
-    val p = repo.find(presetId) ?: run { StubScreen("Not found", onBack); return }
+    val p = repo.find(presetId) ?: run { com.wizlabs.photofit.ui.components.EmptyState(stringResource(R.string.not_found), onBack); return }
     val ctx = LocalContext.current
     var target by rememberSaveable { mutableIntStateOf(0) }
     var camUri by rememberSaveable { mutableStateOf<String?>(null) }
+    var pairing by rememberSaveable { mutableStateOf(false) }
+    val pairOrder = remember(p) { pairOrderOf(p) }
     fun start(uri: Uri) {
         com.wizlabs.photofit.data.Recents.push(ctx, p.id)
-        Work.clearImages(); Work.preset = p; Work.partIndex = target; Work.sourceUri = uri
+        if (pairing && pairOrder != null) { Work.beginPair(p, pairOrder); target = pairOrder.first() } else { Work.endPair(); Work.clearImages(); Work.preset = p }
+        Work.partIndex = target; Work.sourceUri = uri
+        com.wizlabs.photofit.data.LastJob.save(ctx, com.wizlabs.photofit.data.LastJob(p.id, target, uri.toString(), 0f, 0f, 1f, System.currentTimeMillis()))
         open(Screen.Editor(p.id, target))
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) start(uri) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) camUri?.let { start(Uri.parse(it)) } }
+    val feel = com.wizlabs.photofit.ui.motion.rememberWizFeel()
 
     // Live-capture forms: the signature is what people actually need, so it goes first.
     val order = remember(p) { p.parts.indices.sortedBy { if (p.parts.any { it.liveCapture } && p.parts[it].kind == PartKind.PHOTO) 1 else 0 } }
 
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding()) {
-        TopBar(p.name, if (p.mine) "Your own size" else repo.groups.firstOrNull { it.id == p.group }?.label, onBack = onBack)
+        TopBar(p.name, if (p.mine) stringResource(R.string.your_own_size) else repo.groups.firstOrNull { it.id == p.group }?.let { groupLabel(it) }, onBack = onBack)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
             Row(Modifier.fillMaxWidth().enterRise(0).clip(RoundedCornerShape(14.dp)).background(Wiz.Warn.copy(alpha = 0.12f)).padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Info, null, tint = Wiz.Warn)
                 Spacer(Modifier.width(10.dp))
-                Text("Sizes change every year. Check your latest notification and edit the size if it is different.",
+                Text(stringResource(R.string.sizes_change),
                     color = Wiz.Text, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(8.dp))
@@ -98,32 +109,40 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                 Text(confidenceLabel(p.confidence), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             }
             Spacer(Modifier.height(10.dp))
-            SectionLabel("Tap what you need")
+            if (pairOrder != null) {
+                // The main action: photo and signature in one flow (the single-part cards below stay as secondary).
+                PrimaryButton(stringResource(R.string.make_both), {
+                    feel.tap(); pairing = true; target = pairOrder.first(); picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }, Modifier.fillMaxWidth().enterRise(2), icon = Icons.Default.Check)
+                Text(stringResource(R.string.make_both_sub), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 4.dp, top = 6.dp))
+                Spacer(Modifier.height(12.dp))
+            }
+            SectionLabel(stringResource(if (pairOrder != null) R.string.or_one_part else R.string.tap_what_you_need))
             order.forEachIndexed { i, idx ->
                 PartCard(p.parts[idx], Modifier.enterRise(2 + i), onPick = {
-                    target = idx; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    target = idx; pairing = false; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 }, onCamera = {
-                    target = idx; val u = Exporter.cameraUri(ctx); camUri = u.toString(); camera.launch(u)
+                    target = idx; pairing = false; val u = Exporter.cameraUri(ctx); camUri = u.toString(); camera.launch(u)
                 })
                 Spacer(Modifier.height(12.dp))
             }
             p.remarks?.let {
-                SectionLabel("Notes")
+                SectionLabel(stringResource(R.string.notes))
                 Text(it, color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(12.dp))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                GhostButton(if (p.mine) "Edit size" else "Copy and edit", {
+                GhostButton(stringResource(if (p.mine) R.string.edit_size else R.string.copy_edit), {
                     open(if (p.mine) Screen.Builder(editId = p.id) else Screen.Builder(copyFrom = p.id))
                 }, Modifier.weight(1f), icon = Icons.Default.Edit)
-                GhostButton("Share size", {
+                GhostButton(stringResource(R.string.share_size), {
                     val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, com.wizlabs.photofit.data.ShareCode.shareText(p)) }
-                    ctx.startActivity(Intent.createChooser(send, "Share size"))
+                    ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.share_size)))
                 }, Modifier.weight(1f), icon = Icons.Default.Share)
             }
             if (p.sources.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                SectionLabel("Sources (public notices)")
+                SectionLabel(stringResource(R.string.sources))
                 p.sources.forEach { s ->
                     Text(s.removePrefix("https://").removePrefix("www.").substringBefore('?').take(70), color = Wiz.Muted,
                         style = MaterialTheme.typography.bodySmall,
@@ -145,7 +164,7 @@ private fun PartCard(part: Part, modifier: Modifier, onPick: () -> Unit, onCamer
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (part.kind == PartKind.SIGNATURE || part.kind == PartKind.PARENT_SIGNATURE || part.kind == PartKind.DECLARATION) GlyphSign(Wiz.AccentInk) else GlyphExam(Wiz.AccentInk, size = 26.dp)
                 Spacer(Modifier.width(12.dp))
-                Text(part.label, color = Wiz.Text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text(partLabel(part), color = Wiz.Text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 Text(SpecText.kb(part), color = Wiz.AccentInk, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(6.dp))
@@ -156,17 +175,17 @@ private fun PartCard(part: Part, modifier: Modifier, onPick: () -> Unit, onCamer
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Warning, null, tint = Wiz.Warn)
                     Spacer(Modifier.width(6.dp))
-                    Text("This form now takes your photo live with the camera. You may only need the signature.",
+                    Text(stringResource(R.string.live_capture_note),
                         color = Wiz.Warn, style = MaterialTheme.typography.bodySmall)
                 }
             }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Pill("Pick from gallery", Wiz.AccentInk)
-                Text("or", color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
+                Pill(stringResource(R.string.pick_gallery), Wiz.AccentInk)
+                Text(stringResource(R.string.or_word), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
                 Row(Modifier.heightIn(min = 32.dp).clip(RoundedCornerShape(50)).border(1.dp, Wiz.Line, RoundedCornerShape(50))
                     .clickable(onClick = onCamera).padding(horizontal = 12.dp, vertical = 6.dp)) {
-                    Text("Take photo", color = Wiz.Text, style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.take_photo), color = Wiz.Text, style = MaterialTheme.typography.labelMedium)
                 }
             }
         }

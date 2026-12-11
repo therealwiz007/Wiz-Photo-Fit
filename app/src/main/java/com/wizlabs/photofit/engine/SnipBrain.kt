@@ -24,6 +24,12 @@ sealed interface SnipEvent {
     data object Saved : SnipEvent
     data object SavedEmpty : SnipEvent
     data class Clock(val hour: Int) : SnipEvent
+    /** Photo + signature both saved and both pass: the peak moment (handoff 1.4.0 §13). */
+    data class PairSaved(val exam: String) : SnipEvent
+    /** A part failed a check and one tap can fix it. */
+    data object PairAlmost : SnipEvent
+    data object SizeFixOpened : SnipEvent
+    data object ResumeOffer : SnipEvent
 }
 
 /**
@@ -55,6 +61,10 @@ object SnipBrain {
             if (e.failed == 1) "1 check needs a fix. Easy to sort." else "${e.failed} checks need a fix. Easy to sort.")
         SnipEvent.Saved -> SnipMood(SnipExpression.HAPPY, SnipAction.NONE, "Saved.", SnipExpression.EXCITED, 600)
         SnipEvent.SavedEmpty -> SnipMood(SnipExpression.SLEEPY, SnipAction.NONE, "Saved photos appear here.")
+        is SnipEvent.PairSaved -> SnipMood(SnipExpression.PROUD, SnipAction.FLOURISH, PeakLine.build("Fits %s. You're ready to upload.", e.exam), SnipExpression.EXCITED, 600)
+        SnipEvent.PairAlmost -> SnipMood(SnipExpression.WORRIED, SnipAction.NONE, "Almost. One tap fixes it.")
+        SnipEvent.SizeFixOpened -> SnipMood(SnipExpression.CURIOUS, SnipAction.LOOK_SIDE, "Tell me what the portal asked for.")
+        SnipEvent.ResumeOffer -> SnipMood(SnipExpression.HAPPY, SnipAction.WAVE, "Pick up where you left off?")
         is SnipEvent.Clock -> if (isLateNight(e.hour)) SnipMood(SnipExpression.SLEEPY, SnipAction.NONE, "Late night? Take your time.")
             else SnipMood(SnipExpression.HAPPY, SnipAction.NONE, "")
     }
@@ -70,4 +80,17 @@ object SnipBrain {
     fun blinkGap(r: Float): Float = 3f + 2f * r.coerceIn(0f, 1f)
     /** Seconds until the next idle beat, 8-15 s. */
     fun beatGap(r: Float): Float = 8f + 7f * r.coerceIn(0f, 1f)
+}
+
+/** The peak-moment line, kept to the PLAN §7 limit of 60 characters by shortening a long exam name. */
+object PeakLine {
+    const val MAX = 60
+
+    /** [template] holds one `%s` (a translated "Fits %s. You're ready to upload."). */
+    fun build(template: String, exam: String, max: Int = MAX): String {
+        val fixed = template.length - 2
+        val room = (max - fixed).coerceAtLeast(4)
+        val name = if (exam.length <= room) exam else exam.take(room - 1).trimEnd() + "\u2026"
+        return template.replace("%s", name)
+    }
 }

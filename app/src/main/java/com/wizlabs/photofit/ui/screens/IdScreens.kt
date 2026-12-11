@@ -1,5 +1,7 @@
 package com.wizlabs.photofit.ui.screens
 
+import com.wizlabs.photofit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -63,7 +65,7 @@ import com.wizlabs.photofit.ui.components.Wiz
 import com.wizlabs.photofit.ui.components.WizCard
 import com.wizlabs.photofit.ui.motion.enterRise
 import com.wizlabs.photofit.ui.motion.pressScale
-import com.wizlabs.photofit.ui.motion.rememberHaptics
+import com.wizlabs.photofit.ui.motion.rememberWizFeel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -71,7 +73,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun IdListScreen(open: (Screen) -> Unit, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding()) {
-        TopBar("ID / Passport", "Pick a size, then print many on one sheet", onBack = onBack)
+        TopBar(stringResource(R.string.id_title), stringResource(R.string.id_sub), onBack = onBack)
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(IdPresets.all, key = { it.id }) { p ->
                 val src = remember { MutableInteractionSource() }
@@ -83,16 +85,16 @@ fun IdListScreen(open: (Screen) -> Unit, onBack: () -> Unit) {
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(p.name, color = Wiz.Text, style = MaterialTheme.typography.titleMedium)
-                        Text(SpecText.px(part) + " at ${part.size.dpi} dpi · " + part.background.name.lowercase().replace("light", "light blue") + " background",
+                        Text(stringResource(R.string.id_spec, SpecText.px(part), part.size.dpi, stringResource(when (part.background) { com.wizlabs.photofit.data.Bg.WHITE -> R.string.id_bg_white; com.wizlabs.photofit.data.Bg.LIGHT -> R.string.id_bg_light; else -> R.string.id_bg_any })),
                             color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
             item {
                 Spacer(Modifier.height(6.dp))
-                GhostButton("Other size (mm)", { open(Screen.Builder()) }, Modifier.fillMaxWidth(), icon = Icons.Default.Add)
+                GhostButton(stringResource(R.string.other_size_mm), { open(Screen.Builder()) }, Modifier.fillMaxWidth(), icon = Icons.Default.Add)
                 Spacer(Modifier.height(8.dp))
-                Text("Not an official tool. Embassies and passport offices change their rules: check them before printing.",
+                Text(stringResource(R.string.not_official),
                     color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -103,9 +105,9 @@ fun IdListScreen(open: (Screen) -> Unit, onBack: () -> Unit) {
 fun PrintSheetScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    val haptics = rememberHaptics()
+    val feel = rememberWizFeel()
     val tile = Work.rendered; val part = Work.part
-    if (tile == null || part == null) { StubScreen("Nothing to print", onBack); return }
+    if (tile == null || part == null) { com.wizlabs.photofit.ui.components.EmptyState(stringResource(R.string.nothing_to_print), onBack); return }
     val ph = part.size.phys ?: (Units.fromPx(tile.width, com.wizlabs.photofit.data.LenUnit.MM, part.size.dpi) to Units.fromPx(tile.height, com.wizlabs.photofit.data.LenUnit.MM, part.size.dpi))
     val wMm = if (part.size.unit == com.wizlabs.photofit.data.LenUnit.MM) ph.first else Units.fromPx(tile.width, com.wizlabs.photofit.data.LenUnit.MM, part.size.dpi)
     val hMm = if (part.size.unit == com.wizlabs.photofit.data.LenUnit.MM) ph.second else Units.fromPx(tile.height, com.wizlabs.photofit.data.LenUnit.MM, part.size.dpi)
@@ -124,18 +126,18 @@ fun PrintSheetScreen(onBack: () -> Unit) {
         }
     }
     Column(Modifier.fillMaxSize().background(Wiz.Bg).navigationBarsPadding()) {
-        TopBar("Print sheet", "${Units.fmt(wMm)} × ${Units.fmt(hMm)} mm photos", onBack = onBack)
+        TopBar(stringResource(R.string.print_sheet), stringResource(R.string.mm_photos, Units.fmt(wMm), Units.fmt(hMm)), onBack = onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val pv = preview
             val sheetMod = Modifier.fillMaxWidth(if (paper == PrintSheet.Paper.A4) 0.7f else 0.6f).aspectRatio(paper.wMm / paper.hMm).clip(RoundedCornerShape(6.dp))
             if (pv != null) Image(pv, null, sheetMod.enterRise(0))
             else androidx.compose.foundation.layout.Box(sheetMod.background(Wiz.PanelHi).then(with(com.wizlabs.photofit.ui.components.Loading) { Modifier.shim() }), contentAlignment = Alignment.Center) {
-                Text("Laying out ${copies} photos…", color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.laying_out, copies), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             }
             Spacer(Modifier.height(12.dp))
-            SectionLabel("Paper")
+            SectionLabel(stringResource(R.string.paper))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { PrintSheet.Paper.entries.forEach { Chip(it.label, paper == it) { paper = it } } }
-            SectionLabel("Copies (max ${layout.count})")
+            SectionLabel(stringResource(R.string.copies_max, layout.count))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 GhostButton("−", { copies = (copies - 1).coerceAtLeast(1) })
                 Text("$copies", color = Wiz.Text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -143,15 +145,15 @@ fun PrintSheetScreen(onBack: () -> Unit) {
             }
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Cut lines", color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.cut_lines), color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 Switch(cut, { cut = it }, colors = SwitchDefaults.colors(checkedTrackColor = Wiz.Accent, checkedThumbColor = Wiz.OnAccent))
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("PDF (prints at exact size)", color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.pdf_exact), color = Wiz.Text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 Switch(pdf, { pdf = it }, colors = SwitchDefaults.colors(checkedTrackColor = Wiz.Accent, checkedThumbColor = Wiz.OnAccent))
             }
             Spacer(Modifier.height(8.dp))
-            Text("Print at 100 % / \"actual size\" (no fit to page) so each photo is exactly ${Units.fmt(wMm)} × ${Units.fmt(hMm)} mm.", color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.print_note, Units.fmt(wMm), Units.fmt(hMm)), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(16.dp))
         }
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -160,9 +162,9 @@ fun PrintSheetScreen(onBack: () -> Unit) {
             suspend fun make(): ByteArray = withContext(Dispatchers.Default) {
                 if (pdf) PrintSheet.renderPdf(paper, layout, tile, copies, cut) else PrintSheet.renderJpeg(layout, tile, copies, cut)
             }
-            PrimaryButton("Save", { scope.launch { val b = make(); bytes = b
-                if (Exporter.canAutoSave() && Exporter.save(ctx, b, name, fmt) != null) haptics.confirm() } }, Modifier.weight(1f), icon = Icons.Default.Check)
-            GhostButton("Share / print", { scope.launch { val b = make(); ctx.startActivity(Exporter.shareIntent(ctx, b, name, fmt)) } }, Modifier.weight(1f), icon = Icons.Default.Share)
+            PrimaryButton(stringResource(R.string.save), { scope.launch { val b = make(); bytes = b
+                if (Exporter.canAutoSave() && Exporter.save(ctx, b, name, fmt) != null) feel.confirm() } }, Modifier.weight(1f), icon = Icons.Default.Check)
+            GhostButton(stringResource(R.string.share_print), { scope.launch { val b = make(); ctx.startActivity(Exporter.shareIntent(ctx, b, name, fmt)) } }, Modifier.weight(1f), icon = Icons.Default.Share)
         }
     }
 }

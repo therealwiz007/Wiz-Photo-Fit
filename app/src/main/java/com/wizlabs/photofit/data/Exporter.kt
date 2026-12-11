@@ -50,8 +50,35 @@ object Exporter {
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        return Intent.createChooser(send, "Share $name")
+        return Intent.createChooser(send, com.wizlabs.photofit.ui.components.S.t(com.wizlabs.photofit.R.string.share_title, name))
     }
+
+    /** Several files in one share (photo + signature): ACTION_SEND_MULTIPLE through the same FileProvider. */
+    fun shareManyIntent(ctx: Context, files: List<Triple<ByteArray, String, ImgFormat>>): Intent {
+        val dir = File(ctx.cacheDir, "share").apply { mkdirs() }
+        dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 3_600_000 }?.forEach { it.delete() }
+        val uris = ArrayList<Uri>()
+        for ((bytes, name, _) in files) {
+            val f = File(dir, name).apply { writeBytes(bytes) }
+            uris += FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
+        }
+        val send = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+            type = shareMime(files.map { it.third })
+            putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        return Intent.createChooser(send, com.wizlabs.photofit.ui.components.S.t(com.wizlabs.photofit.R.string.share_title, files.joinToString(" + ") { it.second.substringBefore('_') }))
+    }
+
+    /** One mime type for a multi-share: the common one, else a wildcard image type. */
+    fun shareMime(fmts: List<ImgFormat>): String = fmts.map { it.mime }.distinct().singleOrNull() ?: "image/*"
+
+    /** Android 8-9 save path for "Save both": creates a file inside a folder the user picked once (no storage permission). */
+    fun saveToTree(ctx: Context, tree: Uri, bytes: ByteArray, name: String, fmt: ImgFormat): Uri? = runCatching {
+        val parent = android.provider.DocumentsContract.buildDocumentUriUsingTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree))
+        val doc = android.provider.DocumentsContract.createDocument(ctx.contentResolver, parent, fmt.mime, name) ?: return null
+        if (writeTo(ctx, doc, bytes)) doc else null
+    }.getOrNull()
 
     /** A fresh FileProvider uri for the system camera app to write into (no CAMERA permission needed). */
     fun cameraUri(ctx: Context): Uri {

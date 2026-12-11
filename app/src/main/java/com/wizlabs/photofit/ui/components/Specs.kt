@@ -13,22 +13,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wizlabs.photofit.R
 import com.wizlabs.photofit.data.Confidence
 import com.wizlabs.photofit.data.Part
 import com.wizlabs.photofit.engine.Units
 
 object SpecText {
-    fun px(p: Part): String { val t = p.size.targetPx(); return "${t.w} × ${t.h} px" }
+    fun px(p: Part): String { val t = p.size.targetPx(); return S.t(R.string.spec_px, t.w, t.h) }
     fun phys(p: Part): String? {
         val ph = p.size.phys ?: return null
-        return "${Units.fmt(ph.first)} × ${Units.fmt(ph.second)} ${p.size.unit.label}"
+        return "${Units.fmt(ph.first)} × ${Units.fmt(ph.second)} ${p.size.unit.label}"   // unit names (px, cm, mm, inch) stay as written
     }
-    fun kb(p: Part): String = when {
-        p.kbMin != null && p.kbMax != null -> "${p.kbMin}–${p.kbMax} KB"
-        p.kbMax != null -> "up to ${p.kbMax} KB"
-        p.kbMin != null -> "at least ${p.kbMin} KB"
-        else -> "any KB"
-    }
+    fun kb(p: Part): String = kbRange(p.kbMin, p.kbMax)
     fun line(p: Part): String = listOfNotNull(px(p), phys(p), kb(p), p.format.ext.uppercase()).joinToString("  ·  ")
 }
 
@@ -48,11 +44,4 @@ fun InitialBadge(name: String, modifier: Modifier = Modifier) {
 fun ConfidenceDot(c: Confidence, modifier: Modifier = Modifier) {
     val col = when (c) { Confidence.HIGH -> Wiz.Good; Confidence.MEDIUM -> Wiz.Accent; Confidence.LOW -> Wiz.Warn; Confidence.USER -> Wiz.Muted }
     Box(modifier.size(8.dp).clip(CircleShape).background(col))
-}
-
-fun confidenceLabel(c: Confidence) = when (c) {
-    Confidence.HIGH -> "Checked in several sources"
-    Confidence.MEDIUM -> "Mostly confirmed"
-    Confidence.LOW -> "Sources differ: double-check"
-    Confidence.USER -> "Your own size"
 }
