@@ -1,12 +1,16 @@
-Resize exam photo and signature to exact KB and pixels for SSC, UPSC, NEET, JEE and bank forms. Passport size photo maker with print sheet. Compress photo to 50 KB.
+Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
 
 Wiz Photo Fit is a photo resizer and signature resizer for online forms. Pick your exam, pick a photo, crop with guides, and get a file that fits the limit, like a 20-50 KB photo and a 10-20 KB signature. A pass/fail check tells you if size, KB and format are right before you save. Snip, a small helper, reacts as you search and check.
 
-★ HOW IT WORKS
-1. Search your exam: SSC, UPSC, NEET, JEE, IBPS, railway, PAN or passport.
-2. Pick a photo from your gallery or take one with the camera.
-3. Crop with guides. The app finds the quality that lands inside the KB range.
-4. Check pass/fail, compare before and after, then save or share as JPG, PNG or PDF.
+★ PHOTO + SIGNATURE TOGETHER
+• Make the photo and the signature for an exam in one go, then see both checked before you save
+• Add a name and date strip on the photo for forms that ask for it
+• Home screen shortcuts for exams, Compress and Fix a size error
+
+★ FIX A SIZE ERROR
+• The portal said "photo must be 20-50 KB, 200 x 230 px"? Type those numbers and tap Make it fit
+• Works for a photo or a signature, in px, cm or mm, as JPG or PNG
+• Save the numbers as your own preset
 
 ★ EXAM PHOTO & SIGNATURE RESIZER (35 EXAM SIZES)
 • Ready sizes for government jobs, bank exams, entrance tests and school forms

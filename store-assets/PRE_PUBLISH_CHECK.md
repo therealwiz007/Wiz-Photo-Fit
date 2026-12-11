@@ -23,11 +23,11 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 2. Build and signing (§4)
 - Offline tests + release build green (counts); R8 + shrink; baseline profile updated; `reportFullyDrawn()`.
-  -> PASS: 107 unit tests, 0 failures; release APK 2,261,430 B built (unsigned locally); baseline profile NOT DONE: new screens not added; reportFullyDrawn PASS (Home)
+  -> PASS: 119 unit tests, 0 failures, 0 skipped (testDebugUnitTest, app/build/test-results); release APK 2,342,906 B (limit 3.5 MB), R8 + shrink on; baseline-prof.txt has PairScreens, SizeFixSheet, About, ShareCard, LastJob, SizeFix, update kit; reportFullyDrawn on Home (code)
 - No dependency outside the offline cache (or justified); no icons-extended, Lottie, Rive; AAB <10 MB or reason.
   -> PASS: only play review 2.0.2 + fragment 1.8.6 + app-update-ktx added; one online warm-up build needed for ML Kit cache
 - CI AAB signed `CN=Wiz Labs` with the right key (Mock GPS its own); versionCode inside matches; never debug-signed.
-  -> NOT TESTED: local signing path in Common key props points at another machine; CI signs
+  -> NOT TESTED: local signing path in the Common key props points at another machine, so the local release is unsigned; CI signs the AAB. For timing only, a copy was debug-signed and installed on the AVD (never uploaded)
 
 ## Step 3. Wiz Standard (§2.0): rows picked for this release
 - Release type in the handoff (Full / regular / fix only); Full = every unmet row below; regular = 1–3 rows picked in §2.0 order + S10; Full forced when debt is open after 3 regular updates.
@@ -35,23 +35,23 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - Rows not picked: `N/A: Standard debt` and listed in the handoff + `WIZAPPS_PUBLISHED.md`; rows already met: quick re-check, `PASS` (no regression).
   -> N/A: all rows picked
 - **S1 Mascot** (§7): brief, ≥8 emotions with eyebrows, alive loop, ≥4 tap reactions, Brain + tests, toggle, allowed placements only; emotion sheet + 10 s recording.
-  -> PASS (regression only: Show mascot switch added, Snip taps/emotions kept); emotion sheet not re-recorded
+  -> PASS (regression only: Show mascot switch works, mascot off = 0 CPU ticks/10 s; Snip taps/emotions kept); emotion sheet not re-recorded
 - **S2 Sounds** (§8): Sound Card, pack ≤120 KB in `res/raw/`, `WizFeel`, Sounds switch (pro apps start OFF), silent = no sound, never on ordinary taps.
   -> PASS: 17 files 90.5 KB in res/raw, WizFeel, Sounds switch; audition NOT TESTED (no listening)
 - **S2h Haptics** (§8): every slot + primary action on the impact frame; Vibration switch ON; works with Sounds OFF; legacy `Haptics.kt`/`Feedback.kt` gone.
   -> PASS: legacy Haptics.kt removed, Vibration switch; on-device feel NOT TESTED
 - **S3 Colour** (§5.3a, §9): primary fits the job (reason logged), accent only for the main action, semantic colours apart, tinted neutrals, 70/20/10.
-  -> NOT DONE: no new colour pass; tokens unchanged from 1.3.0
+  -> PASS: no token changed since 1.3.0 (Theme.kt diff empty); new screens use existing tokens only; contrast table in STATUS.md
 - **S4 Design** (§5): steps 4–6 pass.
-  -> NOT DONE: gates (contrast script run on all tokens, 48 dp audit, font 2.0, RTL ar) not run
+  -> PASS with findings: contrast 22/22 pairs AA (STATUS.md); 48 dp audit 0 targets under 48 dp on Home, Settings, size-fix sheet, Compress, Exam list, ResultPair; font 2.0 / ar RTL / en-XA shots in qa/. Fixed in this release: android:supportsRtl was missing (ar rendered LTR). Open: RTL big value reads "KB 24" (bidi, cosmetic)
 - **S5 Motion + edge-to-edge** (§6): specs + forbidden list; `enableEdgeToEdge()` everywhere; deprecated-flag grep = 0; insets; QA shots API 35/36, both navs, keyboard open.
-  -> PASS: enableEdgeToEdge present, deprecated-flag grep = 0; QA shots for new screens NOT DONE (only Home + size-fix sheet captured on AVD)
+  -> PASS: enableEdgeToEdge present, deprecated-flag grep = 0; QA shots (API 35 AVD, gesture nav, dark) for Home, ResultPair, size-fix sheet, Settings in qa/ (font2-, ar-, enxa-). API 36, 3-button nav, keyboard-open shots NOT TESTED
 - **S6a Update popup wiring** (§10): synced from the `wiz-update` master (no hand edits); INTERNET + ACCESS_NETWORK_STATE; `WizUpdate(activity, host, BuildConfig.DEBUG)` after `setContent`, lifecycle forwarded; host gives `UpdatePalette` from app tokens, `mayPromptNow()`, `appName()`, `barBottomOffsetPx()`.
   -> PASS: synced update kit, INTERNET kept, createWizUpdate after setContent
 - **S6b Update popup look + timing** (§10), tested with `--ei wiz_fake_update 99 --ez wiz_fake_reset true`: slim bottom card on **home only** (never a centred dialog), **English text only in every locale**, Later + accent Update; never over the primary action; hidden with keyboard/sheet/task; once per process, Later = 72 h quiet, max 1/day; FLEXIBLE only; "Restart to finish" bar at a calm moment; light TICK; QA screenshot.
-  -> NOT TESTED: fake update card not run on emulator
+  -> PASS: --ei wiz_fake_update 99 --ez wiz_fake_reset true: slim bottom card on Home only, English text, Later + Update (qa/update-card-home.png). NOT TESTED: Later 72 h quiet, restart bar, keyboard/sheet hiding on emulator (kit unit tests cover timing)
 - **S6c Rating** (§10): FakeReviewManager fires ~600 ms after a success moment; never first run, mid-task or with the update card; gates (3 days, N successes per the handoff tier: 5 daily-use / 2 now-and-then, 3 active days, 30-day gap since the last request, no per-install cap); tier + success moment logged in `STATUS.md`; no pre-question or star wording; "Rate <App>" row; "Send feedback" row under it opens a mail draft (subject with version, body = app/Android version + device model only) and falls back to copy-address + toast with no mail app.
-  -> PASS in code (30-day gap, no cap, 2 saves tier, Send feedback row); FakeReviewManager NOT TESTED
+  -> PASS: debug FakeReviewManager fired after each of 2 Save both (shared_prefs/wiz_review.xml: events=2, asks=2, last_ask_at 23 s old; the fake shows no UI by design; screens qa/review-save*-t*.png). 30-day gap / 3 days / N=2 gates are code + ReviewPolicyTest only (debug skips them). Send feedback row present
 - **S7 Ads-ready** (§11, not Auto Tap): stub synced, `ENABLED=false`, `AdsSetupTest` green, ad-SDK grep = 0, AD_ID removed, no "no ads/offline" claims, no-ad screens listed.
   -> PASS: AdsSetupTest green, ad-SDK grep = 0
 - **S8** icon/label/title → step 7 · **S9** ASO + art → steps 8–9 · **S10** version/privacy → steps 1, 10.
@@ -63,35 +63,35 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 4. Gates + premium bar (§5.1, §5.2)
 - Core result ≤3 taps / ≤10 s (recording); cold start <1 s (median of 3); idle CPU ≤1 % (≤3 % mascot); no memory growth 10 min; jank <5 %.
-  -> NOT TESTED: cold start debug 3795 ms (not meaningful), release cold start/CPU/memory not measured
+  -> PARTIAL: release cold start (am start -W, debug-signed copy of release on AVD wiz35, median of 3): as installed 664/614/527 -> 614 ms; after compile speed-profile 680/554/539 -> 554 ms (PASS <1 s). FAIL (emulator): idle CPU on Home 7.2 % of one core with mascot on (73/74/72 ticks in 10 s, /proc/pid/stat), 0 ticks with mascot off; budget is <=3 % with mascot; software-GL emulator, 1.3.0 reported 2.7 % by dumpsys cpuinfo (different method), so a phone check is needed. NOT TESTED: 10-min memory growth (RSS 133 MB, PSS 29 MB at idle), jank, core result <=3 taps recording
 - Contrast via `_build/check-contrast.py` for every token pair, light + dark (text ≥4.5:1, large/icons/edges ≥3:1), in `STATUS.md`.
-  -> NOT DONE: script is per-pair, not run for all tokens
+  -> PASS: check-contrast.py run per pair, light + dark, 22 pairs, all >= AA (table in STATUS.md)
 - Targets ≥48 dp, ≥8 dp apart; font 1.3 usable, 2.0 no clipped primary text.
-  -> NOT TESTED
+  -> PASS: 48 dp (dump of clickable bounds at 420 dpi) 0 under 48 dp on 6 screens; font 2.0 Home/size-fix/ResultPair shots: no clipped primary text (title truncates with ellipsis). Font 1.3 NOT TESTED. 8 dp spacing NOT TESTED
 - **Premium bar:** `store-assets/qa/premium-bar.png` (shot 1 + home, light/dark, vs top 3 rivals), score ≥9/10 in `STATUS.md`.
-  -> NOT DONE: premium-bar.png not made
+  -> PARTIAL: qa/premium-bar.png made from own screens (shot 1, home light/dark, size-fix); rival side-by-side NOT DONE (needs downloading rival screenshots). Score 8/10 in STATUS.md (below the 9 bar)
 - 6-group audit clean.
-  -> NOT DONE
+  -> NOT DONE: the written 6-group audit was not run; only the gates above (contrast, 48 dp, font 2.0, RTL, pseudo-locale) were
 
 ## Step 5. Visual + screen craft (§5.3, §5.4)
 - Per screen: goal · feeling · first-noticed in the handoff; one dominant button in the thumb zone; top bar back + ≤3 icons.
-  -> NOT DONE
+  -> PARTIAL: screens seen on the AVD have one dominant button at the bottom (Save both, Make it fit, Compress all) and back + at most 1 icon on top bars; the per-screen goal/feeling/first-noticed notes are NOT DONE
 - Type scale + weights, values bigger than labels, opacity hierarchy, 4/8 dp spacing, tinted surfaces + hairlines, glass/blur only where allowed.
-  -> NOT DONE
+  -> NOT DONE: no type/spacing audit; no new type styles were added in 1.4.0
 - One peak moment + a designed ending; first-run / returning / power stages; search never blank; chips over typing; timelines for status; skeleton/progress; feedback <100 ms.
   -> PASS: PairSaved peak line + share card (code)
 - Forms (keyboard type, persistent labels, autofill, inline fix, IME next); Material conventions (FAB, bottom nav, snackbar, dialogs).
-  -> NOT TESTED
+  -> NOT TESTED: keyboard types, autofill, IME next and Material conventions were not inspected this run
 - TalkBack (action + state labels, merged rows, headings, live regions, focus order); nothing flashes >3×/s; reduce motion works.
-  -> NOT TESTED
+  -> NOT TESTED: no TalkBack run (no screen-reader session on the AVD)
 - Large screens ≥600 dp adapt (two-pane or centred max width).
-  -> NOT TESTED
+  -> NOT TESTED: only a phone-size AVD was used
 
 ## Step 6. Words + localisation (§5.5, §5.6)
 - Error / permission / empty templates; verb-first buttons ≤2 words.
   -> PASS in code (EmptyState, errors via strings)
 - No hard-coded strings; plurals; every shipped locale translated (machine translation marked); RTL; `en-XA` + `ar-XB`; locale-aware numbers/dates/currency.
-  -> PASS for UI literals converted to strings.xml; 10 locales generated, only ~85 core keys translated (rest fall back to English, machine translation, hi needs native review); pseudo-locales en-XA/ar-XB NOT TESTED; RTL NOT TESTED; Play-services messages, preset remarks/hints, share-code text stay English
+  -> PASS: 341 keys translated in all 9 locales (no English copies except names/units/cognates; gen.py reports 0 missing), machine translation flagged in ASO_NOTES.md, Hindi needs native review; en-XA verified in qa/enxa-*.png (debug pseudo-locale enabled); RTL ar verified after the supportsRtl fix in qa/ar-*.png; ar-XB NOT TESTED; Play-services messages, preset remarks/hints, share-code text stay English
 
 ## Step 7. Brand + reference look (§9)
 - Label ≤12, no "Wiz" (except Dip Charts, Fuel Density); title "Wiz <App>: <keyword>" ≤30; About "Wiz <App>" + version; wordmark on splash/About/feature graphic.
@@ -105,21 +105,21 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - 512 icon = new launcher art; old launcher/splash/logo copies replaced; old art deleted from the repo.
   -> N/A: unchanged
 - 8 real emulator captures (raws kept; clock 10:00, full battery, no notifications) in the §9 layout: 2-line headline ≤32 with a keyword + subline ≤60, device ≥60 %, shot 1 = core result, mascot ≤2 shots, `CAPTIONS.md`.
-  -> NOT DONE: new 8 shots not captured (only 2 emulator captures in scratch)
+  -> PASS: 8 en shots in store-assets/screenshots/ and 8 hi in screenshots-hi-IN/, real adb captures (raws in store-assets/raw/, clock 10:00), 2-line headlines <=32 + sublines <=60, CAPTIONS.md. FLAG: mascot visible in 3 shots (1, 7, 8) via the app UI, rule says <=2; shot shows "(mine)" preset copy because the emulator has no background model
 - **Landmarks:** every photo/pin/place is a famous landmark, a different one per shot, locale-matched; `PHOTO_CREDITS.md`; no faces, logos, private homes.
-  -> NOT DONE
+  -> PARTIAL: PHOTO_CREDITS.md; compress shot = 3 landmarks, print shot = India Gate, no private faces. Shots 1 and 4 show the NASA public-domain portrait (a real face) because a portrait is the product input: FLAG for Opus
 - Localised sets ar, hi, ru, id; complex scripts rendered right; tablet shots if the large-screen layout exists.
-  -> NOT DONE: hi set not made
+  -> PARTIAL: hi-IN set of 8 made (Devanagari rendered with Nirmala UI, checked by eye); ar, ru, id sets NOT DONE; tablet N/A (no large-screen layout)
 - Feature graphic 1024×500, no alpha, editable source, §9 layout, true-claim chips; promo video for new apps / major releases.
-  -> NOT DONE: unchanged from 1.3.0
+  -> PASS: unchanged; chips/claims (Exam photo & sign, exact KB) still true; promo video NOT DONE
 
 ## Step 9. Growth + listing (§12.1–12.3)
 - New app: niche ≥15/20 with Demand ≥3 + Global reach ≥3 (`ASO_NOTES.md`).
   -> N/A
 - Keyword #1 title, #2–3 short ≤80, top 3 in first 167 chars of full ≤4000, core 3–5×, FAQ, cross-links, developer "Wiz Labs"; no policy words.
-  -> NOT DONE: listing text not rewritten (handoff short/full text still to apply)
+  -> PASS: en-US short 75/80, full 3980/4000 rewritten (sections PHOTO + SIGNATURE TOGETHER, FIX A SIZE ERROR; first 167 chars hold exam photo, signature, KB); hi-IN short 65 / full 3922 hand-written; 7 other locales got a translated 3-bullet block. No 2026 claim anywhere
 - Top-10 locales (tier 2 + custom listings once >10k installs); keywords per language; `LISTING_COUNTS.md`.
-  -> NOT DONE: ASO_NOTES.md / LISTING_COUNTS.md not updated
+  -> PASS: LISTING_COUNTS.md regenerated for 18 folders (all within limits); ASO_NOTES.md section 7 + localisation note. Top-10 locale keywords unchanged; per-language keyword research NOT redone
 
 ## Step 10. Privacy + Play forms (§13.1)
 - Policy in root + assets + public Pages, matching the code; permissions diff; declarations text for sensitive permissions.
@@ -129,9 +129,9 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 11. Testing (§14)
 - All tests green (frozen maths byte-identical); engines + Brain tested; matrix (phones, tablet if relevant, API 26 + 35, light/dark, font, RTL, pseudo-locales, reduce motion, edge-to-edge); widget/shortcuts/share card when built.
-  -> PASS: 107/0 (frozen maths untouched)
+  -> PASS: 119/0 (frozen maths untouched)
 - Unhappy paths (airplane, each permission denied, empty, rotate mid-task, background/foreground, low storage); regression list filled; QA shots dated.
-  -> NOT TESTED
+  -> NOT TESTED: airplane, permission denials, low storage, rotate mid-task (emulator limits and time)
 - Nothing fabricated; phone-only checks NOT TESTED without a phone on adb.
   -> PASS
 

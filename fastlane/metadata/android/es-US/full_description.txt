@@ -24,6 +24,11 @@ Wiz Photo Fit tiene tres herramientas en una app: foto pasaporte e ID con hoja d
 • Limpiador de firma: papel más blanco y tinta más oscura
 • Tamaño propio en px, cm, mm o pulgadas, con DPI y rango de KB, que puedes compartir con un código
 
+★ FOTO Y FIRMA JUNTAS
+• Crea la foto y la firma de un examen en un solo paso y comprueba ambas antes de guardar
+• Corrige un error de tamaño: escribe los KB y píxeles que pidió el portal
+• Franja con nombre y fecha en la foto para los formularios que la piden
+
 ★ PRIVADA Y LIGERA
 • Sin cuenta. Tus fotos se procesan en tu móvil y la app no las sube
 • Usa el selector de fotos y la cámara de Android, sin permiso de almacenamiento ni cámara

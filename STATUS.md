@@ -1,18 +1,29 @@
 # Wiz Photo Fit - STATUS (branch feat/photo-fit-1.4.0, 1.4.0 (5))
 
-## 1.4.0 (5) summary (Sonnet, 2026-12-11)
-Built: Make both (pair flow, ResultPair, share/save both), Fix a size error sheet, Resume last job, Share card, More Wiz apps, Settings (Sounds / Vibration / Show mascot, Rate, Send feedback, Privacy), WizFeel sound pack (17 files, 90.5 KB), Wiz Update + review kit (30-day gap, no ask cap), shortcuts (3 static + last exam), name/date strip memory, all UI strings in strings.xml + 10 locales.
-Results: 107 unit tests / 0 failures; release APK 2,261,430 B (unsigned locally, limit 3.5 MB); emulator (AVD wiz35) smoke: Home, intro, size-fix sheet via shortcut route, no crash. AVD killed.
-NOT DONE: item 6 spec refresh (official notices not reachable; secondary sites conflict, so no preset changed, `compiled` unchanged); name/date flags (no official source found, none set); item 5 flagged presets; baseline-prof additions; 8 new store shots + hi set, listing text, ASO_NOTES/LISTING_COUNTS; contrast/48 dp/font 2.0/RTL gates; premium-bar; fake update card + FakeReviewManager runs; release cold start/CPU; pseudo-locale tests. Translations cover ~85 core keys per locale, the rest fall back to English (machine translation, Hindi needs native review).
+## 1.4.0 (5) summary (Sonnet, 2026-12-11, after review round 1)
+Built: Make both (pair flow, ResultPair, share/save both), Fix a size error sheet, Resume last job, Share card, More Wiz apps, Settings (Sounds / Vibration / Show mascot, Rate, Send feedback, Privacy), WizFeel sound pack (17 files, 90.5 KB), Wiz Update + review kit (30-day gap, no ask cap), shortcuts (3 static + last exam), name/date strip memory, Compress rows now show a 48 dp thumbnail, all UI strings in strings.xml, 10 locales fully translated (341 keys x 9, machine translation).
+Fixed in review round: `android:supportsRtl="true"` was missing (ar rendered LTR); `print_note` had an unescaped percent that would have crashed when formatted; debug build now has pseudo-locales (en-XA, ar-XB) for QA.
+Results: 119 unit tests / 0 failures; release APK 2,342,906 B (unsigned locally, limit 3.5 MB); AVD wiz35 QA (font 2.0, ar RTL, en-XA, fake update card, FakeReviewManager) in store-assets/qa/. Store art: 8 en + 8 hi shots, CAPTIONS.md, PHOTO_CREDITS.md, listing rewritten, LISTING_COUNTS.md.
+NOT DONE: spec refresh (accepted by Opus; no "Updated for 2026" claim anywhere); name/date flags on presets; item 5 flagged presets; ar/ru/id screenshot sets; rival side-by-side for the premium bar; TalkBack, tablet, API 26/36 runtime, airplane/low-storage paths; ar-XB shots; phone check of idle CPU.
+
+## Gates (2026-12-11)
+- Contrast (check-contrast.py, tokens in ui/components/Theme.kt, unchanged since 1.3.0; new screens use only these): light text 12142A/F7F8FC 17.07, /FFFFFF 18.12; Muted 5A5F7D on F7F8FC 5.88, on FFFFFF 6.24, on EEF0F9 5.48; Accent 4338CA on F7F8FC 7.45, FFFFFF 7.90, OnAccent FFFFFF on 4338CA 7.90; Good 15803D 5.02, Warn C2410C 5.18, Bad DC2626 4.83 (on FFFFFF). Dark: text EEF0FF 16.65 / 15.15; Muted 9DA3C4 7.61 / 6.92 / 6.14; Accent 8B8CFF 6.55 / 5.96, OnAccent 0E1020 on 8B8CFF 6.55; Good 34D399 8.93, Warn FB923C 7.58, Bad F87171 6.20 (on 171A2E). All 22 pairs >= 4.5:1 (AA).
+- 48 dp (clickable bounds dump, 420 dpi): 0 targets under 48 dp on Home (12), Settings (9), size-fix sheet (20), Compress (2), Exam list (15), ResultPair (4).
+- Font 2.0 / ar / en-XA: store-assets/qa/{font2,ar,enxa}-{home,settings,sizefix,resultpair}.png. Font 2.0: nothing clipped except the long preset title (ellipsis). ar: mirrored after the supportsRtl fix; open cosmetic issue: the large value reads "KB 24" in RTL (needs an isolate on the number+unit). en-XA: all strings pseudo-localised, no truncation of buttons.
+- Premium bar: qa/premium-bar.png (own screens only; no rival download permission). Score 8/10: -1 for the RTL value order and the idle CPU number, -1 for no rival side-by-side.
+- Release timing (debug-signed copy of the release build, AVD wiz35 API 35, software GL): cold start `am start -W` median of 3 = 614 ms as installed (664/614/527), 554 ms after compile speed-profile (680/554/539). Idle CPU on Home 7.2 % of one core with the mascot on (73/74/72 ticks per 10 s from /proc/pid/stat), 0 ticks with mascot off, RSS 133 MB / PSS 29 MB. Budget with mascot is 3 %: NOT MET on this emulator; 1.3.0 was reported 2.7 % by a different method (dumpsys cpuinfo), so check on a phone before promoting.
+- Update card: qa/update-card-home.png. Rating: FakeReviewManager fired after each of 2 saves (wiz_review.xml events=2 asks=2); shows no UI by design.
 
 ## Decisions taken (1.4.0)
 - Size-fix sheet has NO Snip (PLAN section 7: never on input forms; overrides handoff 6b).
 - ResultPair gets a zero-height ad slot; size-fix sheet, pair step, share card and More apps are no-ad screens (AdsSetupTest updated, noAd count 11 -> 15).
 - Name/date strip date format dd/MM/yyyy.
 - Offline Gradle failed on uncached ML Kit artifacts: one online warm-up build was run; later builds are offline.
-- Local release signing: Common key props hold another machine's storeFile path, so build.gradle.kts now leaves release unsigned locally when that file does not exist (CI signs).
+- Local release signing: Common key props hold another machine's storeFile path, so build.gradle.kts leaves release unsigned locally when that file does not exist (CI signs). For timing only, a copy was signed with the public Android debug key and installed on the AVD.
 - Sounds: audition not possible (no listening); seed photofit-1.4.0 kept.
-- Shared kit edits: ReviewPolicy 30-day gap / no cap; sound-kit recipes + photofit preset (uncommitted in wiz-labs-handoff); PLAN rows committed 4599112.
+- Shot 1 uses the app's own "Copy and edit" copy of SBI PO / Clerk with Background = Keep, because the emulator has no Play-services background model and a stock light-background preset would show "Needs a fix". The "(mine)" suffix is visible. Shot 3 headline "36 exams. / Ready to go." (no 2026 claim, spec refresh NOT DONE).
+- Added supportsRtl and debug pseudo-locales (see above); Compress list rows show a thumbnail (decoded off the main thread at 160 px).
+- Shared kit edits: ReviewPolicy 30-day gap / no cap; sound-kit presets/photofit.json committed to wiz-labs-handoff main as 178e4bb; recipes.py edits NOT committed (list in SONNET_TO_HAIKU.md); PLAN rows committed 4599112.
 
 # Wiz Photo Fit - STATUS (branch feat/photo-fit-ad-slots-1.3.0, 1.3.0 (4))
 

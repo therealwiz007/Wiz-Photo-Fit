@@ -83,4 +83,12 @@ Gaps:
 
 
 ## 1.4.0 localisation (machine translation, flagged)
-Locales hi, es, pt-BR, id, ar, ru, tr, vi, fr: ~85 core UI keys translated by machine (tools/i18n/tr_*.py); other keys fall back to English. Hindi needs native review before promoting hi-IN. Dynamic Play-services model messages, preset remarks/hints and share-code text stay English.
+All 341 UI string keys are now translated in the 9 locales (hi, es, pt-BR, id, ar, ru, tr, vi, fr) by machine translation (tools/i18n/tr_*.py); no English copies remain in values-xx except exam names, units and true cognates. **Every one of these is machine-translated and unreviewed by a native speaker.** Hindi is written as plain student Hindi (exam names stay official); it needs native review before promoting hi-IN. The 7 other listings (es, pt, id, ar, ru, tr, vi, fr) got a 3-bullet "photo + signature together / fix a size error / name strip" block, also machine-translated; their short descriptions are unchanged. Dynamic Play-services model messages, preset remarks/hints and share-code text stay English.
+
+## 7. 1.4.0 listing and art update (2026-12-11)
+- No "Updated for 2026" claim anywhere: spec refresh stays NOT DONE, screenshot 3 reads "36 exams. / Ready to go."
+- en-US short: "Exam photo & signature resizer: exact KB and size for UPSC, SSC, NEET forms" (75). First 167 chars of the full text hold exam photo, signature, KB. New sections PHOTO + SIGNATURE TOGETHER and FIX A SIZE ERROR replace HOW IT WORKS. FAQ long-tails unchanged (only true ones).
+- hi-IN short and full rewritten by hand (not a translation of the en text); needs native review.
+- 8 en shots in store-assets/screenshots/ and 8 hi shots in store-assets/screenshots-hi-IN/, all real adb captures (raws in store-assets/raw/), landmark photos in compress and print shots (PHOTO_CREDITS.md). Shots 1 and 4 show the public-domain NASA portrait (a real face, PD) because a portrait is the product input; shot 1 uses the app's own "Copy and edit" copy of SBI PO / Clerk with Background = Keep because the emulator has no Play-services background model (a stock preset needing a light background would fail the check). The "(mine)" suffix is visible in shots 1 and 4. Shot 8 is the light theme (the other seven are dark), which is what "Light and dark" shows.
+- Feature graphic unchanged: chips and claims ("Exam photo & sign, exact KB") are still true.
+- Still open: promo video, tablet screenshots, localised sets beyond hi-IN (ar, ru, id), A/B test of the title.

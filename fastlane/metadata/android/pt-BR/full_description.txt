@@ -24,6 +24,11 @@ O Wiz Photo Fit reúne três ferramentas em um app: foto para documento com folh
 • Limpador de assinatura: papel mais branco e tinta mais escura
 • Tamanho próprio em px, cm, mm ou polegadas, com DPI e faixa de KB, que você pode compartilhar por código
 
+★ FOTO E ASSINATURA JUNTAS
+• Faça a foto e a assinatura de um exame em um só passo e confira as duas antes de salvar
+• Corrija um erro de tamanho: digite o KB e os pixels que o portal pediu
+• Faixa com nome e data na foto para os formulários que exigem
+
 ★ PRIVADO E LEVE
 • Sem cadastro. Suas fotos são processadas no celular e o app não as envia
 • Usa o seletor de fotos e a câmera do Android, sem permissão de armazenamento ou câmera
