@@ -146,19 +146,6 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                 com.wizlabs.photofit.ui.components.OfficialSourceLink(p.officialUrl)
             }
             com.wizlabs.photofit.ui.components.Disclaimer(modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp))
-            if (p.sources.isNotEmpty()) {
-                // Unofficial references stay folded away; they are never presented as official.
-                var more by rememberSaveable { mutableStateOf(false) }
-                Text(stringResource(R.string.sources) + if (more) "  \u2191" else "  \u2193", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.heightIn(min = 48.dp).clickable { more = !more }.padding(vertical = 14.dp, horizontal = 4.dp))
-                if (more) p.sources.forEach { s ->
-                    Text(s.removePrefix("https://").removePrefix("www.").substringBefore('?').take(70), color = Wiz.Muted,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(vertical = 3.dp).clickable {
-                            runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(s))) }
-                        })
-                }
-            }
             Spacer(Modifier.height(28.dp))
         }
     }

@@ -1,0 +1,1 @@
+Locales parked on 2026-12-15 (Play government-information rejection). Their text predates the verified-only presets (names 36 exams, lists unverified sources). Rewrite from en-US before moving back into metadata/android.

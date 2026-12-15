@@ -16,10 +16,9 @@ import java.io.File
 class PresetCountTest {
     private fun bundle() = PresetJson.parseBundle(listOf("src/main/assets/presets.json", "app/src/main/assets/presets.json").map(::File).first { it.exists() }.readText())
 
-    @Test fun thirtySixPresetsThirteenGroups() {
+    @Test fun tenVerifiedPresets() {
         val b = bundle()
-        assertEquals(36, b.presets.size)
-        assertEquals(13, b.groups.size)
+        assertEquals(10, b.presets.size)
     }
 
     /** Fingerprint of every preset id, part size and KB range: any accidental change to preset values fails this. */
@@ -30,7 +29,7 @@ class PresetCountTest {
         assertEquals(EXPECTED, s.hashCode().toString() + ":" + s.length)
     }
 
-    companion object { const val EXPECTED = "1985948845:1513" }
+    companion object { const val EXPECTED = "2116947502:397" }
 }
 
 class SearchIndexTest {

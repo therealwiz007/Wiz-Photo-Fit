@@ -3,7 +3,7 @@
 Android app by Wiz Labs: resize exam / government-form photos and signatures to the exact size and KB, make ID / passport photos with a print sheet, and batch-compress images.
 
 - **1 permission (internet, used for Google Play app updates and, in a later version, ads). No ads are shown in this version, and the build contains no ad SDK.** Face and background models are fetched once by Google Play services. Photos come from the system Photo Picker or camera app; everything runs on the phone.
-- 36 built-in exam presets (SSC, UPSC, RRB, IBPS/SBI/RBI, JEE, NEET, CUET, GATE, CAT, state PSCs, school entrances, PAN …) compiled from public information; each links to the exam body's official website, plus your own custom sizes (px / cm / mm / inch, DPI, KB range) that you can share as a code or QR.
+- 9 verified exam presets (NEET UG, JEE Main, CUET UG, UGC NET, GATE 2026, UPSC, SSC CGL, WBJEE, MPSC) plus 5 passport photo sizes; each links to the specific official notice it was read from (checked 2026-12-15, tools/build_verified_presets.py), plus your own custom sizes (px / cm / mm / inch, DPI, KB range) that you can share as a code or QR.
 - Kotlin + Jetpack Compose, minSdk 26, targetSdk 36. Package `com.wizlabs.photofit`.
 
 ## Build

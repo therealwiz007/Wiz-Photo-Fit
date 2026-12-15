@@ -1,27 +1,28 @@
-परीक्षा फोटो और सिग्नेचर को एक साथ सही KB और साइज़ में रिसाइज़ करें: SSC, UPSC, NEET, JEE और बैंक फॉर्म। साइज़ एरर ठीक करें। पासपोर्ट साइज़ फोटो मेकर। फोटो 50 KB में कंप्रेस करें।
+यह सरकारी ऐप नहीं है। Wiz Photo Fit, Wiz Labs का एक स्वतंत्र टूल है। यह किसी सरकार, पासपोर्ट कार्यालय, दूतावास या परीक्षा संस्था का प्रतिनिधित्व नहीं करता और उनसे जुड़ा नहीं है।
 
-किसी सरकारी संस्था, पासपोर्ट कार्यालय, दूतावास या परीक्षा बोर्ड से जुड़ा नहीं है। अपलोड करने से पहले हमेशा ताज़ा आधिकारिक नोटिस देखें: हर परीक्षा, पासपोर्ट कार्यालय और दूतावास की आधिकारिक वेबसाइट ऐप में और नीचे दी गई है।
+ऐप में हर परीक्षा का साइज़ उसी आधिकारिक नोटिस से लिया गया है जिसका लिंक उस परीक्षा की स्क्रीन पर है, साथ में जाँच की तारीख। वही आधिकारिक नोटिस नीचे भी दिए हैं। अपलोड करने से पहले हमेशा आधिकारिक नोटिस देखें।
 
-Wiz Photo Fit ऑनलाइन फॉर्म के लिए फोटो रिसाइज़र और सिग्नेचर रिसाइज़र है। अपनी परीक्षा चुनें, फोटो चुनें, गाइड से क्रॉप करें और फॉर्म की लिमिट में फिट फाइल पाएं, जैसे 20-50 KB की फोटो और 10-20 KB का सिग्नेचर। सेव करने से पहले पास/फेल चेक बताता है कि साइज़, KB और फॉर्मेट सही हैं या नहीं। Snip, एक छोटा साथी, आपकी सर्च और चेक पर रिएक्ट करता है।
+Wiz Photo Fit ऑनलाइन फॉर्म के लिए फोटो रिसाइज़र और सिग्नेचर रिसाइज़र है। साइज़ चुनें, फोटो चुनें, गाइड से क्रॉप करें और फॉर्म की लिमिट में फिट फाइल पाएं, जैसे 20-50 KB की फोटो और 10-20 KB का सिग्नेचर। सेव करने से पहले पास/फेल चेक बताता है कि साइज़, KB और फॉर्मेट सही हैं या नहीं। Snip, एक छोटा साथी, आपकी सर्च और चेक पर रिएक्ट करता है।
 
 ★ फोटो और सिग्नेचर एक साथ
-• परीक्षा की फोटो और सिग्नेचर एक ही बार में बनाएं, सेव करने से पहले दोनों की जाँच देखें
+• फोटो और सिग्नेचर एक ही बार में बनाएं, सेव करने से पहले दोनों की जाँच देखें
+• जिन फॉर्म में माँगा जाए, उनके लिए फोटो पर नाम और तारीख की पट्टी जोड़ें
 
 ★ साइज़ एरर ठीक करें
 • पोर्टल ने कहा "फोटो 20-50 KB और 200 x 230 px की हो"? ये नंबर लिखें और "फिट करें" दबाएं
 
-★ परीक्षा फोटो और सिग्नेचर रिसाइज़र (36 परीक्षा साइज़)
-• फोटो साइज़ KB में कम करें: फाइल हमेशा लिमिट के अंदर आती है (20 KB, 50 KB, 100 KB, 200 KB ...)
-• सिग्नेचर रिसाइज़: 10 KB से 20 KB, 140 x 60 px, क्लीनर के साथ जो कागज़ को सफेद और स्याही को गहरा करता है
+★ सोर्स लिंक वाले परीक्षा प्रीसेट
+• 9 परीक्षा प्रीसेट, हर एक उसी आधिकारिक नोटिस से जुड़ा है जिससे साइज़ पढ़ा गया
+• फोटो साइज़ KB में कम करें: फाइल हमेशा लिमिट के अंदर आती है
 
 ★ पास/फेल चेक और तुलना
-• हर रिज़ल्ट पर साइज़, KB रेंज, फॉर्मेट, DPI, बैकग्राउंड रंग और (ID फोटो में) चेहरे का साइज़ चेक होता है
+• हर रिज़ल्ट पर साइज़, KB रेंज, फॉर्मेट, DPI और बैकग्राउंड रंग चेक होता है
 
 ★ अपना साइज़ बनाएं
 • किसी भी नोटिफिकेशन से चौड़ाई-ऊंचाई px, cm, mm या इंच में, DPI और न्यूनतम / अधिकतम KB भरें
 
-★ पासपोर्ट साइज़ फोटो और ID फोटो
-• भारतीय पासपोर्ट, वीज़ा और OCI के लिए पासपोर्ट साइज़ फोटो, साथ में USA 2x2 इंच, UK, शेंगेन, कनाडा, UAE, चीन और स्टाम्प साइज़
+★ पासपोर्ट साइज़ फोटो
+• भारत, USA, UK और कनाडा के पासपोर्ट फोटो साइज़, हर एक उस सरकार के अपने फोटो पेज से जुड़ा
 • फेस गाइड, ऑटो फेस फिट और सफेद या हल्का नीला बैकग्राउंड (एक बार वाले चेहरे और बैकग्राउंड टूल Google Play services से आते हैं)
 • प्रिंट शीट: 4x6 इंच या A4 कागज़ पर कई पासपोर्ट फोटो, कट लाइन के साथ, JPG या सही साइज़ के PDF में
 
@@ -31,43 +32,23 @@ Wiz Photo Fit ऑनलाइन फॉर्म के लिए फोटो �
 ★ प्राइवेट और हल्का
 • लॉगिन नहीं। आपकी फोटो आपके फोन पर प्रोसेस होती हैं, ऐप उन्हें अपलोड नहीं करता
 
-★ आधिकारिक वेबसाइट (सपोर्टेड परीक्षाएं)
-UPSC CSE / NDA / CDS / CAPF: https://upsc.gov.in
-SSC CGL / CHSL / MTS / GD: https://ssc.gov.in
-NTA: NEET UG, JEE Main, CUET UG / PG, UGC NET, CSIR NET, ICAR AIEEA PG, AISSEE: https://nta.ac.in
-NEET PG / MDS: https://nbe.edu.in
-RRB NTPC / Group D / ALP / JE: https://indianrailways.gov.in
-IBPS PO / Clerk / SO / RRB: https://ibps.in
-SBI PO / Clerk: https://sbi.co.in
-RBI Grade B / Assistant: https://opportunities.rbi.org.in
-JEE Advanced: https://jeeadv.ac.in
-BITSAT: https://www.bitsadmission.com
-MHT CET: https://cetcell.mahacet.org
-WBJEE: https://wbjeeb.nic.in
-COMEDK UGET: https://www.comedk.org
-GATE: https://gate2026.iitg.ac.in
-CAT: https://iimcat.ac.in
-XAT: https://xatonline.in
-CLAT: https://consortiumofnlus.ac.in
-NIFT: https://www.nift.ac.in
-NATA: https://www.nata.in
-CTET: https://ctet.nic.in
-BPSC: https://bpsc.bihar.gov.in
-MPSC: https://mpsc.gov.in
-UP Police: https://uppbpb.gov.in
-Agniveer: https://joinindianarmy.nic.in
-Navodaya JNVST: https://navodaya.gov.in
-PAN card (NSDL): https://www.incometax.gov.in
-PAN card (UTIITSL): https://www.pan.utiitsl.com
-India passport: https://www.passportindia.gov.in
-OCI: https://ociservices.gov.in
-USA passport: https://www.usa.gov/passport
+★ आधिकारिक स्रोत (परीक्षा नोटिस)
+NEET UG: https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/02/2025020754.pdf
+JEE Main: https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/11/202511021649722475.pdf
+CUET (UG): https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf
+UGC NET: https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2025-16042025.pdf
+GATE 2026: https://gate2026.iitg.ac.in/photograph-and-signature.html
+UPSC: https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf
+SSC CGL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf
+WBJEE: https://wbjeeb.in/wp-content/uploads/2023/12/Information-Bulletin-WBJEE-2024-Final211223-7-50PM.pdf
+MPSC: https://mpsconline.gov.in/downloads/Instructions-for-Filling-the-Application-Form.pdf
+
+★ आधिकारिक स्रोत (पासपोर्ट फोटो)
+India passport: https://www.passportindia.gov.in/psp/FaqApplicationForm
+USA passport: https://travel.state.gov/content/travel/en/passports/how-apply/photos.html
 UK passport: https://www.gov.uk/photos-for-passports
 Canada passport: https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
-Schengen visa: https://home-affairs.ec.europa.eu/policies/schengen_en
-UAE visa: https://icp.gov.ae
-China visa: https://cs.mfa.gov.cn
 
-परीक्षा के फोटो साइज़ हर साल बदलते हैं, इसलिए हमेशा अपना ताज़ा आधिकारिक नोटिफिकेशन देखें। हर साइज़ बदला जा सकता है। Wiz Photo Fit Wiz Labs का स्वतंत्र टूल है और किसी सरकारी संस्था या परीक्षा प्राधिकरण से जुड़ा नहीं है।
+साइज़ हर साल बदलते हैं, इसलिए हमेशा ताज़ा आधिकारिक नोटिस देखें। हर साइज़ बदला जा सकता है। Wiz Photo Fit, Wiz Labs का एक स्वतंत्र टूल है और किसी सरकारी संस्था या परीक्षा प्राधिकरण से जुड़ा नहीं है।
 
 Wiz Labs के और ऐप: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS। डेवलपर: Wiz Labs।

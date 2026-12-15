@@ -1,27 +1,28 @@
-Resize exam photo and signature to exact KB and size, both in one go, for UPSC, SSC, NEET, JEE and bank forms. Fix a size error. Passport size photo maker. Compress photo to 50 KB.
+Not a government app. Wiz Photo Fit is an independent tool by Wiz Labs. It does not represent, and is not affiliated with, any government, passport office, embassy or exam authority.
 
-Not affiliated with any government, passport office, embassy or exam body. Always check the latest official notice before you upload: the official website of each exam, passport office and embassy is linked in the app and below.
+Each exam size in the app comes from the official notice linked on that exam's screen, with the date we checked it. The same official notices are listed below. Always check the official notice before you upload.
 
-Wiz Photo Fit is a photo resizer and signature resizer for online forms. Pick your exam, pick a photo, crop with guides, and get a file that fits the limit, like a 20-50 KB photo and a 10-20 KB signature. A pass/fail check tells you if size, KB and format are right before you save. Snip, a small helper, reacts as you search and check.
+Wiz Photo Fit is a photo resizer and signature resizer for online forms. Pick a size, pick a photo, crop with guides, and get a file that fits the limit, like a 20-50 KB photo and a 10-20 KB signature. A pass/fail check tells you if size, KB and format are right before you save. Snip, a small helper, reacts as you search and check.
 
 ★ PHOTO + SIGNATURE TOGETHER
-• Make the photo and the signature for an exam in one go, then see both checked before you save
+• Make the photo and the signature in one go, then see both checked before you save
 • Add a name and date strip on the photo for forms that ask for it
 
 ★ FIX A SIZE ERROR
 • The portal said "photo must be 20-50 KB, 200 x 230 px"? Type those numbers and tap Make it fit
 
-★ EXAM PHOTO & SIGNATURE RESIZER (36 EXAM SIZES)
+★ EXAM PRESETS WITH A SOURCE LINK
+• 9 exam presets, each linked to the official notice it was read from
 • Photo resize in KB: the file lands inside the limit (20 KB, 50 KB, 100 KB, 200 KB ...)
 
 ★ PASS/FAIL CHECK AND COMPARE
-• Every result is checked for dimensions, KB range, format, DPI, background colour and, for ID photos, face size
+• Every result is checked for dimensions, KB range, format, DPI and background colour
 
 ★ MAKE YOUR OWN SIZE
 • Enter width and height in px, cm, mm or inch, the DPI and the min / max KB from any notification
 
-★ PASSPORT SIZE PHOTO & ID PHOTO
-• Passport size photo for India passport, visa and OCI, plus USA 2x2 inch, UK, Schengen, Canada, UAE, China and stamp size
+★ PASSPORT SIZE PHOTO
+• India, USA, UK and Canada passport photo sizes, each linked to the government's own photo page
 • Face guide, automatic face fit and white or light-blue background (the one-time face and background tools come from Google Play services)
 • Print sheet: many passport photos on 4x6 inch or A4 paper with cut lines, as JPG or true-size PDF
 
@@ -31,43 +32,23 @@ Wiz Photo Fit is a photo resizer and signature resizer for online forms. Pick yo
 ★ PRIVATE AND LIGHT
 • No login. Your photos are processed on your phone and are not uploaded by the app
 
-★ OFFICIAL WEBSITES (EXAMS SUPPORTED)
-UPSC CSE / NDA / CDS / CAPF: https://upsc.gov.in
-SSC CGL / CHSL / MTS / GD: https://ssc.gov.in
-NTA: NEET UG, JEE Main, CUET UG / PG, UGC NET, CSIR NET, ICAR AIEEA PG, AISSEE: https://nta.ac.in
-NEET PG / MDS: https://nbe.edu.in
-RRB NTPC / Group D / ALP / JE: https://indianrailways.gov.in
-IBPS PO / Clerk / SO / RRB: https://ibps.in
-SBI PO / Clerk: https://sbi.co.in
-RBI Grade B / Assistant: https://opportunities.rbi.org.in
-JEE Advanced: https://jeeadv.ac.in
-BITSAT: https://www.bitsadmission.com
-MHT CET: https://cetcell.mahacet.org
-WBJEE: https://wbjeeb.nic.in
-COMEDK UGET: https://www.comedk.org
-GATE: https://gate2026.iitg.ac.in
-CAT: https://iimcat.ac.in
-XAT: https://xatonline.in
-CLAT: https://consortiumofnlus.ac.in
-NIFT: https://www.nift.ac.in
-NATA: https://www.nata.in
-CTET: https://ctet.nic.in
-BPSC: https://bpsc.bihar.gov.in
-MPSC: https://mpsc.gov.in
-UP Police: https://uppbpb.gov.in
-Agniveer: https://joinindianarmy.nic.in
-Navodaya JNVST: https://navodaya.gov.in
-PAN card (NSDL): https://www.incometax.gov.in
-PAN card (UTIITSL): https://www.pan.utiitsl.com
-India passport: https://www.passportindia.gov.in
-OCI: https://ociservices.gov.in
-USA passport: https://www.usa.gov/passport
+★ OFFICIAL SOURCES (EXAM NOTICES)
+NEET UG: https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/02/2025020754.pdf
+JEE Main: https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/11/202511021649722475.pdf
+CUET (UG): https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf
+UGC NET: https://ugcnet.nta.ac.in/images/information-bulletin-for-ugc-net-june-2025-16042025.pdf
+GATE 2026: https://gate2026.iitg.ac.in/photograph-and-signature.html
+UPSC: https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf
+SSC CGL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf
+WBJEE: https://wbjeeb.in/wp-content/uploads/2023/12/Information-Bulletin-WBJEE-2024-Final211223-7-50PM.pdf
+MPSC: https://mpsconline.gov.in/downloads/Instructions-for-Filling-the-Application-Form.pdf
+
+★ OFFICIAL SOURCES (PASSPORT PHOTOS)
+India passport: https://www.passportindia.gov.in/psp/FaqApplicationForm
+USA passport: https://travel.state.gov/content/travel/en/passports/how-apply/photos.html
 UK passport: https://www.gov.uk/photos-for-passports
 Canada passport: https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
-Schengen visa: https://home-affairs.ec.europa.eu/policies/schengen_en
-UAE visa: https://icp.gov.ae
-China visa: https://cs.mfa.gov.cn
 
-Exam photo sizes change every year, so always check your latest official notification. Every size can be edited. Wiz Photo Fit is an independent tool by Wiz Labs and is not affiliated with any government body or exam authority.
+Sizes change every year, so always check the latest official notice. Every size can be edited. Wiz Photo Fit is an independent tool by Wiz Labs and is not affiliated with any government body or exam authority.
 
 More from Wiz Labs: Wiz PDF Master, Wiz GPS Camera, Wiz Bill Box, Wiz Mock GPS. Developer: Wiz Labs.
