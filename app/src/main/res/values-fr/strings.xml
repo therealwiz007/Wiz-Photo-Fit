@@ -137,7 +137,7 @@
     <string name="ink_black">Encre noire</string>
     <string name="ink_blue">Encre bleue</string>
     <string name="ink_keep">Garder la couleur</string>
-    <string name="intro_1_b">Cherchez SSC, NEET, UPSC, formulaires bancaires, passeport et plus. Chaque examen renvoie vers son site officiel.</string>
+    <string name="intro_1_b">Cherchez SSC, NEET, UPSC, passeport et plus. Chaque examen renvoie vers son site officiel.</string>
     <string name="intro_1_t">Choisissez votre examen</string>
     <string name="intro_2_b">Faites glisser les repères pour cadrer votre visage ou signature. Photo Fit vérifie chaque règle.</string>
     <string name="intro_2_t">Recadrez et vérifiez</string>
@@ -264,7 +264,7 @@
     <string name="sc_exam">Photo d\'examen</string>
     <string name="sc_exam_long">Photo et signature d\'examen</string>
     <string name="sc_fix">Corriger une erreur de taille</string>
-    <string name="search_exam_hint">Cherchez un examen, ex. SSC, NEET, PAN</string>
+    <string name="search_exam_hint">Cherchez un examen, ex. SSC, NEET, JEE</string>
     <string name="search_hint">Chercher un examen ou un document…</string>
     <string name="send_feedback">Envoyer un avis</string>
     <string name="send_feedback_sub">Ouvre votre appli de messagerie</string>

@@ -14,8 +14,8 @@ android {
         applicationId = "com.wizlabs.photofit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.4.0"
+        versionCode = 6
+        versionName = "1.4.1"
         // Ship only English resources (drops dozens of unused library translations).
         resourceConfigurations += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr", "en-rXA", "ar-rXB")
     }

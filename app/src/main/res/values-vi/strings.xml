@@ -137,7 +137,7 @@
     <string name="ink_black">Mực đen</string>
     <string name="ink_blue">Mực xanh</string>
     <string name="ink_keep">Giữ màu</string>
-    <string name="intro_1_b">Tìm SSC, NEET, UPSC, biểu mẫu ngân hàng, hộ chiếu và hơn thế. Mỗi kỳ thi có liên kết đến trang web chính thức.</string>
+    <string name="intro_1_b">Tìm SSC, NEET, UPSC, hộ chiếu và hơn thế. Mỗi kỳ thi có liên kết đến trang web chính thức.</string>
     <string name="intro_1_t">Chọn kỳ thi</string>
     <string name="intro_2_b">Kéo đường dẫn để căn khuôn mặt hoặc chữ ký. Photo Fit kiểm tra từng quy tắc.</string>
     <string name="intro_2_t">Cắt và kiểm tra</string>
@@ -264,7 +264,7 @@
     <string name="sc_exam">Ảnh thi</string>
     <string name="sc_exam_long">Ảnh và chữ ký thi</string>
     <string name="sc_fix">Sửa lỗi kích thước</string>
-    <string name="search_exam_hint">Tìm kỳ thi, vd. SSC, NEET, PAN</string>
+    <string name="search_exam_hint">Tìm kỳ thi, vd. SSC, NEET, JEE</string>
     <string name="search_hint">Tìm kỳ thi hoặc giấy tờ…</string>
     <string name="send_feedback">Gửi phản hồi</string>
     <string name="send_feedback_sub">Mở ứng dụng thư của bạn</string>

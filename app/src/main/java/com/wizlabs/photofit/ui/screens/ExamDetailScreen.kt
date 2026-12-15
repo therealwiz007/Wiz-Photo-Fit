@@ -105,11 +105,14 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                     color = Wiz.Text, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(8.dp))
-            Row(Modifier.enterRise(1), verticalAlignment = Alignment.CenterVertically) {
+            // Presets with an official source link never claim "checked in several sources": the source link and the checked date say it.
+            if (p.officialUrl == null) Row(Modifier.enterRise(1), verticalAlignment = Alignment.CenterVertically) {
                 ConfidenceDot(p.confidence); Spacer(Modifier.width(8.dp))
                 Text(confidenceLabel(p.confidence), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             }
             if (p.officialUrl != null) com.wizlabs.photofit.ui.components.OfficialSourceLink(p.officialUrl) else Spacer(Modifier.height(10.dp))
+            // Where the size came from and when it was checked, right under the source link.
+            p.remarks?.let { Text(it, color = Wiz.Muted, style = MaterialTheme.typography.bodySmall); Spacer(Modifier.height(12.dp)) }
             if (pairOrder != null) {
                 // The main action: photo and signature in one flow (the single-part cards below stay as secondary).
                 PrimaryButton(stringResource(R.string.make_both), {
@@ -127,11 +130,6 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                 })
                 Spacer(Modifier.height(12.dp))
             }
-            p.remarks?.let {
-                SectionLabel(stringResource(R.string.notes))
-                Text(it, color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(12.dp))
-            }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 GhostButton(stringResource(if (p.mine) R.string.edit_size else R.string.copy_edit), {
                     open(if (p.mine) Screen.Builder(editId = p.id) else Screen.Builder(copyFrom = p.id))
@@ -146,19 +144,6 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                 com.wizlabs.photofit.ui.components.OfficialSourceLink(p.officialUrl)
             }
             com.wizlabs.photofit.ui.components.Disclaimer(modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp))
-            if (p.sources.isNotEmpty()) {
-                // Unofficial references stay folded away; they are never presented as official.
-                var more by rememberSaveable { mutableStateOf(false) }
-                Text(stringResource(R.string.sources) + if (more) "  \u2191" else "  \u2193", color = Wiz.Muted, style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.heightIn(min = 48.dp).clickable { more = !more }.padding(vertical = 14.dp, horizontal = 4.dp))
-                if (more) p.sources.forEach { s ->
-                    Text(s.removePrefix("https://").removePrefix("www.").substringBefore('?').take(70), color = Wiz.Muted,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(vertical = 3.dp).clickable {
-                            runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(s))) }
-                        })
-                }
-            }
             Spacer(Modifier.height(28.dp))
         }
     }

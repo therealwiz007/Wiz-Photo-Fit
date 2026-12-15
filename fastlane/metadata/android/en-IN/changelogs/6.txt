@@ -1,0 +1,1 @@
+Every exam size now links to the official notice it was read from, with the date checked. Sizes fixed for NEET, UGC NET, MPSC. Exams without a verifiable official notice were removed; use Custom size or Fix a size error for them. Not a government app.

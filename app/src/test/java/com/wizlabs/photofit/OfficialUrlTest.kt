@@ -11,17 +11,23 @@ import java.io.File
 class OfficialUrlTest {
     private fun bundle() = PresetJson.parseBundle(listOf("src/main/assets/presets.json", "app/src/main/assets/presets.json").map(::File).first { it.exists() }.readText())
 
-    @Test fun everyStockPresetHasHttpsOfficialUrl() {
+    /** Play "government information" policy: every stock exam preset points to the specific official notice it was read from. */
+    private val officialHosts = setOf("cdnbbsr.s3waas.gov.in", "ugcnet.nta.ac.in", "gate2026.iitg.ac.in", "upsconline.nic.in", "ssc.gov.in", "wbjeeb.in", "mpsconline.gov.in")
+
+    @Test fun everyStockPresetHasASpecificOfficialNoticeUrl() {
         val b = bundle()
-        assertTrue(b.presets.size >= 36)
+        assertEquals(10, b.presets.size)
         for (p in b.presets) {
-            if (p.id == "custom" || p.id == "school-generic") assertNull(p.id, p.officialUrl)
-            else assertTrue("${p.id} needs https officialUrl", p.officialUrl != null && Regex("^https://[a-z0-9.-]+\\.[a-z]{2,}(/\\S*)?$").matches(p.officialUrl!!))
+            if (p.id == "custom") { assertNull(p.id, p.officialUrl); continue }
+            val u = p.officialUrl
+            assertTrue("${p.id} needs https officialUrl", u != null && Regex("^https://[a-z0-9.-]+\\.[a-z]{2,}/\\S+$").matches(u))
+            assertTrue("${p.id} host not on the official allow-list: $u", java.net.URI(u!!).host in officialHosts)
+            assertTrue("${p.id} must carry its checked date", p.remarks?.contains("Checked 2026-") == true)
         }
     }
 
-    @Test fun officialUrlsAreNotTheUnofficialSources() {
-        for (p in bundle().presets) assertTrue(p.id, p.officialUrl == null || p.officialUrl !in p.sources)
+    @Test fun noThirdPartySourcesAnywhere() {
+        for (p in bundle().presets) assertTrue("${p.id} still has third-party sources", p.sources.isEmpty())
     }
 
     @Test fun hostIsShownWithoutSchemeOrWww() {
@@ -29,10 +35,11 @@ class OfficialUrlTest {
         assertEquals("pan.utiitsl.com", officialHost("https://www.pan.utiitsl.com/x?y=1"))
     }
 
-    @Test fun idPresetsHaveOfficialUrlExceptStampAndAustralia() {
+    @Test fun everyIdPresetHasASpecificOfficialPage() {
         for (p in com.wizlabs.photofit.data.IdPresets.all) {
-            if (p.id == "id-stamp" || p.id == "id-australia") assertNull(p.id, p.officialUrl)
-            else assertTrue("${p.id} needs an https official url", p.officialUrl?.let { it.startsWith("https://") } == true)
+            val u = p.officialUrl
+            assertTrue("${p.id} needs an https official page", u != null && u.startsWith("https://") && java.net.URI(u).path.length > 1)
         }
+        assertEquals(5, com.wizlabs.photofit.data.IdPresets.all.size)
     }
 }

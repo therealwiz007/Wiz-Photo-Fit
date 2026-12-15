@@ -137,7 +137,7 @@
     <string name="ink_black">Чёрные чернила</string>
     <string name="ink_blue">Синие чернила</string>
     <string name="ink_keep">Оставить цвет</string>
-    <string name="intro_1_b">Ищите SSC, NEET, UPSC, банковские анкеты, паспорт и другое. У каждого экзамена есть ссылка на официальный сайт.</string>
+    <string name="intro_1_b">Ищите SSC, NEET, UPSC, паспорт и другое. У каждого экзамена есть ссылка на официальный сайт.</string>
     <string name="intro_1_t">Выберите экзамен</string>
     <string name="intro_2_b">Перетащите направляющие, чтобы обрамить лицо или подпись. Photo Fit проверит каждое правило.</string>
     <string name="intro_2_t">Обрежьте и проверьте</string>
@@ -264,7 +264,7 @@
     <string name="sc_exam">Фото для экзамена</string>
     <string name="sc_exam_long">Фото и подпись для экзамена</string>
     <string name="sc_fix">Исправить ошибку размера</string>
-    <string name="search_exam_hint">Найти экзамен, например SSC, NEET, PAN</string>
+    <string name="search_exam_hint">Найти экзамен, например SSC, NEET, JEE</string>
     <string name="search_hint">Найти экзамен или документ…</string>
     <string name="send_feedback">Отправить отзыв</string>
     <string name="send_feedback_sub">Откроется ваша почта</string>
