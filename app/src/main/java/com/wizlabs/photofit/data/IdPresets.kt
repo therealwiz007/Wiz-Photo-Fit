@@ -14,7 +14,7 @@ object IdPresets {
 
     val all = listOf(
         mm("id-in-passport", "India passport (35 × 45 mm)", 35f, 45f, Bg.WHITE, hint = "White background, face 70-80 %", url = "https://www.passportindia.gov.in/psp/FaqApplicationForm"),
-        mm("id-us", "USA passport / visa (2 × 2 in)", 51f, 51f, Bg.WHITE, kbMax = 240, px = IntSz(600, 600), hint = "600 × 600 px, under 240 KB for online", url = "https://travel.state.gov/content/travel/en/passports/how-apply/photos.html"),
+        mm("id-us", "USA passport / visa (2 × 2 in)", 51f, 51f, Bg.WHITE, kbMax = 240, px = IntSz(600, 600), hint = "600 × 600 px, under 240 KB for online", url = "https://travel.state.gov/en/passports/apply/help/photos.html"),
         mm("id-uk", "UK passport / visa (35 × 45 mm)", 35f, 45f, Bg.LIGHT, url = "https://www.gov.uk/photos-for-passports"),
         mm("id-canada", "Canada passport / visa (50 × 70 mm)", 50f, 70f, Bg.WHITE, url = "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html"),
         mm("id-passport-in-std", "Passport size, India (3.5 × 4.5 cm)", 35f, 45f, Bg.WHITE, url = "https://www.passportindia.gov.in/psp/FaqApplicationForm"),

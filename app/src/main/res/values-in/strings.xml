@@ -137,7 +137,7 @@
     <string name="ink_black">Tinta hitam</string>
     <string name="ink_blue">Tinta biru</string>
     <string name="ink_keep">Pertahankan warna</string>
-    <string name="intro_1_b">Cari SSC, NEET, UPSC, formulir bank, paspor, dan lainnya. Setiap ujian ditautkan ke situs web resminya.</string>
+    <string name="intro_1_b">Cari SSC, NEET, UPSC, paspor, dan lainnya. Setiap ujian ditautkan ke situs web resminya.</string>
     <string name="intro_1_t">Pilih ujianmu</string>
     <string name="intro_2_b">Seret panduan untuk membingkai wajah atau tanda tangan. Photo Fit memeriksa setiap aturan.</string>
     <string name="intro_2_t">Potong dan cek</string>
@@ -264,7 +264,7 @@
     <string name="sc_exam">Foto ujian</string>
     <string name="sc_exam_long">Foto dan tanda tangan ujian</string>
     <string name="sc_fix">Perbaiki error ukuran</string>
-    <string name="search_exam_hint">Cari ujian, mis. SSC, NEET, PAN</string>
+    <string name="search_exam_hint">Cari ujian, mis. SSC, NEET, JEE</string>
     <string name="search_hint">Cari ujian atau dokumen…</string>
     <string name="send_feedback">Kirim masukan</string>
     <string name="send_feedback_sub">Membuka aplikasi emailmu</string>

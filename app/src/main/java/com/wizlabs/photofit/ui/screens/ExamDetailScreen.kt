@@ -105,11 +105,14 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                     color = Wiz.Text, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(8.dp))
-            Row(Modifier.enterRise(1), verticalAlignment = Alignment.CenterVertically) {
+            // Presets with an official source link never claim "checked in several sources": the source link and the checked date say it.
+            if (p.officialUrl == null) Row(Modifier.enterRise(1), verticalAlignment = Alignment.CenterVertically) {
                 ConfidenceDot(p.confidence); Spacer(Modifier.width(8.dp))
                 Text(confidenceLabel(p.confidence), color = Wiz.Muted, style = MaterialTheme.typography.bodySmall)
             }
             if (p.officialUrl != null) com.wizlabs.photofit.ui.components.OfficialSourceLink(p.officialUrl) else Spacer(Modifier.height(10.dp))
+            // Where the size came from and when it was checked, right under the source link.
+            p.remarks?.let { Text(it, color = Wiz.Muted, style = MaterialTheme.typography.bodySmall); Spacer(Modifier.height(12.dp)) }
             if (pairOrder != null) {
                 // The main action: photo and signature in one flow (the single-part cards below stay as secondary).
                 PrimaryButton(stringResource(R.string.make_both), {
@@ -125,11 +128,6 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
                 }, onCamera = {
                     target = idx; pairing = false; val u = Exporter.cameraUri(ctx); camUri = u.toString(); camera.launch(u)
                 })
-                Spacer(Modifier.height(12.dp))
-            }
-            p.remarks?.let {
-                SectionLabel(stringResource(R.string.notes))
-                Text(it, color = Wiz.Muted, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(12.dp))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -26,3 +26,6 @@ Headline max 32 chars, subline max 60. Rule: every screen is an unedited adb cap
 
 Hindi captions are hand-written, not machine-translated; they need native review. Mascot Snip appears only inside the real app UI, in shots 1 and 7 (shots 1 and 7 only; shot 8 shows Home with Show mascot OFF; the frame adds none).
 No caption claims a 2026 refresh.
+
+## 1.4.1 (6) changes
+Shot 1 = NEET UG screen ("Photo + signature. / One go.", "Every exam links to its official notice"); shot 3 = exam list ("Every size / has a source.", "Not a government app. Check the official notice"). hi: "फोटो + हस्ताक्षर। / एक साथ।", "हर साइज़ का / स्रोत।". Raws store-assets/raw/raw1_*.png and raw3_*.png replaced (old SBI shot gone). The captions above for 1 and 3 are superseded.

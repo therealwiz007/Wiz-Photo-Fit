@@ -11,9 +11,9 @@ tmp = pathlib.Path(os.environ.get("SHOT_TMP", tempfile.gettempdir())) / "wpf-sho
 # Headline <= 32 chars, subline <= 60 chars.
 SHOTS = {
  "en": [
-  ("raw1_en.png", "Photo + signature.<br>Both fit.", "Make both in one go, checked before you save"),
+  ("raw1_en.png", "Photo + signature.<br>One go.", "Every exam links to its official notice"),
   ("raw2_en.png", "Fix a size error.<br>In seconds.", "Type what the portal asked for"),
-  ("raw3_en.png", "36 exams.<br>Ready to go.", "SSC, UPSC, bank, NEET, JEE and more"),
+  ("raw3_en.png", "Every size<br>has a source.", "Not a government app. Check the official notice"),
   ("raw4_en.png", "Name and date strip.", "Added on the photo for forms that ask"),
   ("raw5_en.png", "Compress to any KB.", "Many photos at once, each under your limit"),
   ("raw6_en.png", "Passport and ID prints.", "Cut-line sheets on 4x6 or A4 paper"),
@@ -21,9 +21,9 @@ SHOTS = {
   ("raw8_en.png", "Light and dark.", "Follows your phone's theme"),
  ],
  "hi": [
-  ("raw1_hi.png", "फोटो + हस्ताक्षर।<br>दोनों फिट।", "एक साथ बनाएँ, सेव से पहले जाँच"),
+  ("raw1_hi.png", "फोटो + हस्ताक्षर।<br>एक साथ।", "हर परीक्षा का आधिकारिक नोटिस लिंक के साथ"),
   ("raw2_hi.png", "साइज़ एरर ठीक करें।<br>सेकंडों में।", "पोर्टल ने जो माँगा, वही लिखें"),
-  ("raw3_hi.png", "36 परीक्षाएँ।<br>तैयार।", "SSC, UPSC, बैंक, NEET, JEE और बहुत कुछ"),
+  ("raw3_hi.png", "हर साइज़ का<br>स्रोत।", "सरकारी ऐप नहीं। आधिकारिक नोटिस देखें"),
   ("raw4_hi.png", "नाम और तारीख़ की पट्टी।", "जिन फ़ॉर्म में माँगी जाए, फोटो पर जोड़ें"),
   ("raw5_hi.png", "जितने KB चाहिए, उतने।", "कई फोटो एक साथ, हर एक आपकी सीमा में"),
   ("raw6_hi.png", "पासपोर्ट और ID प्रिंट।", "4x6 या A4 शीट, कट-लाइन के साथ"),

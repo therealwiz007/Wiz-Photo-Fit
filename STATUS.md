@@ -1,3 +1,10 @@
+# Wiz Photo Fit - STATUS (branch fix/photo-fit-gov-sources-1.4.1, 1.4.1 (6))
+
+## 2nd Play rejection fix (Opus review + Sonnet build, 2026-12-15)
+Play rejected submission #10 (1.4.0 (5), Dec 14) for the same reason: "Missing Source Link for Government Information". Full audit and result table: store-assets/POLICY_GOV_CHECK.md. Summary: homepages were not the original source and several numbers did not match the current notices, so presets.json is now verified-only (tools/build_verified_presets.py): 9 exam presets + Custom, each linked to the exact official notice read on 2026-12-15, no third-party sources; ID presets cut to India/USA/UK/Canada; listing reduced to en-US, en-IN, hi-IN with the disclaimer as line 1 and an OFFICIAL SOURCES block equal to the app's 13 links; shots 1 and 3 retaken (en + hi); 15 other locales parked in fastlane/hold-locales; version 1.4.1 (6).
+Results: all unit tests green (OfficialUrlTest rewritten: official-host allow-list, Checked date, no sources), release APK 2.34 MB unsigned local build; emulator wiz35: exam list, NEET UG detail (en, hi) with source link + checked date. 12 of 13 URLs return 200 to curl; USA (Cloudflare) and Canada (timeout) load in Chrome.
+NOT DONE: other 15 locales rewritten; Result/PairResult link and About not re-tested on emulator; px/cm for NTA presets are suggestions (KB is official); removed exams are not in the app (users use Custom size / Fix a size error); LISTING_COUNTS.md not regenerated (en-US 3650 / hi-IN 3544 chars, title 30, short 71/68).
+
 # Wiz Photo Fit - STATUS (branch fix/photo-fit-gov-sources-1.4.0, still 1.4.0 (5))
 
 ## Gov-source fix (Sonnet, 2026-12-11) - Play rejection "Misleading Claims: Missing Source Link for Government Information"

@@ -137,7 +137,7 @@
     <string name="ink_black">Siyah mürekkep</string>
     <string name="ink_blue">Mavi mürekkep</string>
     <string name="ink_keep">Rengi koru</string>
-    <string name="intro_1_b">SSC, NEET, UPSC, banka formları, pasaport ve daha fazlasını ara. Her sınav resmî web sitesine bağlanır.</string>
+    <string name="intro_1_b">SSC, NEET, UPSC, pasaport ve daha fazlasını ara. Her sınav resmî web sitesine bağlanır.</string>
     <string name="intro_1_t">Sınavını seç</string>
     <string name="intro_2_b">Yüzünü veya imzanı çerçevelemek için kılavuzları sürükle. Photo Fit her kuralı denetler.</string>
     <string name="intro_2_t">Kırp ve kontrol et</string>
@@ -264,7 +264,7 @@
     <string name="sc_exam">Sınav fotoğrafı</string>
     <string name="sc_exam_long">Sınav fotoğrafı ve imza</string>
     <string name="sc_fix">Boyut hatasını düzelt</string>
-    <string name="search_exam_hint">Sınav ara, örn. SSC, NEET, PAN</string>
+    <string name="search_exam_hint">Sınav ara, örn. SSC, NEET, JEE</string>
     <string name="search_hint">Sınav veya belge ara…</string>
     <string name="send_feedback">Geri bildirim gönder</string>
     <string name="send_feedback_sub">E-posta uygulamanı açar</string>

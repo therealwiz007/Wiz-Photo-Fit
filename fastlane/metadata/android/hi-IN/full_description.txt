@@ -45,7 +45,7 @@ MPSC: https://mpsconline.gov.in/downloads/Instructions-for-Filling-the-Applicati
 
 ★ आधिकारिक स्रोत (पासपोर्ट फोटो)
 India passport: https://www.passportindia.gov.in/psp/FaqApplicationForm
-USA passport: https://travel.state.gov/content/travel/en/passports/how-apply/photos.html
+USA passport: https://travel.state.gov/en/passports/apply/help/photos.html
 UK passport: https://www.gov.uk/photos-for-passports
 Canada passport: https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
 

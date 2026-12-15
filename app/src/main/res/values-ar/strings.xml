@@ -137,7 +137,7 @@
     <string name="ink_black">حبر أسود</string>
     <string name="ink_blue">حبر أزرق</string>
     <string name="ink_keep">إبقاء اللون</string>
-    <string name="intro_1_b">ابحث عن SSC وNEET وUPSC ونماذج البنوك وجواز السفر وغيرها. لكل امتحان رابط لموقعه الرسمي.</string>
+    <string name="intro_1_b">ابحث عن SSC وNEET وUPSC وجواز السفر وغيرها. لكل امتحان رابط لموقعه الرسمي.</string>
     <string name="intro_1_t">اختر امتحانك</string>
     <string name="intro_2_b">اسحب الأدلة لتأطير وجهك أو توقيعك. يفحص Photo Fit كل قاعدة.</string>
     <string name="intro_2_t">اقتصّ وتحقق</string>
@@ -264,7 +264,7 @@
     <string name="sc_exam">صورة الامتحان</string>
     <string name="sc_exam_long">صورة وتوقيع الامتحان</string>
     <string name="sc_fix">إصلاح خطأ الحجم</string>
-    <string name="search_exam_hint">ابحث عن امتحان، مثل SSC أو NEET أو PAN</string>
+    <string name="search_exam_hint">ابحث عن امتحان، مثل SSC أو NEET أو JEE</string>
     <string name="search_hint">ابحث عن امتحان أو مستند…</string>
     <string name="send_feedback">إرسال ملاحظات</string>
     <string name="send_feedback_sub">يفتح تطبيق البريد</string>
