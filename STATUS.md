@@ -1,3 +1,10 @@
+## 2026-12-15 PUBLISHED TO REVIEW: Photo Fit 1.4.1 (6)
+- Merged main c057f43; CI AAB signed CN=Wiz Labs, versionCode 6 / 1.4.1, uploaded as Production release 6 (1.4.1).
+- Staged 23 old changes replaced: now 9 (release 6, 177 countries + rest of world, en-US short/full/screenshots, en-IN add language, hi-IN short/full). 15 extra locales removed from the listing (parked in fastlane/hold-locales).
+- Government apps = No (re-verified). Sent for review once; Play runs ~13 min of automatic checks first.
+- NOT done: contacting Play policy support before sending (no quick route in Console; reply takes days).
+- If rejected again: STOP (3rd rejection). Read the Policy status text before changing anything.
+
 # Wiz Photo Fit - STATUS (branch fix/photo-fit-gov-sources-1.4.1, 1.4.1 (6))
 
 ## 2nd Play rejection fix (Opus review + Sonnet build, 2026-12-15)
