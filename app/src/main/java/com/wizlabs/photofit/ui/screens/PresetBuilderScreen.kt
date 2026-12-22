@@ -119,7 +119,7 @@ fun PresetBuilderScreen(repo: PresetRepo, editId: String?, copyFrom: String?, on
     var name by remember { mutableStateOf(when { editId != null -> base?.name ?: ""; base != null -> base.name + S.t(R.string.my_copy_suffix); else -> "" }) }
     val forms = remember {
         mutableStateListOf<PartForm>().apply {
-            (base?.parts ?: listOf(Part(PartKind.PHOTO, "Photo", SizeSpec(px = IntSz(200, 230)), 20, 50))).forEach { add(PartForm(it)) }
+            (base?.parts ?: listOf(com.wizlabs.photofit.data.LastCustom.load(ctx) ?: Part(PartKind.PHOTO, "Photo", SizeSpec(px = IntSz(200, 230)), 20, 50))).forEach { add(PartForm(it)) }
         }
     }
     var confirm by remember { mutableStateOf(false) }
@@ -170,6 +170,7 @@ fun PresetBuilderScreen(repo: PresetRepo, editId: String?, copyFrom: String?, on
                 else -> {
                     val id = editId ?: PresetRepo.newId()
                     repo.saveMine(Preset(id, "mine", name.trim(), built.map { it.first!! }, Confidence.USER, mine = true, copiedFrom = copyFrom ?: base?.copiedFrom))
+                    com.wizlabs.photofit.data.LastCustom.save(ctx, built.first().first!!)
                     feel.confirm(); onSaved(id)
                 }
             }

@@ -81,7 +81,7 @@ import com.wizlabs.photofit.ui.motion.pressScale
 fun HomeScreen(repo: PresetRepo, open: (Screen) -> Unit, onSizeFix: () -> Unit = {}, onResume: (LastJob) -> Unit = {}) {
     val ctx = LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
-    val recent = remember { Recents.load(ctx).mapNotNull { repo.find(it) } }
+    val recent = remember { com.wizlabs.photofit.data.resolveRecents(Recents.load(ctx)) { repo.find(it) } }
     val index = remember(repo.mine) { repo.all().map { SearchEntry(it.id, it.name, repo.groups.firstOrNull { g -> g.id == it.group }?.label ?: "") } +
         com.wizlabs.photofit.data.IdPresets.all.map { SearchEntry(it.id, it.name, "ID Passport") } }
     val hits = remember(query, index) { if (query.isBlank()) emptyList() else SearchIndex.search(index, query).take(6) }
@@ -161,7 +161,7 @@ fun HomeScreen(repo: PresetRepo, open: (Screen) -> Unit, onSizeFix: () -> Unit =
         if (recent.isNotEmpty()) {
             SectionLabel(stringResource(R.string.recent))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (p in recent.take(3)) ResultRow(p.name, null, Modifier.weight(1f)) { open(Screen.ExamDetail(p.id)) }
+                for (p in recent.take(3)) ResultRow(p.name, null, Modifier.weight(1f)) { open(Screen.ExamDetail(p.id, autoPick = p.parts.size == 1)) }
             }
         }
         SectionLabel(stringResource(R.string.tools))

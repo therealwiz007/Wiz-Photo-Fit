@@ -23,15 +23,21 @@ import com.wizlabs.photofit.ui.motion.rememberWizFeel
 import com.wizlabs.photofit.ui.motion.rememberMotionAllowed
 import kotlinx.coroutines.delay
 
-/** Snip's clock: ~[fps] frames a second for as long as [running] (visible, focused, no Battery Saver, animations on). Never settles on its own. */
+/** Idle budget (1.5.0): Snip's loop runs at 10 fps and settles on a still frame 20 s after the last touch or event (was 15 fps, never settled). */
+private const val SNIP_FPS = 10
+private const val SNIP_SETTLE_NS = 20_000_000_000L
+
+/** Snip's clock: ~[fps] frames a second while [running] (visible, focused, no Battery Saver, animations on); settles after [SNIP_SETTLE_NS], restarts on a touch or a new [wake] key. */
 @Composable
-private fun rememberAliveClock(running: Boolean, fps: Int): State<Float> {
+private fun rememberAliveClock(running: Boolean, fps: Int, wake: Int): State<Float> {
     val t = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(running, fps) {
+    val touches = com.wizlabs.photofit.ui.motion.MotionIdle.touches
+    LaunchedEffect(running, fps, touches, wake) {
         if (!running) return@LaunchedEffect
         val pause = (1000L / fps - 8L).coerceAtLeast(8L)
+        val start = System.nanoTime()
         var last = -1L
-        while (true) {
+        while (System.nanoTime() - start < SNIP_SETTLE_NS) {
             withFrameNanos { now ->
                 if (last >= 0) t.floatValue += ((now - last) / 1e9f).coerceAtMost(0.1f)
                 last = now
@@ -43,7 +49,7 @@ private fun rememberAliveClock(running: Boolean, fps: Int): State<Float> {
 }
 
 /**
- * Snip, code-drawn and always alive while visible (idle loop at 15 fps: blink, breathe, glances, an idle beat every 8-15 s).
+ * Snip, code-drawn and always alive while visible (idle loop at 10 fps, settles after 20 s: blink, breathe, glances, an idle beat every 8-15 s).
  * Decorative: no content description; any line it says is real Text next to it. The clock is read only inside the draw
  * lambda. Reduce-motion, Battery Saver or an unfocused window freeze it on a still frame of [expression].
  * [oneShot] plays for ≤600 ms whenever [shotKey] changes, then Snip settles into [expression]. A tap plays one of four
@@ -68,7 +74,7 @@ fun Snip(
     val driver = remember { SnipDriver() }
     val feel = rememberWizFeel()
     val allowed = rememberMotionAllowed()
-    val clock = rememberAliveClock(running = allowed, fps = 15)
+    val clock = rememberAliveClock(running = allowed, fps = SNIP_FPS, wake = shotKey * 31 + expression.ordinal)
     LaunchedEffect(shotKey) { if (shotKey != 0) { driver.requestShot(oneShot, shotMs); oneShot?.let { feel.emotion(it) } } }
     var m = modifier.size(size).semantics { contentDescription = "" }
     if (tappable) m = m.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { driver.tap(); feel.mascotTap() }

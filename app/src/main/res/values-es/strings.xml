@@ -351,4 +351,5 @@
     <string name="disclaimer_short">No es una app del gobierno. Fuentes en cada examen.</string>
     <string name="official_source">Sitio web oficial: %1$s</string>
     <string name="check_official">Consulta el aviso oficial</string>
+    <string name="save_failed">No se pudo guardar. Puede que tu teléfono tenga poco espacio. Libera espacio e inténtalo de nuevo, o toca Compartir.</string>
 </resources>

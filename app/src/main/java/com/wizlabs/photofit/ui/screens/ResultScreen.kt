@@ -98,7 +98,7 @@ fun ResultScreen(onNextPart: (() -> Unit)?, onPrint: (() -> Unit)? = null, onFix
     var working by remember { mutableStateOf(false) }
     var shareN by remember { mutableStateOf(0) }
     val createDoc = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(o.format.mime)) { uri ->
-        if (uri != null && Exporter.writeTo(ctx, uri, o.bytes)) { Work.savedUri = uri; saved = true; feel.confirm() }
+        if (uri != null) { if (Exporter.writeTo(ctx, uri, o.bytes)) { Work.savedUri = uri; saved = true; feel.confirm() } else Exporter.saveFailed(ctx) }
     }
     // Auto-save on Android 10+ (no permission needed)
     LaunchedEffect(o) {
@@ -175,7 +175,7 @@ fun ResultScreen(onNextPart: (() -> Unit)?, onPrint: (() -> Unit)? = null, onFix
                 if (!Exporter.canAutoSave() || !saved) GhostButton(stringResource(R.string.save), {
                     if (Exporter.canAutoSave()) scope.launch {
                         val u = withContext(Dispatchers.IO) { Exporter.save(ctx, o.bytes, name, o.format) }
-                        if (u != null) { Work.savedUri = u; saved = true; feel.confirm() }
+                        if (u != null) { Work.savedUri = u; saved = true; feel.confirm() } else Exporter.saveFailed(ctx)
                     } else createDoc.launch(name)
                 }, Modifier.weight(1f))
                 if (onPrint != null) GhostButton(stringResource(R.string.print_sheet), onPrint, Modifier.weight(1f))

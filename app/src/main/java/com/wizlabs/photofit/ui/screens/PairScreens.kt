@@ -158,6 +158,7 @@ fun ResultPairScreen(onFixSize: () -> Unit, onTellFriend: (String) -> Unit, onHo
             com.wizlabs.photofit.data.LastJob.clear(ctx)
             com.wizlabs.photofit.SaveMoment.report(ctx.findActivity())
         }
+        if (!savedAll) Exporter.saveFailed(ctx)
         working = false
     }
     // Android 8-9: one folder pick, then both files are written into it.

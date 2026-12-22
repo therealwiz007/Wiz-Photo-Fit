@@ -64,7 +64,7 @@
     <string name="copies_max">कॉपी (अधिकतम %1$d)</string>
     <string name="copy_edit">कॉपी करके बदलें</string>
     <string name="copy_numbers">अपने फ़ॉर्म से नंबर कॉपी करें</string>
-    <string name="could_not_open">यह फोटो खुल नहीं पाई। दूसरी फोटो आज़माएँ।</string>
+    <string name="could_not_open">यह फोटो खुल नहीं पाई। कुछ भी नहीं बदला। गैलरी से दूसरी फोटो चुनें।</string>
     <string name="custom_size">अपना साइज़</string>
     <string name="cut_lines">कटिंग लाइनें</string>
     <string name="dimensions">साइज़ पिक्सल / सेमी में</string>
@@ -350,4 +350,5 @@
     <string name="disclaimer_short">सरकारी ऐप नहीं है। हर परीक्षा में स्रोत दिए हैं।</string>
     <string name="official_source">आधिकारिक वेबसाइट: %1$s</string>
     <string name="check_official">आधिकारिक नोटिस देखें</string>
+    <string name="save_failed">सेव नहीं हो पाया। फ़ोन में जगह कम हो सकती है। जगह बनाकर फिर कोशिश करें, या Share दबाएँ।</string>
 </resources>

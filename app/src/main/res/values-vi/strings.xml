@@ -349,4 +349,5 @@
     <string name="disclaimer_short">Không phải ứng dụng của chính phủ. Nguồn có trong từng kỳ thi.</string>
     <string name="official_source">Trang web chính thức: %1$s</string>
     <string name="check_official">Xem thông báo chính thức</string>
+    <string name="save_failed">Không thể lưu. Điện thoại có thể sắp hết dung lượng. Hãy giải phóng bộ nhớ rồi thử lại, hoặc chạm Chia sẻ.</string>
 </resources>

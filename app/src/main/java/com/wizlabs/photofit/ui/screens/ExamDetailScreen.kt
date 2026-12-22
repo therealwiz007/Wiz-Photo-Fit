@@ -72,7 +72,7 @@ import com.wizlabs.photofit.ui.motion.enterRise
 import com.wizlabs.photofit.ui.motion.pressScale
 
 @Composable
-fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit, onBack: () -> Unit) {
+fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit, onBack: () -> Unit, autoPick: Boolean = false) {
     val p = repo.find(presetId) ?: run { com.wizlabs.photofit.ui.components.EmptyState(stringResource(R.string.not_found), onBack); return }
     val ctx = LocalContext.current
     var target by rememberSaveable { mutableIntStateOf(0) }
@@ -90,6 +90,11 @@ fun ExamDetailScreen(repo: PresetRepo, presetId: String, open: (Screen) -> Unit,
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) start(uri) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) camUri?.let { start(Uri.parse(it)) } }
     val feel = com.wizlabs.photofit.ui.motion.rememberWizFeel()
+    // Recent -> one-part preset: open the picker at once (Home -> picker in 1 tap); only once per visit.
+    var autoDone by rememberSaveable { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (autoPick && !autoDone && p.parts.size == 1 && pairOrder == null) { autoDone = true; target = 0; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    }
 
     // Live-capture forms: the signature is what people actually need, so it goes first.
     val order = remember(p) { p.parts.indices.sortedBy { if (p.parts.any { it.liveCapture } && p.parts[it].kind == PartKind.PHOTO) 1 else 0 } }

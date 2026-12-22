@@ -143,7 +143,7 @@ fun CompressScreen(onBack: () -> Unit) {
                         scope.launch {
                             var n = 0
                             withContext(Dispatchers.IO) { done.forEachIndexed { i, d -> if (Exporter.save(ctx, d.bytes, "compressed_${System.currentTimeMillis()}_$i.${fmt.ext}", fmt) != null) n++ } }
-                            savedCount = n; feel.confirm()
+                            savedCount = n; if (n < done.size) Exporter.saveFailed(ctx) else feel.confirm()
                         }
                     }, Modifier.weight(1f), icon = Icons.Default.Check)
                     GhostButton(stringResource(R.string.share_all), {

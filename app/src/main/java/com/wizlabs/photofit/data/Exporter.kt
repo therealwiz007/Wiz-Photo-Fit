@@ -28,13 +28,16 @@ object Exporter {
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
         val col = if (pdf) MediaStore.Downloads.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-        val uri = cr.insert(col, values) ?: return null
+        val uri = runCatching { cr.insert(col, values) }.getOrNull() ?: return null
         return try {
             cr.openOutputStream(uri)?.use { it.write(bytes) } ?: error("no stream")
             cr.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
             uri
         } catch (e: Exception) { cr.delete(uri, null, null); null }
     }
+
+    /** Calm message when a save fails (low space, storage busy). The photo is kept; Share still works. */
+    fun saveFailed(ctx: Context) { android.widget.Toast.makeText(ctx, ctx.getString(com.wizlabs.photofit.R.string.save_failed), android.widget.Toast.LENGTH_LONG).show() }
 
     /** Writes to a SAF document the user picked (Android 8-9 save path). */
     fun writeTo(ctx: Context, uri: Uri, bytes: ByteArray): Boolean =
