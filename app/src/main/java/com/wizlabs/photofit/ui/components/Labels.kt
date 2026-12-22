@@ -19,7 +19,7 @@ import com.wizlabs.photofit.engine.SnipEvent
 object S {
     @Volatile private var app: Context? = null
     fun init(c: Context) { app = c.applicationContext }
-    fun t(@StringRes id: Int, vararg a: Any): String = app?.getString(id, *a) ?: ""
+    fun t(@StringRes id: Int, vararg a: Any): String = Bidi.isolate(app?.getString(id, *a) ?: "")
     fun plural(id: Int, n: Int, vararg a: Any): String = app?.resources?.getQuantityString(id, n, *a) ?: ""
 }
 

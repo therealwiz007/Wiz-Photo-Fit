@@ -22,7 +22,7 @@ object SpecText {
     fun px(p: Part): String { val t = p.size.targetPx(); return S.t(R.string.spec_px, t.w, t.h) }
     fun phys(p: Part): String? {
         val ph = p.size.phys ?: return null
-        return "${Units.fmt(ph.first)} × ${Units.fmt(ph.second)} ${p.size.unit.label}"   // unit names (px, cm, mm, inch) stay as written
+        return Bidi.isolate("${Units.fmt(ph.first)} × ${Units.fmt(ph.second)} ${p.size.unit.label}")   // unit names (px, cm, mm, inch) stay as written
     }
     fun kb(p: Part): String = kbRange(p.kbMin, p.kbMax)
     fun line(p: Part): String = listOfNotNull(px(p), phys(p), kb(p), p.format.ext.uppercase()).joinToString("  ·  ")

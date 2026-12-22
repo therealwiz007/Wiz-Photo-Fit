@@ -64,7 +64,7 @@
     <string name="copies_max">Copies (max %1$d)</string>
     <string name="copy_edit">Copy and edit</string>
     <string name="copy_numbers">Copy the numbers from your form</string>
-    <string name="could_not_open">Could not open this photo. Try another one.</string>
+    <string name="could_not_open">We couldn\'t open this photo. Nothing was changed. Pick another one from your gallery.</string>
     <string name="custom_size">Custom size</string>
     <string name="cut_lines">Cut lines</string>
     <string name="dimensions">Size in pixels / cm</string>
@@ -350,4 +350,5 @@
     <string name="disclaimer_short">Not a government app. Sources in each exam.</string>
     <string name="official_source">Official website: %1$s</string>
     <string name="check_official">Check the official notice</string>
+    <string name="save_failed">Couldn\'t save this. Your phone may be low on space. Free some up and try again, or tap Share instead.</string>
 </resources>

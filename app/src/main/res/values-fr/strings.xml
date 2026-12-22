@@ -351,4 +351,5 @@
     <string name="disclaimer_short">Pas une appli gouvernementale. Sources dans chaque examen.</string>
     <string name="official_source">Site officiel : %1$s</string>
     <string name="check_official">Consulter l\'avis officiel</string>
+    <string name="save_failed">Impossible d\'enregistrer. Votre téléphone manque peut-être d\'espace. Libérez de la place et réessayez, ou touchez Partager.</string>
 </resources>

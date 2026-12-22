@@ -13,7 +13,7 @@ import com.wizlabs.photofit.R
  * app version, Android version and device model only (no IDs, no logs). Needs no INTERNET. No mail app: copy the address + toast.
  */
 object Feedback {
-    const val TO = "blazewizofficial@gmail.com"
+    const val TO = "valvetecho77@gmail.com"
 
     fun subject(appName: String, version: String) = "$appName $version feedback"
 

@@ -163,7 +163,7 @@ fun PrintSheetScreen(onBack: () -> Unit) {
                 if (pdf) PrintSheet.renderPdf(paper, layout, tile, copies, cut) else PrintSheet.renderJpeg(layout, tile, copies, cut)
             }
             PrimaryButton(stringResource(R.string.save), { scope.launch { val b = make(); bytes = b
-                if (Exporter.canAutoSave() && Exporter.save(ctx, b, name, fmt) != null) feel.confirm() } }, Modifier.weight(1f), icon = Icons.Default.Check)
+                if (Exporter.canAutoSave()) { if (Exporter.save(ctx, b, name, fmt) != null) feel.confirm() else Exporter.saveFailed(ctx) } } }, Modifier.weight(1f), icon = Icons.Default.Check)
             GhostButton(stringResource(R.string.share_print), { scope.launch { val b = make(); ctx.startActivity(Exporter.shareIntent(ctx, b, name, fmt)) } }, Modifier.weight(1f), icon = Icons.Default.Share)
         }
     }

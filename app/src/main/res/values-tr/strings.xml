@@ -350,4 +350,5 @@
     <string name="disclaimer_short">Devlet uygulaması değildir. Kaynaklar her sınavda.</string>
     <string name="official_source">Resmî web sitesi: %1$s</string>
     <string name="check_official">Resmî duyuruyu kontrol edin</string>
+    <string name="save_failed">Kaydedilemedi. Telefonunuzun alanı dolmuş olabilir. Yer açıp tekrar deneyin ya da Paylaş\'a dokunun.</string>
 </resources>

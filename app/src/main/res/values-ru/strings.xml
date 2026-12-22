@@ -352,4 +352,5 @@
     <string name="disclaimer_short">Не государственное приложение. Источники в каждом экзамене.</string>
     <string name="official_source">Официальный сайт: %1$s</string>
     <string name="check_official">Проверьте официальное объявление</string>
+    <string name="save_failed">Не удалось сохранить. Возможно, на телефоне мало места. Освободите место и повторите или нажмите «Поделиться».</string>
 </resources>

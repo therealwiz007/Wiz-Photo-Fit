@@ -8,7 +8,8 @@ sealed interface Screen {
     val route: String
     data object Home : Screen { override val route = "home" }
     data object ExamList : Screen { override val route = "exams" }
-    data class ExamDetail(val presetId: String) : Screen { override val route = "exam:$presetId" }
+    /** [autoPick]: a one-part preset opened from Recent goes straight to the photo picker (one tap to start). */
+    data class ExamDetail(val presetId: String, val autoPick: Boolean = false) : Screen { override val route = "exam:$presetId" }
     data class Editor(val presetId: String, val part: Int) : Screen { override val route = "edit:$presetId:$part" }
     data object Result : Screen { override val route = "result" }
     /** Between the photo and the signature of "Make both": pick the next picture. */

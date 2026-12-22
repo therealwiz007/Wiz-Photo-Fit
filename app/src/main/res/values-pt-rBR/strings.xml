@@ -351,4 +351,5 @@
     <string name="disclaimer_short">Não é um app do governo. Fontes em cada exame.</string>
     <string name="official_source">Site oficial: %1$s</string>
     <string name="check_official">Confira o edital oficial</string>
+    <string name="save_failed">Não foi possível salvar. O celular pode estar com pouco espaço. Libere espaço e tente de novo, ou toque em Compartilhar.</string>
 </resources>

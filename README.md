@@ -15,6 +15,9 @@ CI (`.github/workflows/android.yml`) builds the signed release APK and AAB on ev
 Design: `../WIZ_PHOTO_FIT_SPEC.md`, `../WIZ_PHOTO_FIT_ARCHITECTURE.md`. Presets: `app/src/main/assets/presets.json`.
 
 ## Changelog
+### 1.5.0 (7) - Faster results, fixes, support email updated
+Recent one-part exams open the photo picker in one tap, last custom size remembered, calm save-failed message, stale Recents guard, Arabic number isolates, WizEdgeToEdge (no enableEdgeToEdge), Snip idle 10 fps + settle, wiz-update 1.3, contact email valvetecho77@gmail.com. No listing/art/preset changes.
+
 ### 1.4.0 (5) - Make both, Fix a size error, resume, share card, 10 languages
 - Photo and signature in one go; size-error sheet; continue where you left off; More Wiz apps; sound/vibration/mascot switches; 10 UI languages; launcher shortcuts.
 

@@ -3,9 +3,7 @@ package com.wizlabs.photofit
 import android.os.Bundle
 import android.view.MotionEvent
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -61,10 +59,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         S.init(this)
         WizSettings.load(this)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
-        )
+        WizEdgeToEdge.apply(this, (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
         val link = intent?.data?.toString()
         val route = intent?.getStringExtra(EXTRA_ROUTE)
         setContent {
@@ -175,7 +170,7 @@ private fun App(link: String?, route: String?) {
                 Screen.Privacy -> com.wizlabs.photofit.ui.screens.PrivacyScreen(onBack = nav::pop)
                 Screen.MoreApps -> com.wizlabs.photofit.ui.family.MoreWizAppsScreen(onBack = nav::pop)
                 Screen.ExamList -> com.wizlabs.photofit.ui.screens.ExamListScreen(repo, nav::push, nav::pop)
-                is Screen.ExamDetail -> com.wizlabs.photofit.ui.screens.ExamDetailScreen(repo, s.presetId, nav::push, nav::pop)
+                is Screen.ExamDetail -> com.wizlabs.photofit.ui.screens.ExamDetailScreen(repo, s.presetId, nav::push, nav::pop, autoPick = s.autoPick)
                 is Screen.Editor -> com.wizlabs.photofit.ui.screens.EditorScreen(onDone = {
                     val w = com.wizlabs.photofit.data.Work
                     if (w.pairActive) { if (w.stashPairItem()) nav.replace(Screen.PairNext(w.preset?.id ?: "")) else nav.replace(Screen.ResultPair) }
