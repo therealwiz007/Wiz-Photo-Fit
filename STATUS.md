@@ -2,6 +2,7 @@
 
 ## 1.5.1 (8) (2026-12-31) - Wiz PDF Master card after saving
 House card (labelled "Ad · Wiz Labs") on both result screens for exam/form presets; referrer utm_source=photofit; hidden when installed, closed, or after 5 views. **Contains ads = Yes** in Play Console (owner accepted). Also fixes a crash in the crop editor (float rounding gave coerceIn an empty range; seen with NEET "Make both", present since 1.0).
+SUBMITTED 2026-12-31: production 8 (1.5.1), 20% staged rollout, plus ads declaration = Yes. Signed AAB from CI verified (CN=Wiz Labs). Increase the rollout in Play Console once approved. Source links: UPSC and Canada load; travel.state.gov shows a bot check.
 Results: 131 unit tests / 0 failures; emulator wiz35: card on single and pair result, close works, button leaves the app, pair flow no longer crashes. Privacy policy updated. NOT TESTED: the 9 translations by a native speaker; Play Store app hand-off (emulator opened the browser).
 
 ## 1.5.0 (7) (Sonnet, 2026-12-22) - regular update, necessary-only (handoff PhotoFit_1.5.0_HANDOFF.md)
