@@ -1,0 +1,1 @@
+Small improvements. Adds an optional suggestion for our Wiz PDF Master app.

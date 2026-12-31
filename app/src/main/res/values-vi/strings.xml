@@ -350,4 +350,9 @@
     <string name="official_source">Trang web chính thức: %1$s</string>
     <string name="check_official">Xem thông báo chính thức</string>
     <string name="save_failed">Không thể lưu. Điện thoại có thể sắp hết dung lượng. Hãy giải phóng bộ nhớ rồi thử lại, hoặc chạm Chia sẻ.</string>
+    <string name="pdfcard_title">Cần thu nhỏ cả PDF?</string>
+    <string name="pdfcard_body">Wiz PDF Master có thể nhắm mức 100, 200 hoặc 500 KB. Ứng dụng miễn phí của Wiz Labs.</string>
+    <string name="pdfcard_button">Xem trên Google Play</string>
+    <string name="pdfcard_close">Đóng</string>
+    <string name="pdfcard_ad">Quảng cáo · Wiz Labs</string>
 </resources>

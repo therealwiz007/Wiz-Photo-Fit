@@ -352,4 +352,9 @@
     <string name="official_source">Site officiel : %1$s</string>
     <string name="check_official">Consulter l\'avis officiel</string>
     <string name="save_failed">Impossible d\'enregistrer. Votre téléphone manque peut-être d\'espace. Libérez de la place et réessayez, ou touchez Partager.</string>
+    <string name="pdfcard_title">Un PDF à réduire aussi ?</string>
+    <string name="pdfcard_body">Wiz PDF Master peut viser 100, 200 ou 500 Ko. Appli gratuite de Wiz Labs.</string>
+    <string name="pdfcard_button">Voir sur Google Play</string>
+    <string name="pdfcard_close">Fermer</string>
+    <string name="pdfcard_ad">Annonce · Wiz Labs</string>
 </resources>

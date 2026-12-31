@@ -353,4 +353,9 @@
     <string name="official_source">Официальный сайт: %1$s</string>
     <string name="check_official">Проверьте официальное объявление</string>
     <string name="save_failed">Не удалось сохранить. Возможно, на телефоне мало места. Освободите место и повторите или нажмите «Поделиться».</string>
+    <string name="pdfcard_title">Нужно сжать и PDF?</string>
+    <string name="pdfcard_body">Wiz PDF Master может сжать до цели 100, 200 или 500 КБ. Бесплатное приложение от Wiz Labs.</string>
+    <string name="pdfcard_button">Открыть в Google Play</string>
+    <string name="pdfcard_close">Закрыть</string>
+    <string name="pdfcard_ad">Реклама · Wiz Labs</string>
 </resources>

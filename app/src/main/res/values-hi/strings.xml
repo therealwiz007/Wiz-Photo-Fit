@@ -351,4 +351,9 @@
     <string name="official_source">आधिकारिक वेबसाइट: %1$s</string>
     <string name="check_official">आधिकारिक नोटिस देखें</string>
     <string name="save_failed">सेव नहीं हो पाया। फ़ोन में जगह कम हो सकती है। जगह बनाकर फिर कोशिश करें, या Share दबाएँ।</string>
+    <string name="pdfcard_title">PDF भी छोटा करना है?</string>
+    <string name="pdfcard_body">Wiz PDF Master 100, 200 या 500 KB का लक्ष्य रखकर छोटा करता है। Wiz Labs का मुफ़्त ऐप।</string>
+    <string name="pdfcard_button">Google Play पर देखें</string>
+    <string name="pdfcard_close">बंद करें</string>
+    <string name="pdfcard_ad">विज्ञापन · Wiz Labs</string>
 </resources>

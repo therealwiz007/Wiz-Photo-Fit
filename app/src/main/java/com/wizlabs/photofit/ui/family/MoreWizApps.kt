@@ -52,13 +52,14 @@ object WizFamily {
         WizApp("com.wizlabs.pdfmaster", "Wiz PDF Master", R.string.fam_pdf, R.drawable.family_pdf),
     )
 
-    fun marketUri(pkg: String) = "market://details?id=$pkg"
-    fun webUri(pkg: String) = "https://play.google.com/store/apps/details?id=$pkg"
+    fun marketUri(pkg: String, referrer: String? = null) = "market://details?id=$pkg" + ref(referrer)
+    fun webUri(pkg: String, referrer: String? = null) = "https://play.google.com/store/apps/details?id=$pkg" + ref(referrer)
+    private fun ref(r: String?) = if (r == null) "" else "&referrer=" + java.net.URLEncoder.encode(r, "UTF-8")
 
     /** Opens the app's Play page: the Play app first, the browser if there is none. */
-    fun open(ctx: Context, pkg: String) {
-        try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(marketUri(pkg))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        catch (e: Exception) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(webUri(pkg))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+    fun open(ctx: Context, pkg: String, referrer: String? = null) {
+        try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(marketUri(pkg, referrer))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        catch (e: Exception) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(webUri(pkg, referrer))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     }
 }
 

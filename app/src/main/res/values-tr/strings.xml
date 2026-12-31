@@ -351,4 +351,9 @@
     <string name="official_source">Resmî web sitesi: %1$s</string>
     <string name="check_official">Resmî duyuruyu kontrol edin</string>
     <string name="save_failed">Kaydedilemedi. Telefonunuzun alanı dolmuş olabilir. Yer açıp tekrar deneyin ya da Paylaş\'a dokunun.</string>
+    <string name="pdfcard_title">PDF küçültmeniz de gerekiyor mu?</string>
+    <string name="pdfcard_body">Wiz PDF Master 100, 200 veya 500 KB hedefleyebilir. Wiz Labs’tan ücretsiz uygulama.</string>
+    <string name="pdfcard_button">Google Play’de görüntüle</string>
+    <string name="pdfcard_close">Kapat</string>
+    <string name="pdfcard_ad">Reklam · Wiz Labs</string>
 </resources>

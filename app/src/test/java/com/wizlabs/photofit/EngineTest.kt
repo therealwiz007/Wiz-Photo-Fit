@@ -126,6 +126,15 @@ class PresetJsonTest {
 }
 
 class CropMathTest {
+    /** 276 x 118 on a 1200 x 500 picture rounds to a crop taller than the picture by 0.00003 px. */
+    @Test fun roundingNeverMakesAnEmptyRange() {
+        for (w in 100..400) for (h in 40..300 step 3) {
+            val a = CropMath.aspectOf(w, h)
+            for ((iw, ih) in listOf(1200 to 500, 500 to 1200, 900 to 1200, 4000 to 3000, 1080 to 2400))
+                CropMath.clamp(CropState.centered(iw, ih), iw, ih, a)
+        }
+    }
+
     @Test fun baseFitsInside() {
         val r = CropMath.rect(CropState.centered(4000, 3000), 4000, 3000, 200f / 230f)
         assertTrue(r.width <= 4000 && r.height <= 3000 + 0.5f)

@@ -30,8 +30,9 @@ object CropMath {
         val (bw, bh) = baseSize(imgW, imgH, aspect)
         val z = s.zoom.coerceIn(1f, CropState.MAX_ZOOM)
         val w = bw / z; val h = bh / z
-        val l = (s.cx - w / 2).coerceIn(0f, imgW - w)
-        val t = (s.cy - h / 2).coerceIn(0f, imgH - h)
+        // Float rounding can make w or h a hair larger than the image; an empty range would crash coerceIn.
+        val l = (s.cx - w / 2).coerceIn(0f, max(0f, imgW - w))
+        val t = (s.cy - h / 2).coerceIn(0f, max(0f, imgH - h))
         return RectF4(l, t, w, h)
     }
 

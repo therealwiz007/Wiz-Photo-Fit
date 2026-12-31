@@ -350,4 +350,9 @@
     <string name="official_source">Situs web resmi: %1$s</string>
     <string name="check_official">Periksa pengumuman resmi</string>
     <string name="save_failed">Tidak bisa menyimpan. Penyimpanan ponsel mungkin penuh. Kosongkan ruang lalu coba lagi, atau ketuk Bagikan.</string>
+    <string name="pdfcard_title">Perlu mengecilkan PDF juga?</string>
+    <string name="pdfcard_body">Wiz PDF Master bisa menargetkan 100, 200, atau 500 KB. Aplikasi gratis dari Wiz Labs.</string>
+    <string name="pdfcard_button">Lihat di Google Play</string>
+    <string name="pdfcard_close">Tutup</string>
+    <string name="pdfcard_ad">Iklan · Wiz Labs</string>
 </resources>

@@ -225,6 +225,9 @@ fun ResultPairScreen(onFixSize: () -> Unit, onTellFriend: (String) -> Unit, onHo
                     modifier = Modifier.heightIn(min = 48.dp).clickable(onClick = onFixSize).padding(vertical = 14.dp, horizontal = 4.dp))
             }
             Work.preset?.officialUrl?.let { com.wizlabs.photofit.ui.components.CheckOfficialLink(it) }
+            if (savedAll && allPass && !working && com.wizlabs.photofit.ui.family.PdfMasterPromo.fits(p)) {
+                com.wizlabs.photofit.ui.family.PdfMasterCard("pair_card", Modifier.padding(top = 24.dp))
+            }
             Spacer(Modifier.height(8.dp))
         }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

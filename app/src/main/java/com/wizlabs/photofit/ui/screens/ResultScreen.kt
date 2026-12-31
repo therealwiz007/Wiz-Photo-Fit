@@ -167,6 +167,10 @@ fun ResultScreen(onNextPart: (() -> Unit)?, onPrint: (() -> Unit)? = null, onFix
                 GhostButton(stringResource(R.string.smaller), { reencode((o.bytes.size * 0.85).toInt().let { m -> part.kbMin?.let { maxOf(it * 1024 + 512, m) } ?: m }, null) }, Modifier.weight(1f), icon = Icons.Default.KeyboardArrowDown)
                 GhostButton(stringResource(R.string.bigger), { reencode(part.kbMax?.let { it * 1000 }, (o.bytes.size * 1.15).toInt().let { m -> part.kbMax?.let { minOf(m, it * 1000 - 256) } ?: m }) }, Modifier.weight(1f), icon = Icons.Default.KeyboardArrowUp)
             }
+            // Last in the list, so it never pushes a control while the user is tapping.
+            if (saved && allPass && !working && onNextPart == null && com.wizlabs.photofit.ui.family.PdfMasterPromo.fits(Work.preset)) {
+                com.wizlabs.photofit.ui.family.PdfMasterCard("result_card", Modifier.padding(top = 12.dp))
+            }
             Spacer(Modifier.height(16.dp))
         }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -2,7 +2,7 @@
 
 Android app by Wiz Labs: resize exam / government-form photos and signatures to the exact size and KB, make ID / passport photos with a print sheet, and batch-compress images.
 
-- **1 permission (internet, used for Google Play app updates and, in a later version, ads). No ads are shown in this version, and the build contains no ad SDK.** Face and background models are fetched once by Google Play services. Photos come from the system Photo Picker or camera app; everything runs on the phone.
+- **1 permission (internet, used for Google Play app updates and, in a later version, ads). No third-party ads are shown and the build contains no ad SDK; a card for our own Wiz PDF Master app can appear after saving.** Face and background models are fetched once by Google Play services. Photos come from the system Photo Picker or camera app; everything runs on the phone.
 - 9 verified exam presets (NEET UG, JEE Main, CUET UG, UGC NET, GATE 2026, UPSC, SSC CGL, WBJEE, MPSC) plus 5 passport photo sizes; each links to the specific official notice it was read from (checked 2026-12-15, tools/build_verified_presets.py), plus your own custom sizes (px / cm / mm / inch, DPI, KB range) that you can share as a code or QR.
 - Kotlin + Jetpack Compose, minSdk 26, targetSdk 36. Package `com.wizlabs.photofit`.
 
@@ -15,6 +15,10 @@ CI (`.github/workflows/android.yml`) builds the signed release APK and AAB on ev
 Design: `../WIZ_PHOTO_FIT_SPEC.md`, `../WIZ_PHOTO_FIT_ARCHITECTURE.md`. Presets: `app/src/main/assets/presets.json`.
 
 ## Changelog
+### 1.5.1 (8) - Wiz PDF Master card after saving
+
+Play Console: declare **Contains ads = Yes** (the card promotes our own app).
+
 ### 1.5.0 (7) - Faster results, fixes, support email updated
 Recent one-part exams open the photo picker in one tap, last custom size remembered, calm save-failed message, stale Recents guard, Arabic number isolates, WizEdgeToEdge (no enableEdgeToEdge), Snip idle 10 fps + settle, wiz-update 1.3, contact email valvetecho77@gmail.com. No listing/art/preset changes.
 

@@ -351,4 +351,9 @@
     <string name="official_source">Official website: %1$s</string>
     <string name="check_official">Check the official notice</string>
     <string name="save_failed">Couldn\'t save this. Your phone may be low on space. Free some up and try again, or tap Share instead.</string>
+    <string name="pdfcard_title">Need to shrink a PDF too?</string>
+    <string name="pdfcard_body">Wiz PDF Master can aim for 100, 200 or 500 KB. Free app from Wiz Labs.</string>
+    <string name="pdfcard_button">View on Google Play</string>
+    <string name="pdfcard_close">Close</string>
+    <string name="pdfcard_ad">Ad · Wiz Labs</string>
 </resources>

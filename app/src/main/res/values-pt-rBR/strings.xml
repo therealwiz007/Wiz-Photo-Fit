@@ -352,4 +352,9 @@
     <string name="official_source">Site oficial: %1$s</string>
     <string name="check_official">Confira o edital oficial</string>
     <string name="save_failed">Não foi possível salvar. O celular pode estar com pouco espaço. Libere espaço e tente de novo, ou toque em Compartilhar.</string>
+    <string name="pdfcard_title">Precisa reduzir um PDF também?</string>
+    <string name="pdfcard_body">O Wiz PDF Master pode mirar 100, 200 ou 500 KB. App grátis da Wiz Labs.</string>
+    <string name="pdfcard_button">Ver no Google Play</string>
+    <string name="pdfcard_close">Fechar</string>
+    <string name="pdfcard_ad">Anúncio · Wiz Labs</string>
 </resources>

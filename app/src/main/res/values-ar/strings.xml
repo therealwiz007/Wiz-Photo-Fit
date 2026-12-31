@@ -355,4 +355,9 @@
     <string name="official_source">الموقع الرسمي: %1$s</string>
     <string name="check_official">راجع الإعلان الرسمي</string>
     <string name="save_failed">تعذّر الحفظ. قد تكون مساحة هاتفك ممتلئة. أفرغ بعض المساحة وحاول مجددًا، أو اضغط مشاركة.</string>
+    <string name="pdfcard_title">هل تحتاج إلى تصغير PDF أيضًا؟</string>
+    <string name="pdfcard_body">يمكن لتطبيق Wiz PDF Master استهداف 100 أو 200 أو 500 كيلوبايت. تطبيق مجاني من Wiz Labs.</string>
+    <string name="pdfcard_button">عرض على Google Play</string>
+    <string name="pdfcard_close">إغلاق</string>
+    <string name="pdfcard_ad">إعلان · Wiz Labs</string>
 </resources>
